@@ -1,0 +1,770 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/index.html",
+  "checkedAt": "2026-12-14T17:38:13.744Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 3547
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 178,
+          "bottom": 402
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 46,
+          "bottom": 90
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 47,
+          "bottom": 66
+        }
+      },
+      "headings": [
+        "h1: Here the houses have names, not numbers.",
+        "h2: THE TWELVE HOUSES",
+        "h3: Beatrice",
+        "h3: Caterina",
+        "h3: Diana",
+        "h3: Eleonora",
+        "h3: Franca",
+        "h3: Gina",
+        "h3: Isabella",
+        "h3: Jenner",
+        "h3: Luna",
+        "h3: Maria",
+        "h3: Ortensia",
+        "h3: Patrizia",
+        "h2: THE TABLE",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a",
+          "text": "EN",
+          "width": 27,
+          "height": 40
+        },
+        {
+          "el": "a",
+          "text": "IT",
+          "width": 29,
+          "height": 40
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Beatrice",
+          "width": 128,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Caterina",
+          "width": 129,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Diana",
+          "width": 111,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Eleonora",
+          "width": 131,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Franca",
+          "width": 118,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Gina",
+          "width": 105,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Isabella",
+          "width": 123,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Jenner",
+          "width": 119,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Luna",
+          "width": 106,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Maria",
+          "width": 110,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Ortensia",
+          "width": 129,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Read about Patrizia",
+          "width": 122,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.venue__link",
+          "text": "Reserve a table",
+          "width": 96,
+          "height": 20
+        },
+        {
+          "el": "a.tel",
+          "text": "+39 0577 134 1121",
+          "width": 142,
+          "height": 23
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 151,
+          "height": 23
+        },
+        {
+          "el": "a.is-underlined",
+          "text": "Accessibility",
+          "width": 85,
+          "height": 23
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "188x18",
+          "shown": "188x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 47
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "1080x607",
+          "shown": "486x604",
+          "alt": "Two brick walls frame a view down to a small square with a well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 122
+        },
+        {
+          "file": "1920-_DSC4314_Alessandro_Coyle.jpg",
+          "natural": "627x352",
+          "shown": "282x353",
+          "alt": "A lounge with wicker chairs and tall windows from floor to ceiling looks over the valley, with the abbey in the distance.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1244
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "627x352",
+          "shown": "282x353",
+          "alt": "In Caterina a fire is lit in the fireplace, with two pale armchairs and, beyond, a white kitchen and a dining table.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1356
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "282x353",
+          "alt": "In Patrizia dark beams cross the ceiling above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2207
+        },
+        {
+          "file": "1080-Bottega4.jpg",
+          "natural": "0x0",
+          "shown": "282x431",
+          "alt": "In a brick-walled room under a brick vault, a long wooden table is laid with boards of cured meats and wine.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2737
+        }
+      ],
+      "fonts": [
+        "Figtree 400 normal",
+        "Figtree 500 normal",
+        "Figtree 600 normal",
+        "Fraunces 300 400 italic",
+        "Fraunces 300 400 normal"
+      ],
+      "lcp": {
+        "ms": 580,
+        "el": "img",
+        "url": "1920-Chiusure_1355138.jpg"
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 493.5,
+        "byTypeKB": {
+          "Document": 20.9,
+          "Stylesheet": 24.6,
+          "Script": 0.8,
+          "Image": 282,
+          "Font": 165.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "tablet": {
+      "viewport": {
+        "width": 768,
+        "height": 1024,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 768,
+        "scrollHeight": 4769
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 224,
+          "bottom": 353
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 50,
+          "bottom": 94
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 51,
+          "bottom": 69
+        }
+      },
+      "headings": [
+        "h1: Here the houses have names, not numbers.",
+        "h2: THE TWELVE HOUSES",
+        "h3: Beatrice",
+        "h3: Caterina",
+        "h3: Diana",
+        "h3: Eleonora",
+        "h3: Franca",
+        "h3: Gina",
+        "h3: Isabella",
+        "h3: Jenner",
+        "h3: Luna",
+        "h3: Maria",
+        "h3: Ortensia",
+        "h3: Patrizia",
+        "h2: THE TABLE",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "176x17",
+          "shown": "176x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 51
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "806x453",
+          "shown": "338x422",
+          "alt": "Two brick walls frame a view down to a small square with a well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 188
+        },
+        {
+          "file": "1920-_DSC4314_Alessandro_Coyle.jpg",
+          "natural": "491x276",
+          "shown": "220x275",
+          "alt": "A lounge with wicker chairs and tall windows from floor to ceiling looks over the valley, with the abbey in the distance.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1248
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "491x276",
+          "shown": "220x275",
+          "alt": "In Caterina a fire is lit in the fireplace, with two pale armchairs and, beyond, a white kitchen and a dining table.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1613
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "220x275",
+          "alt": "In Patrizia dark beams cross the ceiling above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3198
+        },
+        {
+          "file": "1080-Bottega4.jpg",
+          "natural": "0x0",
+          "shown": "220x275",
+          "alt": "In a brick-walled room under a brick vault, a long wooden table is laid with boards of cured meats and wine.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3655
+        }
+      ],
+      "fonts": [
+        "Figtree 400 normal",
+        "Figtree 500 normal",
+        "Figtree 600 normal",
+        "Fraunces 300 400 italic",
+        "Fraunces 300 400 normal"
+      ],
+      "lcp": {
+        "ms": 288,
+        "el": "p.names",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 446.1,
+        "byTypeKB": {
+          "Document": 20.9,
+          "Stylesheet": 24.2,
+          "Script": 0.8,
+          "Image": 235.1,
+          "Font": 165.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 6556
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 253,
+          "bottom": 386
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 59,
+          "bottom": 103
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 73,
+          "bottom": 89
+        }
+      },
+      "headings": [
+        "h1: Here the houses have names, not numbers.",
+        "h2: THE TWELVE HOUSES",
+        "h3: Beatrice",
+        "h3: Caterina",
+        "h3: Diana",
+        "h3: Eleonora",
+        "h3: Franca",
+        "h3: Gina",
+        "h3: Isabella",
+        "h3: Jenner",
+        "h3: Luna",
+        "h3: Maria",
+        "h3: Ortensia",
+        "h3: Patrizia",
+        "h2: THE TABLE",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "156x15",
+          "shown": "156x16",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 73
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "624x351",
+          "shown": "281x351",
+          "alt": "Two brick walls frame a view down to a small square with a well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 699
+        },
+        {
+          "file": "1920-_DSC4314_Alessandro_Coyle.jpg",
+          "natural": "467x263",
+          "shown": "211x263",
+          "alt": "A lounge with wicker chairs and tall windows from floor to ceiling looks over the valley, with the abbey in the distance.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1903
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "0x0",
+          "shown": "211x263",
+          "alt": "In Caterina a fire is lit in the fireplace, with two pale armchairs and, beyond, a white kitchen and a dining table.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2398
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "211x263",
+          "alt": "In Patrizia dark beams cross the ceiling above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4386
+        },
+        {
+          "file": "1080-Bottega4.jpg",
+          "natural": "0x0",
+          "shown": "211x263",
+          "alt": "In a brick-walled room under a brick vault, a long wooden table is laid with boards of cured meats and wine.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4831
+        }
+      ],
+      "fonts": [
+        "Figtree 400 normal",
+        "Figtree 500 normal",
+        "Figtree 600 normal",
+        "Fraunces 300 400 italic",
+        "Fraunces 300 400 normal"
+      ],
+      "lcp": {
+        "ms": 172,
+        "el": "p.hero__lede",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 556.2,
+        "byTypeKB": {
+          "Document": 20.9,
+          "Stylesheet": 24.2,
+          "Script": 0.8,
+          "Image": 345.2,
+          "Font": 165.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "small": {
+      "viewport": {
+        "width": 320,
+        "height": 640,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 320,
+        "scrollHeight": 6469
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 269,
+          "bottom": 379
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 59,
+          "bottom": 103
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 73,
+          "bottom": 89
+        }
+      },
+      "headings": [
+        "h1: Here the houses have names, not numbers.",
+        "h2: THE TWELVE HOUSES",
+        "h3: Beatrice",
+        "h3: Caterina",
+        "h3: Diana",
+        "h3: Eleonora",
+        "h3: Franca",
+        "h3: Gina",
+        "h3: Isabella",
+        "h3: Jenner",
+        "h3: Luna",
+        "h3: Maria",
+        "h3: Ortensia",
+        "h3: Patrizia",
+        "h2: THE TABLE",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "156x15",
+          "shown": "156x16",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 73
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "512x288",
+          "shown": "230x288",
+          "alt": "Two brick walls frame a view down to a small square with a well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 718
+        },
+        {
+          "file": "1920-_DSC4314_Alessandro_Coyle.jpg",
+          "natural": "384x216",
+          "shown": "173x216",
+          "alt": "A lounge with wicker chairs and tall windows from floor to ceiling looks over the valley, with the abbey in the distance.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1842
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "0x0",
+          "shown": "173x216",
+          "alt": "In Caterina a fire is lit in the fireplace, with two pale armchairs and, beyond, a white kitchen and a dining table.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2334
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "173x216",
+          "alt": "In Patrizia dark beams cross the ceiling above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4274
+        },
+        {
+          "file": "1080-Bottega4.jpg",
+          "natural": "0x0",
+          "shown": "173x216",
+          "alt": "In a brick-walled room under a brick vault, a long wooden table is laid with boards of cured meats and wine.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4691
+        }
+      ],
+      "fonts": [
+        "Figtree 400 normal",
+        "Figtree 500 normal",
+        "Figtree 600 normal",
+        "Fraunces 300 400 italic",
+        "Fraunces 300 400 normal"
+      ],
+      "lcp": {
+        "ms": 148,
+        "el": "p.hero__lede",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 311.5,
+        "byTypeKB": {
+          "Document": 20.9,
+          "Stylesheet": 24.2,
+          "Script": 0.8,
+          "Image": 100.5,
+          "Font": 165.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-tablet.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-tablet-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-tablet-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-mobile-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-small.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-small-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/en-small-open.jpg"
+  ],
+  "faults": []
+}

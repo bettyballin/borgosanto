@@ -1,0 +1,587 @@
+/* ==========================================================================
+   Borgo Santo · concept study · direction C, "Il libro del borgo"
+   The home page set like the page of a book: a dateline, an opening sentence,
+   a contents list, a calendar, small numbered plates.
+
+   One grid of twelve columns runs from the header to the footer. It is read
+   as three zones of four columns: A (marker and title), B (text), C (margin:
+   plates, reservation, pointers).
+
+   1. Tokens          5. Reservation chooser    9. The year (calendar)
+   2. Base            6. First screen          10. Colophon (footer)
+   3. Page frame      7. Plates                11. Wider than a phone
+   4. Header          8. Contents              12. Motion
+   ========================================================================== */
+
+/* 1. Tokens
+   ========================================================================== */
+:root {
+  /* Colour */
+  --pergamena: #F3ECDD;       /* page */
+  --velina: #DDD0B8;          /* picture grounds, labels on the dark panel */
+  --rubrica: #B0321C;         /* numerals, initial, dates, links */
+  --cipresso: #2D3B32;        /* concept bar and colophon */
+  --azzurro: #4F7083;         /* lines and large text only (4.49:1 on the page) */
+  --azzurro-testo: #486879;   /* the same blue one step darker, for captions (5.0:1) */
+  --inchiostro: #211D1A;      /* ink */
+  --riga: var(--inchiostro);  /* rule */
+  --riga-tenue: #CDBFA6;      /* light rule between rows: velina, one step darker */
+  --riga-scura: #56635A;      /* rule on the dark panel */
+
+  /* Type */
+  --serif: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --caps: "Spectral SC", "Spectral", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-h1: clamp(2rem, 0.975rem + 5.2vw, 4.125rem);           /* 32 to 66 */
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);            /* 28 to 40 */
+  --fs-h3: clamp(1.5rem, 1.38rem + 0.5vw, 1.75rem);           /* 24 to 28 */
+  --fs-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);   /* 19 to 23 */
+  --fs-text: 1.1875rem;       /* 19 */
+  --fs-small: 1.0625rem;      /* 17: notes, colophon */
+  --fs-caption: 0.9375rem;    /* captions */
+  --fs-label: 0.8125rem;      /* small capitals */
+  --fs-mono: 0.8125rem;       /* dates and figures */
+  --lh-text: 1.6;
+  --track-caps: 0.08em;
+
+  /* Space */
+  --gap: 1.5rem;
+  --margin: clamp(1rem, 5vw, 4rem);
+  --page: 75rem;
+  --row: 1.25rem;                              /* padding above a ruled row */
+  --section: clamp(4rem, 2.75rem + 5vw, 6.25rem);
+
+  /* Measure */
+  --measure: 30em;            /* about 66 characters of Spectral */
+}
+
+/* 2. Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--pergamena);
+  color: var(--inchiostro);
+  font-family: var(--serif);
+  font-size: var(--fs-text);
+  font-weight: 400;
+  line-height: var(--lh-text);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul, ol, figure, address { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; height: auto; }
+abbr { text-decoration: none; }
+.nb { white-space: nowrap; }
+
+a {
+  color: var(--rubrica);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease;
+}
+a:hover { text-decoration-line: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--rubrica);
+  outline-offset: 3px;
+}
+
+::selection { background: var(--velina); color: var(--inchiostro); }
+
+/* Small capitals: nav, labels, pointers */
+.label,
+.descriptor,
+.chapters a,
+.lang a,
+.reserve-label,
+.toc-link {
+  font-family: var(--caps);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--track-caps);
+}
+
+/* Mono: dateline, dates, telephone and registration numbers */
+.folio,
+.when,
+.tav,
+.tel,
+.figure {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  font-variant-numeric: normal;
+  letter-spacing: 0.01em;
+}
+
+/* 3. Page frame
+   ========================================================================== */
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--page));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 30;
+  top: 0.5rem;
+  left: var(--margin);
+  padding: 0.8rem 1rem;
+  background: var(--pergamena);
+  border: 1px solid var(--riga);
+  color: var(--inchiostro);
+  font-size: var(--fs-small);
+  line-height: 1.25;
+  transform: translateY(-300%);
+}
+.skip-link:focus { transform: none; }
+
+.concept {
+  background: var(--cipresso);
+  color: var(--pergamena);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.concept p { padding-block: 0.5rem; }
+.concept a { color: inherit; text-decoration-line: underline; }
+.concept :focus-visible { outline-color: var(--pergamena); }
+
+/* 4. Header
+   ========================================================================== */
+.masthead-band { position: relative; z-index: 10; }
+
+.masthead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand reserve"
+    "nav   nav";
+  align-items: end;
+  align-items: last baseline;
+  column-gap: 0.5rem;
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--riga);
+}
+
+.brand {
+  grid-area: brand;
+  justify-self: start;
+  display: grid;
+  row-gap: 0.45rem;
+  padding-block: 0.25rem 0.5rem;
+  color: var(--inchiostro);
+}
+.brand:hover { text-decoration: none; color: var(--inchiostro); }
+.wordmark {
+  width: 11.5625rem;          /* 185 px: the width of the descriptor under it */
+  filter: brightness(0);
+  opacity: 0.88;
+}
+.descriptor { white-space: nowrap; letter-spacing: 0.085em; }
+
+/* Phone: the wordmark and Reserve share the first line; the five words stand
+   in three columns on two lines, and the language switch closes the second. */
+.tools { display: contents; }
+.reserve { grid-area: reserve; }
+.lang {
+  grid-area: nav;
+  justify-self: end;
+  align-self: end;
+  display: flex;
+  margin-right: -0.9375rem;   /* the glyphs, not the 44 px boxes, meet the edge */
+}
+.lang a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--inchiostro);
+  text-transform: lowercase;
+}
+.lang a:hover { color: var(--rubrica); text-decoration: none; }
+.lang a[aria-current="true"] {
+  text-decoration-line: underline;
+  text-underline-offset: 0.35em;
+}
+
+.chapters { grid-area: nav; }
+.chapters ul {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+}
+.chapters a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--inchiostro);
+  white-space: nowrap;
+}
+.chapters a:hover { color: var(--rubrica); text-decoration: none; }
+
+/* 5. Reservation chooser
+   A <details>: it opens with the keyboard and without JavaScript.
+   The same list of three choices stands open in the first screen.
+   ========================================================================== */
+.reserve summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-left: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+.reserve summary::-webkit-details-marker { display: none; }
+.reserve summary:focus-visible { outline: none; }
+.reserve summary:focus-visible .reserve-label { outline: 2px solid var(--rubrica); outline-offset: 3px; }
+
+.reserve-label {
+  display: block;
+  padding: 0.4rem 0.8rem 0.5rem;
+  border: 1px solid var(--riga);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.reserve summary:hover .reserve-label,
+.reserve[open] .reserve-label {
+  color: var(--rubrica);
+  border-color: var(--rubrica);
+}
+
+.reserve-panel {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding-inline: 1rem;
+  background: var(--pergamena);
+  border: 1px solid var(--riga);
+}
+
+.choices li {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 2fr) 3fr;
+  column-gap: 1rem;
+  align-items: baseline;
+  border-top: 1px solid var(--riga-tenue);
+}
+.choices li:first-child { border-top: 0; }
+.choices li > a:first-child {
+  display: block;
+  padding-block: 0.65rem 0.75rem;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+.choices .note { font-size: var(--fs-small); line-height: 1.3; }
+.choices .tel {
+  display: block;
+  padding-block: 0.9rem;
+  font-size: var(--fs-mono);
+  white-space: nowrap;
+}
+
+.reserve-box {
+  padding-inline: 1rem;
+  border: 1px solid var(--riga);
+}
+.reserve-box .label {
+  margin-inline: -1rem;
+  padding: 0.7rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--riga);
+}
+
+/* 6. First screen
+   Phone order: dateline, headline, lead, reservation, plate.
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: var(--gap);
+  padding-block: clamp(1.25rem, 3.5vw, 3rem) var(--section);
+}
+.hero > * { grid-column: 1 / -1; }
+
+.folio {
+  margin-bottom: clamp(1rem, 3vw, 2.5rem);
+  font-size: clamp(0.75rem, 0.55rem + 1vw, 0.8125rem);
+  line-height: 1.4;
+}
+.folio time { color: var(--rubrica); white-space: nowrap; }
+
+h1 {
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h1 span { white-space: nowrap; }
+h1::first-letter { color: var(--rubrica); }
+
+.lead {
+  max-width: var(--measure);
+  margin-top: clamp(1.125rem, 2.5vw, 2rem);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.hero-side {
+  display: grid;
+  gap: 2rem var(--gap);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+/* 7. Plates
+   Always 4:3, always captioned "Tav. N · place. Photograph: name."
+   ========================================================================== */
+.plate img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--velina);
+}
+.plate-ii img { object-position: 50% 50%; }
+.plate-iii img { object-position: 50% 50%; }
+
+.plate figcaption {
+  margin-top: 0.6rem;
+  color: var(--azzurro-testo);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.tav {
+  color: var(--rubrica);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* 8. Contents
+   ========================================================================== */
+.section { padding-bottom: var(--section); }
+
+.section-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 0.75rem;
+  align-items: baseline;
+  padding-block: var(--row) clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--riga);
+}
+.section-head > * { grid-column: 1 / -1; }
+.section-head h2 {
+  font-size: var(--fs-h2);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.section-head p { max-width: var(--measure); text-wrap: pretty; }
+
+.toc-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: var(--row) 0.5rem;
+  border-top: 1px solid var(--riga-tenue);
+  scroll-margin-top: 1rem;
+}
+.toc-num { color: var(--rubrica); }   /* chapter numerals: rubricated, at title size */
+.toc-num,
+.toc-title,
+.what h3 {
+  font-size: var(--fs-h3);
+  font-weight: 300;
+  line-height: 1.15;
+}
+.toc-text,
+.toc-link { grid-column: 2; }
+.toc-text { margin-top: 0.4rem; text-wrap: pretty; }
+.toc-link {
+  justify-self: start;
+  padding-block: 0.9rem;
+}
+.toc-link::after { content: ""; position: absolute; inset: 0; }   /* the whole row is the target */
+.toc-row:hover .toc-link { text-decoration-line: underline; }
+.toc-row:target .toc-title { color: var(--rubrica); }
+
+/* 9. The year (calendar)
+   ========================================================================== */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.calendar > * { grid-column: 1 / -1; }
+
+.entry {
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: var(--row) 2rem;
+  border-top: 1px solid var(--riga-tenue);
+}
+.entry > * { grid-column: 1 / -1; }
+
+.when { margin-bottom: 0.35rem; line-height: 1.5; color: var(--rubrica); }
+.when > span { display: block; }
+.when-sub { color: var(--inchiostro); }
+
+.what p { max-width: var(--measure); margin-top: 0.6rem; text-wrap: pretty; }
+
+.calendar .plate { padding-block: 0.25rem 2.25rem; }
+
+/* 10. Colophon (footer)
+   ========================================================================== */
+.colophon {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem;
+  background: var(--cipresso);
+  color: var(--pergamena);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+.colophon .label { color: var(--velina); }
+.colophon a {
+  display: inline-block;
+  padding-block: 0.75rem;
+  color: inherit;
+  text-decoration-line: underline;
+}
+.colophon :focus-visible { outline-color: var(--pergamena); }
+.colophon .figure { font-size: var(--fs-mono); }
+
+.colophon-grid {
+  display: grid;
+  gap: 1.75rem var(--gap);
+  margin-top: 1.5rem;
+  padding-top: var(--row);
+  border-top: 1px solid var(--riga-scura);
+}
+.colophon-grid .label { margin-bottom: 0.5rem; }
+
+.colophon-foot {
+  display: grid;
+  gap: 0.25rem var(--gap);
+  align-items: baseline;
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--riga-scura);
+}
+
+/* 11. Wider than a phone
+   ========================================================================== */
+
+/* Tablet: two zones */
+@media (min-width: 48rem) {
+  .masthead { grid-template-areas: "brand tools" "nav nav"; }
+  .tools { grid-area: tools; display: flex; align-items: baseline; }
+  .reserve { grid-area: auto; }
+  .lang { grid-area: auto; justify-self: auto; align-self: auto; margin-right: 0; }
+  .chapters ul { display: flex; gap: 2rem; }
+  .reserve-panel { width: calc(50% - var(--gap) / 2); }
+
+  .hero-side { grid-template-columns: 1fr 1fr; }
+
+  .section-head h2 { grid-column: 1 / 6; }
+  .section-head p { grid-column: 6 / 13; }
+
+  .toc-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding-bottom: 0.75rem;
+  }
+  .toc-num { grid-column: 1; }
+  .toc-title { grid-column: 2 / 6; }
+  .toc-text,
+  .toc-link { grid-column: 6 / 13; }
+  .toc-text { margin-top: 0; }
+
+  .when { grid-column: 1 / 6; margin-bottom: 0; }
+  .what,
+  .calendar .plate { grid-column: 6 / 13; }
+
+  .colophon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Desktop: three zones */
+@media (min-width: 70rem) {
+  .reserve-panel { width: calc((100% - 2 * var(--gap)) / 3); }
+
+  .folio,
+  .hero-text { grid-column: 1 / 9; }
+  .hero-text { grid-row: 2; }
+  .hero-side {
+    grid-column: 9 / 13;
+    grid-row: 1 / span 2;
+    grid-template-columns: 1fr;
+    margin-top: 0.3rem;
+  }
+  .hero-side .plate { order: -1; }
+
+  .section-head h2 { grid-column: 1 / 5; }
+  .section-head p { grid-column: 5 / 9; }
+
+  .toc-row { padding-bottom: var(--row); }
+  .toc-title { grid-column: 2 / 5; }
+  .toc-text { grid-column: 5 / 9; }
+  .toc-link { grid-column: 9 / 13; padding-block: 0; }
+
+  .entry { grid-column: 1 / 9; }
+  .entry-1 { grid-row: 1; }
+  .entry-2 { grid-row: 2; }
+  .entry-3 { grid-row: 3; }
+  .entry-4 { grid-row: 4; }
+  .when { grid-column: 1 / 5; }
+  .what { grid-column: 5 / 9; }
+  .calendar .plate { grid-column: 9 / 13; padding-block: calc(var(--row) + 0.45rem) 2rem; }
+  .plate-ii { grid-row: 1 / span 2; }
+  .plate-iii { grid-row: 3 / span 2; }
+
+  .colophon a { padding-block: 0; }
+  .colophon-foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colophon-foot > span { grid-column: 1 / 3; }
+}
+
+/* Wide desktop: the header on one line, the navigation starting at zone B */
+@media (min-width: 80rem) {
+  .masthead {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas: none;
+    column-gap: var(--gap);
+    padding-bottom: 0.25rem;
+  }
+  .brand { grid-area: auto; grid-column: 1 / 5; grid-row: 1; }
+  .chapters { grid-area: auto; grid-column: 5 / 10; grid-row: 1; }
+  .tools { grid-area: auto; grid-column: 10 / 13; grid-row: 1; justify-self: end; }
+}
+
+/* 12. Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

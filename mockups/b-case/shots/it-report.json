@@ -1,0 +1,450 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/it.html",
+  "checkedAt": "2026-12-14T17:38:27.487Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 3577
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 178,
+          "bottom": 402
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 46,
+          "bottom": 90
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 47,
+          "bottom": 66
+        }
+      },
+      "headings": [
+        "h1: Qui le case hanno un nome, non un numero.",
+        "h2: LE DODICI CASE",
+        "h3: Beatrice",
+        "h3: Caterina",
+        "h3: Diana",
+        "h3: Eleonora",
+        "h3: Franca",
+        "h3: Gina",
+        "h3: Isabella",
+        "h3: Jenner",
+        "h3: Luna",
+        "h3: Maria",
+        "h3: Ortensia",
+        "h3: Patrizia",
+        "h2: LA TAVOLA",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: Il bar"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a",
+          "text": "Diario",
+          "width": 39,
+          "height": 48
+        },
+        {
+          "el": "a",
+          "text": "EN",
+          "width": 27,
+          "height": 40
+        },
+        {
+          "el": "a",
+          "text": "IT",
+          "width": 29,
+          "height": 40
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Beatrice",
+          "width": 164,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Caterina",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Diana",
+          "width": 147,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Eleonora",
+          "width": 167,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Franca",
+          "width": 154,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Gina",
+          "width": 140,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Isabella",
+          "width": 159,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Jenner",
+          "width": 155,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Luna",
+          "width": 142,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Maria",
+          "width": 146,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Ortensia",
+          "width": 165,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.house__link",
+          "text": "Leggete di più su Patrizia",
+          "width": 158,
+          "height": 20
+        },
+        {
+          "el": "a.textlink.venue__link",
+          "text": "Prenotate un tavolo",
+          "width": 124,
+          "height": 20
+        },
+        {
+          "el": "a.tel",
+          "text": "+39 0577 134 1121",
+          "width": 142,
+          "height": 23
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 151,
+          "height": 23
+        },
+        {
+          "el": "a.is-underlined",
+          "text": "Accessibilità",
+          "width": 84,
+          "height": 23
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "188x18",
+          "shown": "188x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 47
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "1080x607",
+          "shown": "486x604",
+          "alt": "Due muri di mattoni incorniciano la vista che scende su una piccola piazza con un pozzo; oltre, i tetti e la foschia.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 122
+        },
+        {
+          "file": "1920-_DSC4314_Alessandro_Coyle.jpg",
+          "natural": "627x352",
+          "shown": "282x353",
+          "alt": "Un salotto con poltrone di vimini e vetrate dal pavimento al soffitto si affaccia sulla valle, con l’abbazia in lontananza.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1244
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "627x352",
+          "shown": "282x353",
+          "alt": "In Caterina il fuoco è acceso nel camino, con due poltrone chiare e, più in là, una cucina bianca e un tavolo da pranzo.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1356
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "282x353",
+          "alt": "In Patrizia travi scure attraversano il soffitto sopra un pavimento di piastrelle decorate, poltrone verde petrolio e finestre ad arco, con la cucina sul fondo.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2218
+        },
+        {
+          "file": "1080-Bottega4.jpg",
+          "natural": "0x0",
+          "shown": "282x431",
+          "alt": "In una sala con pareti e volta di mattoni, un lungo tavolo di legno è apparecchiato con taglieri di salumi e vino.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2767
+        }
+      ],
+      "fonts": [
+        "Figtree 400 normal",
+        "Figtree 500 normal",
+        "Figtree 600 normal",
+        "Fraunces 300 400 italic",
+        "Fraunces 300 400 normal"
+      ],
+      "lcp": {
+        "ms": 664,
+        "el": "img",
+        "url": "1920-Chiusure_1355138.jpg"
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 493.4,
+        "byTypeKB": {
+          "Document": 20.5,
+          "Stylesheet": 24.6,
+          "Script": 0.8,
+          "Image": 282.4,
+          "Font": 165.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 6517
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 253,
+          "bottom": 386
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 59,
+          "bottom": 103
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 73,
+          "bottom": 89
+        }
+      },
+      "headings": [
+        "h1: Qui le case hanno un nome, non un numero.",
+        "h2: LE DODICI CASE",
+        "h3: Beatrice",
+        "h3: Caterina",
+        "h3: Diana",
+        "h3: Eleonora",
+        "h3: Franca",
+        "h3: Gina",
+        "h3: Isabella",
+        "h3: Jenner",
+        "h3: Luna",
+        "h3: Maria",
+        "h3: Ortensia",
+        "h3: Patrizia",
+        "h2: LA TAVOLA",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: Il bar"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "156x15",
+          "shown": "156x16",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 73
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "624x351",
+          "shown": "281x351",
+          "alt": "Due muri di mattoni incorniciano la vista che scende su una piccola piazza con un pozzo; oltre, i tetti e la foschia.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 699
+        },
+        {
+          "file": "1920-_DSC4314_Alessandro_Coyle.jpg",
+          "natural": "467x263",
+          "shown": "211x263",
+          "alt": "Un salotto con poltrone di vimini e vetrate dal pavimento al soffitto si affaccia sulla valle, con l’abbazia in lontananza.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1903
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "0x0",
+          "shown": "211x263",
+          "alt": "In Caterina il fuoco è acceso nel camino, con due poltrone chiare e, più in là, una cucina bianca e un tavolo da pranzo.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2424
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "211x263",
+          "alt": "In Patrizia travi scure attraversano il soffitto sopra un pavimento di piastrelle decorate, poltrone verde petrolio e finestre ad arco, con la cucina sul fondo.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4316
+        },
+        {
+          "file": "1080-Bottega4.jpg",
+          "natural": "0x0",
+          "shown": "211x263",
+          "alt": "In una sala con pareti e volta di mattoni, un lungo tavolo di legno è apparecchiato con taglieri di salumi e vino.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4761
+        }
+      ],
+      "fonts": [
+        "Figtree 400 normal",
+        "Figtree 500 normal",
+        "Figtree 600 normal",
+        "Fraunces 300 400 italic",
+        "Fraunces 300 400 normal"
+      ],
+      "lcp": {
+        "ms": 260,
+        "el": "p.hero__lede",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 556.2,
+        "byTypeKB": {
+          "Document": 20.5,
+          "Stylesheet": 24.2,
+          "Script": 0.8,
+          "Image": 345.6,
+          "Font": 165.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/it-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/it-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/it-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/it-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/it-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/b-case/shots/it-mobile-open.jpg"
+  ],
+  "faults": []
+}

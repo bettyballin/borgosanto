@@ -1,0 +1,1263 @@
+/* ==========================================================================
+   Borgo Santo · concept study · direction A · Sopra le Crete
+   One landscape print mounted on paper, a quiet sans, three figures.
+
+   Contents
+     1. Tokens
+     2. Base
+     3. Page grid and shared pieces
+     4. Concept bar
+     5. Header: wordmark, navigation, language, Reserve
+     6. Reserve chooser
+     7. First screen: print, headline, sentence, reservation line
+     8. Captions
+     9. Three figures
+    10. The land
+    11. Footer
+    12. Up to 375px: narrow phones
+    13. From 30em: the navigation stands left
+    14. From 44em: tablet
+    15. From 64em: desktop
+    16. Motion
+   ========================================================================== */
+
+
+/* 1. Tokens
+   ========================================================================== */
+
+:root {
+  /* Colour, named after the clay country */
+  --biancana: #f3f1eb;   /* page */
+  --creta: #d5d3ca;      /* mats and rules */
+  --mattaione: #666c64;  /* secondary text */
+  --cielo: #4f6b7c;      /* links, the one accent */
+  --stoppia: #a28148;    /* large figures only. Brief: #b8975a, darkened to reach 3:1 on the page */
+  --calanco: #20262a;    /* ink */
+
+  --paper: var(--biancana);
+  --mat: var(--creta);
+  --rule: var(--creta);
+  --ink: var(--calanco);
+  --ink-quiet: var(--mattaione);
+  --accent: var(--cielo);
+  --figure: var(--stoppia);
+
+  /* Type */
+  --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  --fs-display: clamp(2.5rem, 13.2vw, 4.25rem);   /* h1, phone and tablet */
+  --fs-title: clamp(1.875rem, 1.35rem + 2.3vw, 3.5rem);
+  --fs-figure: clamp(5.5rem, 28vw, 8rem);
+  --fs-choice: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --fs-text: clamp(1.0625rem, 1.03rem + 0.14vw, 1.125rem);
+  --fs-nav: 0.8125rem;
+  --fs-small: 0.8125rem;
+  --fs-label: 0.71875rem;
+
+  --lh-display: 1.02;
+  --lh-text: 1.55;
+  --track-display: -0.02em;
+  --track-label: 0.16em;
+
+  /* Space */
+  --margin: clamp(1rem, 5vw, 2.5rem);
+  --gutter: clamp(0.75rem, 1.7vw, 1.5rem);
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --section: clamp(4.5rem, 3rem + 6.5vw, 9rem);
+
+  /* Measure */
+  --measure: 29em;         /* about 66 characters of this face */
+  --page-max: 100rem;
+  --screen-cap: 57.5rem;   /* the first screen is never taller than this */
+  --tap: 2.75rem;          /* 44px */
+
+  /* Header and first screen */
+  --mark-w: 9.375rem;      /* wordmark, 10:1 */
+  --place-track: 0.07em;   /* sets the descriptor to the width of the wordmark */
+  --reserve-w: 3.25rem;
+  --top: 10.25rem;         /* concept bar plus header, used to fit the first screen */
+  --print-min: 12rem;
+}
+
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--s-6);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-text);
+  font-weight: 400;
+  line-height: var(--lh-text);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+figure,
+address {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--creta);
+  color: var(--ink);
+}
+
+abbr {
+  text-decoration: none;
+}
+
+
+/* 3. Page grid and shared pieces
+   ========================================================================== */
+
+/* One frame for the bar, the header, every section and the footer. */
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--page-max));
+  margin-inline: auto;
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+/* Italian words and place names at display size */
+.voce {
+  font-family: var(--serif);
+  font-size: 1.12em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+/* Italian words in English running text */
+i[lang] {
+  font-style: italic;
+}
+
+/* words for screen readers only: they make the reservation links clear out of context */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* compounds that must not break at their hyphen */
+.nb {
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: var(--margin);
+  z-index: 10;
+  padding: var(--s-3) var(--s-4);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-small);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  color: var(--paper);
+  transform: none;
+}
+
+.section-label {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+
+/* 4. Concept bar
+   ========================================================================== */
+
+.concept {
+  background: var(--mat);
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.concept p {
+  padding-block: 0.5rem;
+}
+
+.concept a {
+  color: inherit;
+}
+
+
+/* 5. Header: wordmark, navigation, language, Reserve
+   ========================================================================== */
+
+.site-header {
+  padding-top: var(--s-2);
+}
+
+.header-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+/* The wordmark sits on the centre line of the first 44px; the descriptor hangs under it. */
+.brand {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  padding-top: calc((var(--tap) - var(--mark-w) / 10) / 2);
+  padding-bottom: var(--s-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: var(--mark-w);
+  filter: brightness(0);
+  opacity: 0.88;
+}
+
+.brand-place {
+  display: block;
+  margin-top: 0.5625rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--place-track);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-quiet);
+}
+
+.lang {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin-right: calc(var(--reserve-w) + var(--lang-gap, 0.5rem));
+}
+
+.lang ul {
+  display: flex;
+}
+
+/* The two codes stand close together; each hit area grows outwards to 44px. */
+.lang a {
+  display: grid;
+  align-items: center;
+  min-width: var(--tap);
+  height: var(--tap);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+.lang li:first-child a {
+  justify-items: end;
+  padding-right: 0.4rem;
+}
+
+.lang li:last-child a {
+  justify-items: start;
+  padding-left: 0.4rem;
+}
+
+.lang a abbr {
+  margin-right: calc(-1 * var(--track-label));
+}
+
+.lang a[aria-current] {
+  color: var(--ink);
+}
+
+.lang a:hover {
+  color: var(--accent);
+}
+
+.site-nav {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-top: 1px solid var(--rule);
+}
+
+/* Phone: the five words share the row. Every link takes half of the gap on each
+   side, so the gaps are equal and the hit areas touch. */
+.site-nav ul {
+  display: flex;
+}
+
+.site-nav li {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.site-nav li:first-child,
+.site-nav li:last-child {
+  flex-grow: 0.5;
+}
+
+.site-nav a {
+  display: grid;
+  place-items: center;
+  height: var(--tap);
+  font-size: var(--fs-nav);
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* the outer two keep their word on the page edge and grow into the margin instead */
+.site-nav li:first-child a {
+  justify-items: start;
+  margin-left: -0.5rem;
+  padding-left: 0.5rem;
+}
+
+.site-nav li:last-child a {
+  justify-items: end;
+  margin-right: -0.5rem;
+  padding-right: 0.5rem;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+
+/* 6. Reserve chooser
+   A <details> element: it opens with the keyboard and without JavaScript.
+   The word sits in the header line; the three choices open in the flow of the
+   page, under the header, so nothing is ever laid over the photograph.
+   ========================================================================== */
+
+.reserve {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.reserve > summary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center end;
+  min-width: var(--tap);
+  height: var(--tap);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.reserve > summary::-webkit-details-marker {
+  display: none;
+}
+
+.reserve > summary span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.5em;
+}
+
+.reserve > summary:hover,
+.reserve[open] > summary {
+  color: var(--accent);
+}
+
+.reserve-panel {
+  border-top: 1px solid var(--ink);
+}
+
+.choice {
+  position: relative;
+  padding-block: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.choice-link {
+  display: block;
+  padding-block: 0.5rem 0.375rem;
+  font-size: var(--fs-choice);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* the whole cell answers to the choice */
+.choice-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.choice-word {
+  border-bottom: 1px solid var(--accent);
+}
+
+.choice-link:hover {
+  color: var(--accent);
+}
+
+.choice-note {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+  text-wrap: balance;
+}
+
+.choice-note a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  padding-block: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.choice-note a:hover {
+  color: var(--accent);
+}
+
+
+/* 7. First screen: print, headline, sentence, reservation line
+   The print takes whatever height the first screen has left.
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  min-height: calc(min(100vh, var(--screen-cap)) - var(--top));
+  padding-bottom: var(--s-5);
+}
+
+@supports (height: 100svh) {
+  .hero {
+    min-height: calc(min(100svh, var(--screen-cap)) - var(--top));
+  }
+}
+
+.print {
+  display: grid;
+  grid-template-rows: minmax(var(--print-min), 1fr) auto;
+  min-height: 0;
+}
+
+.print-frame,
+.plate-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--mat);
+}
+
+.print-frame img,
+.plate-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* the crop for the narrow format: clouds, horizon, lit fields, the clay at the foot */
+.print-frame img {
+  object-position: 62% 50%;
+}
+
+.hero h1 {
+  margin-top: var(--s-5);
+  margin-left: -0.02em;
+  font-size: var(--fs-display);
+  font-weight: 300;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+.hero h1 .line {
+  display: block;
+}
+
+.hero-text {
+  margin-top: var(--s-4);
+}
+
+.lede {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.reserve-line {
+  margin-top: var(--s-5);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--ink);
+}
+
+.reserve-line .label {
+  color: var(--ink);
+}
+
+.reserve-line ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-6);
+}
+
+.reserve-line a {
+  display: grid;
+  place-items: center start;
+  min-width: var(--tap);
+  height: var(--tap);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+/* 8. Captions
+   One pattern: the place, one sentence, the photographer.
+   ========================================================================== */
+
+.caption {
+  padding-top: var(--s-2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-quiet);
+  text-wrap: pretty;
+}
+
+.caption-place {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.caption-credit {
+  display: block;
+}
+
+
+/* 9. Three figures
+   ========================================================================== */
+
+.figures {
+  padding-top: var(--section);
+}
+
+.figure-row {
+  display: grid;
+  row-gap: var(--s-7);
+  margin-top: var(--s-6);
+}
+
+.figure {
+  scroll-margin-top: var(--s-6);
+}
+
+.figure-head {
+  display: grid;
+}
+
+.figure-where {
+  color: var(--ink-quiet);
+}
+
+.figure-number {
+  margin-block: 0.04em 0.03em;
+  margin-left: -0.05em;
+  font-size: var(--fs-figure);
+  font-weight: 200;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums proportional-nums;
+  color: var(--figure);
+}
+
+/* The 1 of this face is tabular: bring its flag to the left edge and close the gap after it.
+   Done on ::first-letter so that the number stays one word for screen readers. */
+.lead-one::first-letter {
+  margin-inline: -0.055em -0.05em;
+}
+
+.figure-what {
+  color: var(--ink);
+}
+
+.figure-text {
+  max-width: var(--measure);
+  margin-top: var(--s-4);
+  text-wrap: balance;
+}
+
+
+/* 10. The land
+   ========================================================================== */
+
+.land {
+  padding-block: var(--section);
+  scroll-margin-top: 0;
+}
+
+.land h2 {
+  max-width: 17em;
+  margin-top: var(--s-5);
+  margin-left: -0.02em;
+  font-size: var(--fs-title);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+.land-body {
+  display: grid;
+  row-gap: var(--s-5);
+  margin-top: var(--s-6);
+}
+
+.land-body p {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.plate-frame {
+  aspect-ratio: 4 / 3;
+}
+
+/* the abbey, a little closer: the roadside poles stay under the lower edge */
+.plate-large img {
+  height: 106%;
+  object-position: 72% 50%;
+}
+
+.plate-small {
+  width: 75%;
+  justify-self: end;
+}
+
+.plate-small img {
+  object-position: 62% 60%;
+}
+
+
+/* 11. Footer
+   ========================================================================== */
+
+.site-footer {
+  padding-bottom: var(--s-7);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.facts {
+  display: grid;
+  row-gap: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  margin-bottom: var(--s-2);
+}
+
+.facts dd {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.facts a,
+.colophon a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.75rem;
+  color: var(--ink);
+}
+
+.facts a:hover,
+.colophon a:hover {
+  color: var(--accent);
+}
+
+.facts li:first-child a {
+  margin-top: -0.75rem;
+}
+
+.colophon {
+  display: grid;
+  row-gap: var(--s-2);
+  margin-top: var(--s-6);
+  font-size: var(--fs-small);
+  color: var(--ink-quiet);
+}
+
+.colophon p {
+  max-width: 44em;
+}
+
+
+/* 12. Up to 375px: narrow phones
+   The five words stay in one row: smaller, with a point between them.
+   ========================================================================== */
+
+@media (max-width: 23.4375em) {
+  :root {
+    --fs-nav: 0.75rem;
+    --reserve-w: 3rem;
+    --lang-gap: 0rem;
+  }
+
+  .reserve > summary {
+    font-size: 0.8125rem;
+  }
+
+  .site-nav li + li::before {
+    content: "\00b7";
+    content: "\00b7" / "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    font-size: var(--fs-nav);
+    line-height: 1;
+    color: var(--ink-quiet);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+}
+
+
+/* 13. From 30em: the navigation stands left
+   Wider than a phone, the five words stop sharing the row and keep one gap.
+   ========================================================================== */
+
+@media (min-width: 30em) {
+  .site-nav ul {
+    column-gap: var(--s-6);
+  }
+
+  .site-nav li,
+  .site-nav li:first-child,
+  .site-nav li:last-child {
+    flex: 0 0 auto;
+  }
+
+  /* each word keeps its place; the hit area grows 8px into the gap on both sides */
+  .site-nav li a,
+  .site-nav li:first-child a,
+  .site-nav li:last-child a {
+    justify-items: center;
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+  }
+}
+
+
+/* 14. From 44em: tablet
+   Two halves under the full-width pieces: the second starts at column 7.
+   ========================================================================== */
+
+@media (min-width: 44em) {
+  :root {
+    --fs-display: clamp(4.25rem, 10.4vw, 5rem);
+    --fs-nav: 0.9375rem;
+    --fs-figure: clamp(5.5rem, 12.2vw, 11rem);
+    --mark-w: 11.5rem;
+    --place-track: 0.178em;
+    --reserve-w: 3.5rem;
+    --lang-gap: 1rem;
+    --top: 9.625rem;
+    --print-min: 16rem;
+  }
+
+  .concept {
+    font-size: 0.78125rem;
+  }
+
+  .site-header {
+    padding-top: var(--s-3);
+  }
+
+  .brand-place {
+    font-size: var(--fs-label);
+  }
+
+  .reserve > summary {
+    font-size: 0.9375rem;
+  }
+
+  /* Chooser: three columns on the page grid */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .choice {
+    grid-column: span 4;
+    padding-block: var(--s-4) var(--s-5);
+    border-bottom: 0;
+  }
+
+  /* First screen */
+  .hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-bottom: var(--s-6);
+  }
+
+  .print,
+  .hero h1 {
+    grid-column: 1 / -1;
+  }
+
+  .print-frame img {
+    object-position: 50% 42%;
+  }
+
+  .hero h1 {
+    margin-top: var(--s-6);
+  }
+
+  .hero-text {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+    margin-top: var(--s-5);
+  }
+
+  .lede {
+    grid-column: 1 / span 6;
+  }
+
+  .reserve-line {
+    grid-column: 7 / -1;
+    margin-top: 0.4em;
+  }
+
+  .reserve-line ul {
+    column-gap: var(--s-5);
+  }
+
+  /* Captions of full-width pictures: the credit moves to the right-hand text edge */
+  .print .caption,
+  .plate-large .caption {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .print .caption-body,
+  .plate-large .caption-body {
+    grid-column: 1 / span 6;
+  }
+
+  .print .caption-credit,
+  .plate-large .caption-credit {
+    grid-column: 7 / -1;
+  }
+
+  /* Three figures as a ledger: figure left, sentence right */
+  .figure-row {
+    row-gap: 0;
+    margin-top: var(--s-6);
+  }
+
+  .figure {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+    padding-block: var(--s-5) var(--s-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .figure:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .figure-head {
+    grid-column: 1 / span 6;
+  }
+
+  .figure-text {
+    grid-column: 7 / -1;
+    margin-block: 0 -0.2em;
+  }
+
+  /* The land: the large picture across, text and the small picture below */
+  .land-body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--s-5);
+    margin-top: var(--s-7);
+  }
+
+  .plate-large {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .plate-large .plate-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .land-p1 {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+    margin-top: var(--s-4);
+  }
+
+  .land-p2 {
+    grid-column: 1 / span 6;
+    grid-row: 3;
+  }
+
+  .plate-small {
+    grid-column: 7 / -1;
+    grid-row: 2 / span 2;
+    justify-self: stretch;
+    width: auto;
+    margin-top: var(--s-4);
+  }
+
+  /* Footer */
+  .facts {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .facts > div {
+    grid-column: span 4;
+  }
+
+  .colophon {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: baseline;
+  }
+
+  .colophon p:first-child {
+    grid-column: span 4;
+  }
+
+  .colophon p:last-child {
+    grid-column: span 8;
+  }
+}
+
+
+/* 15. From 64em: desktop
+   Header, first screen, figures, land and footer share the axes of columns 1, 5 and 9.
+   ========================================================================== */
+
+@media (min-width: 64em) {
+  :root {
+    --fs-display: clamp(4rem, 6.4vw, 6rem);
+    --top: 7.5rem;
+    --print-min: 20rem;
+  }
+
+  /* Header in one line */
+  .site-header {
+    padding-top: var(--s-4);
+    padding-bottom: 1.125rem;
+  }
+
+  .header-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .brand {
+    grid-column: 1 / span 4;
+    justify-self: start;
+    padding-bottom: 0;
+  }
+
+  .site-nav {
+    grid-column: 5 / -1;
+    grid-row: 1;
+    justify-self: start;
+    border-top: 0;
+  }
+
+  .site-nav ul {
+    column-gap: clamp(1.125rem, 2vw, 1.875rem);
+  }
+
+  .lang {
+    grid-column: 9 / -1;
+  }
+
+  .reserve {
+    grid-row: 2;
+  }
+
+  .reserve-panel {
+    margin-top: var(--s-4);
+    border-top-color: var(--rule);
+  }
+
+  .choice {
+    padding-block: var(--s-5) var(--s-4);
+  }
+
+  /* First screen: headline left, sentence and reservation line right */
+  .hero {
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-bottom: var(--s-7);
+  }
+
+  /* the wide crop keeps the far ridges and brings the grey clay into the lower edge */
+  .print-frame img {
+    object-position: 50% 58%;
+  }
+
+  .hero h1 {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+    margin-top: var(--s-7);
+  }
+
+  .hero-text {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    display: block;
+    margin-top: calc(var(--s-7) + 0.5rem);
+  }
+
+  .reserve-line {
+    margin-top: var(--s-5);
+  }
+
+  .print .caption-body,
+  .plate-large .caption-body {
+    grid-column: 1 / span 8;
+  }
+
+  .print .caption-credit,
+  .plate-large .caption-credit {
+    grid-column: 9 / -1;
+  }
+
+  /* Three figures in three columns; kicker, figure, label and sentence share their lines */
+  .figure-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: var(--gutter);
+    margin-top: var(--s-7);
+  }
+
+  .figure {
+    grid-template-columns: none;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-items: start;
+    padding-block: 0;
+    border-top: 0;
+  }
+
+  .figure-head,
+  .figure-text {
+    grid-column: auto;
+  }
+
+  .figure-text {
+    margin-block: var(--s-5) 0;
+    padding-right: var(--s-5);
+  }
+
+  /* The land: large picture left, text and the small picture in the right-hand column.
+     Both pictures end on one line and both captions start on one line. */
+  .land-body {
+    grid-template-rows: auto auto minmax(11rem, 1fr) auto;
+    row-gap: 0;
+  }
+
+  .plate-large {
+    grid-column: 1 / span 8;
+    grid-row: 1 / span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .plate-large .plate-frame {
+    grid-row: 1 / span 3;
+    aspect-ratio: 3 / 2;
+  }
+
+  .plate-large .caption {
+    grid-row: 4;
+    display: block;
+  }
+
+  .land-p1 {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    margin-top: -0.35em;
+  }
+
+  .land-p2 {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    margin-top: var(--s-4);
+  }
+
+  .plate-small {
+    grid-column: 9 / -1;
+    grid-row: 3 / span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    margin-top: 0;
+    padding-top: var(--s-6);
+  }
+
+  .plate-small .plate-frame {
+    grid-row: 1;
+    aspect-ratio: auto;
+    min-height: 11rem;
+  }
+
+  .plate-small .caption {
+    grid-row: 2;
+  }
+
+  /* Footer: compact lines where the pointer is fine */
+  .colophon p:first-child {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 64em) and (pointer: fine) {
+  .choice-note a {
+    padding-block: 0.375rem;
+  }
+
+  .facts a,
+  .colophon a {
+    padding-block: 0;
+  }
+
+  .facts li:first-child a {
+    margin-top: 0;
+  }
+}
+
+
+/* 16. Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  a,
+  .reserve > summary {
+    transition: color 0.15s ease-out;
+  }
+
+  .reserve[open] > .reserve-panel {
+    animation: open-chooser 0.24s ease-out;
+  }
+}
+
+@keyframes open-chooser {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

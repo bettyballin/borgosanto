@@ -1,0 +1,494 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/site/home/it.html",
+  "checkedAt": "2026-12-14T18:50:43.085Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 10189
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 662,
+          "bottom": 851
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 50,
+          "bottom": 94
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 62,
+          "bottom": 81
+        }
+      },
+      "headings": [
+        "h1: Un borgo sopra le Crete.",
+        "h2: BORGO SANTO IN TRE NUMERI",
+        "h2: Dodici case, ognuna con il suo nome.",
+        "h3: TUTTE E DODICI, PER NOME",
+        "h2: Una piscina a sfioro tra gli ulivi e la lavanda, affacciata sui calanchi, riserv",
+        "h2: Un’osteria, una bottega e un bar.",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: Il bar",
+        "h3: Amant",
+        "h2: Un paese di circa cento abitanti e, accanto, un’abbazia.",
+        "h3: Il paese",
+        "h3: L’abbazia",
+        "h2: Le Crete Senesi sono il fondo di un mare antico.",
+        "h3: Fuori porta",
+        "h2: Da Siena, poco meno di un’ora in auto.",
+        "h2: PER PRENOTARE",
+        "h2: ACCESSIBILITÀ"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a",
+          "text": "+39 0577 134 1121",
+          "width": 129,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 147,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "Accessibilità",
+          "width": 72,
+          "height": 21
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "184x18",
+          "shown": "184x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 62
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "1360x764",
+          "shown": "1360x468",
+          "alt": "Calanchi di argilla grigia scendono sotto campi verdi e boschi, con il sole basso.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 119
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "1074x604",
+          "shown": "899x599",
+          "alt": "Nella casa Patrizia le travi scure sovrastano un pavimento di piastrelle decorate, poltrone color petrolio e finestre ad arco; oltre, la cucina.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1803
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "584x328",
+          "shown": "437x328",
+          "alt": "Nella casa Caterina il fuoco arde nel camino, accanto a due poltrone chiare; oltre, una cucina bianca e il tavolo da pranzo.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2074
+        },
+        {
+          "file": "1920-Piscina_DSC4967.jpg",
+          "natural": "0x0",
+          "shown": "1360x604",
+          "alt": "Sul bordo della piscina l’acqua è ferma, tra gli ulivi e un solo cipresso; oltre, le colline sfumano nella foschia.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3237
+        },
+        {
+          "file": "1920-Osteria4.jpg",
+          "natural": "0x0",
+          "shown": "899x599",
+          "alt": "A mezzogiorno il dehors dell’Osteria Il Pozzo è sotto un ombrellone, in piazza, davanti a una casa di mattoni con le persiane verdi.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4170
+        },
+        {
+          "file": "1920-Bar_DSC5117.jpg",
+          "natural": "0x0",
+          "shown": "437x328",
+          "alt": "Nel bar, una parete illuminata di bottiglie di vino fa da sfondo a due tavoli di marmo verde.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4441
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "0x0",
+          "shown": "668x501",
+          "alt": "Tra due muri di mattoni la vista scende alla piazzetta con il pozzo; più in là, i tetti e la foschia.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5735
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "668x531",
+          "alt": "L’abbazia di Monte Oliveto Maggiore, in mattoni rossi, sorge tra i cipressi in una piega delle colline; dietro, un crinale dopo l’altro nella luce della sera.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5735
+        },
+        {
+          "file": "1080-Passeggiateacavallo.jpg",
+          "natural": "0x0",
+          "shown": "899x674",
+          "alt": "Cavalieri percorrono una strada bianca tra le ginestre gialle in fiore, con l’abbazia tra gli alberi alle loro spalle.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 6934
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "437x509",
+          "alt": "Una mano posa carciofi viola scuro in un cesto di vimini, nell’erba alta.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7099
+        },
+        {
+          "file": "1920-_DSC0476.jpg",
+          "natural": "0x0",
+          "shown": "437x328",
+          "alt": "Due ciclisti escono pedalando dalla porta del paese.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7734
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "0x0",
+          "shown": "437x328",
+          "alt": "Visti dall’alto, i tetti di cotto del paese seguono un crinale curvo, con i vicoli tra le case e i campi tutto intorno.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 8720
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 712,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 561.6,
+        "byTypeKB": {
+          "Document": 39.2,
+          "Stylesheet": 38.9,
+          "Script": 0.6,
+          "Image": 433.5,
+          "Font": 49.2
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 11739
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 496,
+          "bottom": 601
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 58,
+          "bottom": 102
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 72,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: Un borgo sopra le Crete.",
+        "h2: BORGO SANTO IN TRE NUMERI",
+        "h2: Dodici case, ognuna con il suo nome.",
+        "h3: TUTTE E DODICI, PER NOME",
+        "h2: Una piscina a sfioro tra gli ulivi e la lavanda, affacciata sui calanchi, riserv",
+        "h2: Un’osteria, una bottega e un bar.",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: Il bar",
+        "h3: Amant",
+        "h2: Un paese di circa cento abitanti e, accanto, un’abbazia.",
+        "h3: Il paese",
+        "h3: L’abbazia",
+        "h2: Le Crete Senesi sono il fondo di un mare antico.",
+        "h3: Fuori porta",
+        "h2: Da Siena, poco meno di un’ora in auto.",
+        "h2: PER PRENOTARE",
+        "h2: ACCESSIBILITÀ"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "150x15",
+          "shown": "150x15",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 72
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "526x296",
+          "shown": "351x244",
+          "alt": "Calanchi di argilla grigia scendono sotto campi verdi e boschi, con il sole basso.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 164
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "351x234",
+          "alt": "Nella casa Patrizia le travi scure sovrastano un pavimento di piastrelle decorate, poltrone color petrolio e finestre ad arco; oltre, la cucina.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2160
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Nella casa Caterina il fuoco arde nel camino, accanto a due poltrone chiare; oltre, una cucina bianca e il tavolo da pranzo.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2472
+        },
+        {
+          "file": "1920-Piscina_DSC4967.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "Sul bordo della piscina l’acqua è ferma, tra gli ulivi e un solo cipresso; oltre, le colline sfumano nella foschia.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3500
+        },
+        {
+          "file": "1920-Osteria4.jpg",
+          "natural": "0x0",
+          "shown": "351x234",
+          "alt": "A mezzogiorno il dehors dell’Osteria Il Pozzo è sotto un ombrellone, in piazza, davanti a una casa di mattoni con le persiane verdi.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4052
+        },
+        {
+          "file": "1920-Bar_DSC5117.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Nel bar, una parete illuminata di bottiglie di vino fa da sfondo a due tavoli di marmo verde.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4382
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "Tra due muri di mattoni la vista scende alla piazzetta con il pozzo; più in là, i tetti e la foschia.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5773
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "351x279",
+          "alt": "L’abbazia di Monte Oliveto Maggiore, in mattoni rossi, sorge tra i cipressi in una piega delle colline; dietro, un crinale dopo l’altro nella luce della sera.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 6368
+        },
+        {
+          "file": "1080-Passeggiateacavallo.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "Cavalieri percorrono una strada bianca tra le ginestre gialle in fiore, con l’abbazia tra gli alberi alle loro spalle.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7395
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Una mano posa carciofi viola scuro in un cesto di vimini, nell’erba alta.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7945
+        },
+        {
+          "file": "1920-_DSC0476.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Due ciclisti escono pedalando dalla porta del paese.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 8956
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Visti dall’alto, i tetti di cotto del paese seguono un crinale curvo, con i vicoli tra le case e i campi tutto intorno.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 9966
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 592,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 8,
+        "transferredKB": 297.4,
+        "byTypeKB": {
+          "Document": 39.2,
+          "Stylesheet": 38.5,
+          "Script": 0.6,
+          "Image": 169.8,
+          "Font": 49.2
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/it-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/it-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/it-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/it-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/it-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/it-mobile-open.jpg"
+  ],
+  "faults": []
+}

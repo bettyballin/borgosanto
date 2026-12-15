@@ -1,0 +1,164 @@
+{
+  "url": "http://localhost:8130/site/dashboard/about.html",
+  "checkedAt": "2026-12-14T22:53:34.779Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "How this was made · From building site to first sellable night",
+      "robots": "noindex",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 1078
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 101,
+          "bottom": 138
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": false,
+          "visible": false
+        }
+      },
+      "headings": [
+        "h1: How this was made",
+        "h2: WHY “UNDER CONSTRUCTION”",
+        "h2: WHAT IS INVENTED AND WHAT IS REAL",
+        "h2: HOW IT WAS MADE WITH AI",
+        "h2: WHAT THE SCREEN DOES NOT DO YET",
+        "h2: WITH REAL DATA"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 0,
+        "nav": 0,
+        "skipLink": false
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a.top__link",
+          "text": "Back to the dashboard",
+          "width": 137,
+          "height": 32
+        }
+      ],
+      "textOnPictures": [],
+      "images": [],
+      "fonts": [
+        "Hanken Grotesk 200 500 normal"
+      ],
+      "lcp": {
+        "ms": 44,
+        "el": "p",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 3,
+        "transferredKB": 65.6,
+        "byTypeKB": {
+          "Document": 3.4,
+          "Stylesheet": 28.2,
+          "Font": 34
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": []
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "How this was made · From building site to first sellable night",
+      "robots": "noindex",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 1512
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 141,
+          "bottom": 171
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": false,
+          "visible": false
+        }
+      },
+      "headings": [
+        "h1: How this was made",
+        "h2: WHY “UNDER CONSTRUCTION”",
+        "h2: WHAT IS INVENTED AND WHAT IS REAL",
+        "h2: HOW IT WAS MADE WITH AI",
+        "h2: WHAT THE SCREEN DOES NOT DO YET",
+        "h2: WITH REAL DATA"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 0,
+        "nav": 0,
+        "skipLink": false
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [],
+      "fonts": [
+        "Hanken Grotesk 200 500 normal"
+      ],
+      "lcp": {
+        "ms": 32,
+        "el": "p",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 3,
+        "transferredKB": 65.6,
+        "byTypeKB": {
+          "Document": 3.4,
+          "Stylesheet": 28.2,
+          "Font": 34
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": []
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/about-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/about-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/about-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/about-mobile-full.jpg"
+  ],
+  "faults": []
+}

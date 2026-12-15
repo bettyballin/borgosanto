@@ -1,0 +1,342 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/it.html",
+  "checkedAt": "2026-12-14T17:32:16.315Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 3258
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 230,
+          "bottom": 370
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 74,
+          "bottom": 118
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 62,
+          "bottom": 81
+        }
+      },
+      "headings": [
+        "h1: Dodici case in un borgo di circa cento abitanti.",
+        "h2: Prenota",
+        "h2: Indice",
+        "h3: Le Case",
+        "h3: La Tavola",
+        "h3: Chiusure",
+        "h3: La Terra",
+        "h3: Diario",
+        "h2: L’anno a Chiusure",
+        "h3: Il Chiostro Grande",
+        "h3: Vespri",
+        "h3: La festa del carciofo",
+        "h3: La fiera del tartufo bianco",
+        "h2: Colophon",
+        "h3: Indirizzo",
+        "h3: Contatti",
+        "h3: Società"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 3,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a.toc-link",
+          "text": "Guardate le dodici case",
+          "width": 193,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Leggete dell’Osteria",
+          "width": 169,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Leggete del borgo",
+          "width": 149,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Leggete delle Crete",
+          "width": 163,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Leggete il calendario",
+          "width": 178,
+          "height": 16
+        },
+        {
+          "el": "a.figure",
+          "text": "+39 0577 134 1121",
+          "width": 135,
+          "height": 21
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 164,
+          "height": 27
+        },
+        {
+          "el": "a",
+          "text": "Accessibilità",
+          "width": 384,
+          "height": 27
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "185x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 62
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "384x288",
+          "shown": "384x288",
+          "alt": "Il borgo di Chiusure ripreso dall’alto, in verticale: i tetti di cotto seguono un crinale curvo, con i vicoli tra le case e i campi tutto intorno.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 176
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "512x288",
+          "shown": "384x288",
+          "alt": "L’abbazia di mattoni rossi sorge tra i cipressi in una piega delle colline, con un crinale dopo l’altro alle spalle, nella luce della sera.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1871
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "384x288",
+          "alt": "Una mano depone carciofi viola scuro in un cesto di vimini posato nell’erba alta.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2425
+        }
+      ],
+      "fonts": [
+        "DM Mono 400 normal",
+        "Spectral 400 italic",
+        "Spectral 300 normal",
+        "Spectral 400 normal",
+        "Spectral SC 500 normal"
+      ],
+      "lcp": {
+        "ms": 392,
+        "el": "p.lead",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 12,
+        "transferredKB": 206.5,
+        "byTypeKB": {
+          "Document": 13.6,
+          "Stylesheet": 17.5,
+          "Script": 0.9,
+          "Image": 103.3,
+          "Font": 71.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 5235
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 267,
+          "bottom": 382
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 81,
+          "bottom": 125
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 68,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: Dodici case in un borgo di circa cento abitanti.",
+        "h2: Prenota",
+        "h2: Indice",
+        "h3: Le Case",
+        "h3: La Tavola",
+        "h3: Chiusure",
+        "h3: La Terra",
+        "h3: Diario",
+        "h2: L’anno a Chiusure",
+        "h3: Il Chiostro Grande",
+        "h3: Vespri",
+        "h3: La festa del carciofo",
+        "h3: La fiera del tartufo bianco",
+        "h2: Colophon",
+        "h3: Indirizzo",
+        "h3: Contatti",
+        "h3: Società"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 3,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "185x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 68
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "349x262",
+          "shown": "351x263",
+          "alt": "Il borgo di Chiusure ripreso dall’alto, in verticale: i tetti di cotto seguono un crinale curvo, con i vicoli tra le case e i campi tutto intorno.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 885
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "L’abbazia di mattoni rossi sorge tra i cipressi in una piega delle colline, con un crinale dopo l’altro alle spalle, nella luce della sera.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3244
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "Una mano depone carciofi viola scuro in un cesto di vimini posato nell’erba alta.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3856
+        }
+      ],
+      "fonts": [
+        "DM Mono 400 normal",
+        "Spectral 400 italic",
+        "Spectral 300 normal",
+        "Spectral 400 normal",
+        "Spectral SC 500 normal"
+      ],
+      "lcp": {
+        "ms": 224,
+        "el": "p.lead",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 258.1,
+        "byTypeKB": {
+          "Document": 13.6,
+          "Stylesheet": 17.1,
+          "Script": 0.9,
+          "Image": 155.4,
+          "Font": 71.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/it-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/it-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/it-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/it-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/it-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/it-mobile-open.jpg"
+  ],
+  "faults": []
+}

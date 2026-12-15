@@ -1,0 +1,2083 @@
+/* ==========================================================================
+   Borgo Santo · concept study · direction A · Sopra le Crete
+   The home page and the brand notes. Paper and ink, one landscape print at a
+   time, a quiet sans. Every section stands on one twelve-column grid: on a
+   desktop its axes are columns 1, 5 and 9; on a tablet, 1 and 7.
+
+   Contents
+     1. Tokens
+     2. Base
+     3. Page grid and shared pieces
+     4. Concept bar
+     5. Header: wordmark, navigation, language, Reserve
+     6. Reserve chooser
+     7. First screen: print, headline, sentence, reservation line
+     8. Sections: label, heading, introduction, links
+     9. Prints and captions
+    10. In three figures
+    11. The houses
+    12. The pool
+    13. The table
+    14. Chiusure
+    15. The land
+    16. Getting here
+    17. Reserve
+    18. Accessibility
+    19. Footer
+    20. Brand notes
+    21. Up to 375px: narrow phones
+    22. From 30em: the navigation stands left
+    23. From 44em: tablet
+    24. From 64em: desktop
+    25. Motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Fonts, hosted with the site
+   Hanken Grotesk (variable, 200 to 500, and italic 400) and Instrument Serif
+   Italic, Latin subset: enough for English and Italian. Both are under the
+   SIL Open Font License 1.1; the licence texts are in fonts/.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 200 500;
+  font-display: swap;
+  src: url("../fonts/hanken-grotesk-latin-200-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/hanken-grotesk-latin-italic-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/instrument-serif-latin-italic.woff2") format("woff2");
+}
+
+
+/* 1. Tokens
+   ========================================================================== */
+
+:root {
+  /* Colour, named after the clay country */
+  --biancana: #f3f1eb;   /* page */
+  --creta: #d5d3ca;      /* mats and rules */
+  --mattaione: #666c64;  /* secondary text */
+  --cielo: #4f6b7c;      /* links, the one accent */
+  --stoppia: #a28148;    /* large figures only. Brief: #b8975a, darkened to reach 3:1 on the page */
+  --calanco: #20262a;    /* ink */
+
+  --paper: var(--biancana);
+  --mat: var(--creta);
+  --rule: var(--creta);
+  --ink: var(--calanco);
+  --ink-quiet: var(--mattaione);
+  --accent: var(--cielo);
+  --figure: var(--stoppia);
+
+  /* Type */
+  --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  --fs-display: clamp(2.5rem, 13.2vw, 4.25rem);   /* h1, phone and tablet */
+  --fs-big: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --fs-title: clamp(1.875rem, 1.35rem + 2.3vw, 3.5rem);
+  --fs-figure: clamp(5.5rem, 28vw, 8rem);
+  --fs-lead: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --fs-text: clamp(1.0625rem, 1.03rem + 0.14vw, 1.125rem);
+  --fs-nav: 0.8125rem;
+  --fs-small: 0.8125rem;
+  --fs-label: 0.71875rem;
+
+  --lh-display: 1.02;
+  --lh-text: 1.55;
+  --track-display: -0.02em;
+  --track-label: 0.16em;
+
+  /* Space */
+  --margin: clamp(1rem, 5vw, 2.5rem);
+  --gutter: clamp(0.75rem, 1.7vw, 1.5rem);
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --section: clamp(4.5rem, 3rem + 6.5vw, 9rem);    /* between sections */
+  --gap-body: clamp(2rem, 1.6rem + 1.6vw, 3rem);    /* heading to the first block */
+  --gap-block: clamp(3rem, 2.2rem + 3.2vw, 5rem);   /* between blocks of one section */
+
+  /* Measure */
+  --measure: 29em;         /* about 66 characters of this face */
+  --page-max: 100rem;
+  --screen-cap: 57.5rem;   /* the first screen is never taller than this */
+  --tap: 2.75rem;          /* 44px */
+
+  /* Header and first screen */
+  --mark-w: 9.375rem;      /* wordmark, 10:1 */
+  --place-track: 0.07em;   /* sets the descriptor to the width of the wordmark */
+  --reserve-w: 3.25rem;
+  --top: 10.25rem;         /* concept bar plus header, used to fit the first screen */
+  --print-min: 12rem;
+}
+
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--s-6);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-text);
+  font-weight: 400;
+  line-height: var(--lh-text);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure,
+address,
+table {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--creta);
+  color: var(--ink);
+}
+
+abbr {
+  text-decoration: none;
+}
+
+
+/* 3. Page grid and shared pieces
+   ========================================================================== */
+
+/* One frame for the bar, the header, every section and the footer. */
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--page-max));
+  margin-inline: auto;
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+/* Italian words and place names at display size */
+.voce {
+  font-family: var(--serif);
+  font-size: 1.12em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+/* Italian words in English running text */
+i[lang] {
+  font-style: italic;
+}
+
+/* words for screen readers only: they make the reservation links clear out of context */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* compounds that must not break at their hyphen */
+.nb {
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: var(--margin);
+  z-index: 10;
+  padding: var(--s-3) var(--s-4);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-small);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  color: var(--paper);
+  transform: none;
+}
+
+.section-label {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+
+/* 4. Concept bar
+   On a phone the link to the brand notes runs on after the sentence; from a
+   tablet up it stands at the right-hand edge, under nothing but paper.
+   ========================================================================== */
+
+.concept {
+  background: var(--mat);
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.concept-row {
+  padding-block: 0.5rem;
+}
+
+.concept-row p {
+  display: inline;
+}
+
+.concept a {
+  color: inherit;
+}
+
+/* the hit area grows to 44px without moving the line */
+.concept-notes a {
+  padding-block: 0.875rem;
+  font-weight: 500;
+}
+
+
+/* 5. Header: wordmark, navigation, language, Reserve
+   ========================================================================== */
+
+.site-header {
+  padding-top: var(--s-2);
+}
+
+.header-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+/* The wordmark sits on the centre line of the first 44px; the descriptor hangs under it. */
+.brand {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  padding-top: calc((var(--tap) - var(--mark-w) / 10) / 2);
+  padding-bottom: var(--s-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: var(--mark-w);
+  filter: brightness(0);
+  opacity: 0.88;
+}
+
+.brand-place {
+  display: block;
+  margin-top: 0.5625rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--place-track);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-quiet);
+}
+
+.lang {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin-right: calc(var(--reserve-w) + var(--lang-gap, 0.5rem));
+}
+
+.lang ul {
+  display: flex;
+}
+
+/* The two codes stand close together; each hit area grows outwards to 44px. */
+.lang a {
+  display: grid;
+  align-items: center;
+  min-width: var(--tap);
+  height: var(--tap);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+.lang li:first-child a {
+  justify-items: end;
+  padding-right: 0.4rem;
+}
+
+.lang li:last-child a {
+  justify-items: start;
+  padding-left: 0.4rem;
+}
+
+.lang a abbr {
+  margin-right: calc(-1 * var(--track-label));
+}
+
+.lang a[aria-current] {
+  color: var(--ink);
+}
+
+.lang a:hover {
+  color: var(--accent);
+}
+
+.site-nav {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-top: 1px solid var(--rule);
+}
+
+/* Phone: the five words share the row. Every link takes half of the gap on each
+   side, so the gaps are equal and the hit areas touch. */
+.site-nav ul {
+  display: flex;
+}
+
+.site-nav li {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.site-nav li:first-child,
+.site-nav li:last-child {
+  flex-grow: 0.5;
+}
+
+.site-nav a {
+  display: grid;
+  place-items: center;
+  height: var(--tap);
+  font-size: var(--fs-nav);
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* the outer two keep their word on the page edge and grow into the margin instead */
+.site-nav li:first-child a {
+  justify-items: start;
+  margin-left: -0.5rem;
+  padding-left: 0.5rem;
+}
+
+.site-nav li:last-child a {
+  justify-items: end;
+  margin-right: -0.5rem;
+  padding-right: 0.5rem;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+
+/* 6. Reserve chooser
+   A <details> element: it opens with the keyboard and without JavaScript.
+   The word sits in the header line; the three choices open in the flow of the
+   page, under the header, so nothing is ever laid over the photograph.
+   ========================================================================== */
+
+.reserve {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.reserve > summary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center end;
+  min-width: var(--tap);
+  height: var(--tap);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.reserve > summary::-webkit-details-marker {
+  display: none;
+}
+
+.reserve > summary span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.5em;
+}
+
+.reserve > summary:hover,
+.reserve[open] > summary {
+  color: var(--accent);
+}
+
+.reserve-panel {
+  border-top: 1px solid var(--ink);
+}
+
+.choice {
+  position: relative;
+  padding-block: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.choice-link {
+  display: block;
+  padding-block: 0.5rem 0.375rem;
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* the whole cell answers to the choice */
+.choice-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.choice-word {
+  border-bottom: 1px solid var(--accent);
+}
+
+.choice-link:hover {
+  color: var(--accent);
+}
+
+.choice-note {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+  text-wrap: balance;
+}
+
+.choice-note a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  padding-block: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.choice-note a:hover {
+  color: var(--accent);
+}
+
+
+/* 7. First screen: print, headline, sentence, reservation line
+   The print takes whatever height the first screen has left.
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  min-height: calc(min(100vh, var(--screen-cap)) - var(--top));
+  padding-bottom: var(--s-5);
+}
+
+@supports (height: 100svh) {
+  .hero {
+    min-height: calc(min(100svh, var(--screen-cap)) - var(--top));
+  }
+}
+
+.print {
+  display: grid;
+  grid-template-rows: minmax(var(--print-min), 1fr) auto;
+  min-height: 0;
+}
+
+.print-frame,
+.plate-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--mat);
+}
+
+.print-frame img,
+.plate-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* the crop for the narrow format: clouds, horizon, lit fields, the clay at the foot */
+.print-frame img {
+  object-position: 62% 50%;
+}
+
+.hero h1 {
+  margin-top: var(--s-5);
+  margin-left: -0.02em;
+  font-size: var(--fs-display);
+  font-weight: 300;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+.hero h1 .line {
+  display: block;
+}
+
+.hero-text {
+  margin-top: var(--s-4);
+}
+
+.lede {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.reserve-line {
+  margin-top: var(--s-5);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--ink);
+}
+
+.reserve-line .label {
+  color: var(--ink);
+}
+
+.reserve-line ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-6);
+}
+
+.reserve-line a {
+  display: grid;
+  place-items: center start;
+  min-width: var(--tap);
+  height: var(--tap);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+/* 8. Sections: label, heading, introduction, links
+   Every section opens the same way: a rule with its label, a heading in light
+   type, and where there is one, a short introduction beside it.
+   ========================================================================== */
+
+.section {
+  padding-top: var(--section);
+}
+
+main > .section:last-child {
+  padding-bottom: var(--section);
+}
+
+.head {
+  margin-top: var(--s-5);
+}
+
+.title {
+  max-width: 17em;
+  margin-left: -0.02em;
+  font-size: var(--fs-title);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: var(--measure);
+  margin-top: var(--s-4);
+  text-wrap: pretty;
+}
+
+.subtitle {
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.body {
+  margin-top: var(--gap-body);
+}
+
+.block {
+  margin-top: var(--gap-block);
+}
+
+/* Links that stand on their own: specific verbs, never smaller than 44px */
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-6);
+  margin-top: var(--s-2);
+}
+
+.more a {
+  display: inline-grid;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 500;
+}
+
+.more-stack {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* 9. Prints and captions
+   A print is mounted on the mat colour and cropped with object-fit, never
+   stretched. One caption pattern: the place, one sentence, the photographer.
+   ========================================================================== */
+
+.plate-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.plate-major .plate-frame {
+  aspect-ratio: 3 / 2;
+}
+
+.plate-minor {
+  width: 75%;
+  justify-self: end;
+}
+
+.pair {
+  display: grid;
+  row-gap: var(--s-6);
+}
+
+.pair-flip .plate-minor {
+  justify-self: start;
+}
+
+.caption {
+  padding-top: var(--s-2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-quiet);
+  text-wrap: pretty;
+}
+
+.caption-place {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.caption-credit {
+  display: block;
+}
+
+
+/* 10. In three figures
+   ========================================================================== */
+
+.figures {
+  padding-top: var(--section);
+}
+
+.figure-row {
+  display: grid;
+  row-gap: var(--s-7);
+  margin-top: var(--s-6);
+}
+
+.figure-head {
+  display: grid;
+}
+
+.figure-where {
+  color: var(--ink-quiet);
+}
+
+.figure-number {
+  margin-block: 0.04em 0.03em;
+  margin-left: -0.05em;
+  font-size: var(--fs-figure);
+  font-weight: 200;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums proportional-nums;
+  color: var(--figure);
+}
+
+/* The 1 of this face is tabular: bring its flag to the left edge and close the gap after it.
+   Done on ::first-letter so that the number stays one word for screen readers. */
+.lead-one::first-letter {
+  margin-inline: -0.055em -0.05em;
+}
+
+.figure-what {
+  color: var(--ink);
+}
+
+.figure-text {
+  max-width: var(--measure);
+  margin-top: var(--s-4);
+  text-wrap: balance;
+}
+
+
+/* 11. The houses
+   Two prints, then the twelve names as a quiet index: the name, and how many
+   the house sleeps, on a ruled line.
+   ========================================================================== */
+
+/* the lived-in rooms: keep the beams and the windows */
+.houses .plate-major img {
+  object-position: 50% 45%;
+}
+
+.names-block {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--ink);
+}
+
+.names-block .label {
+  color: var(--ink);
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  column-gap: var(--gutter);
+  margin-top: var(--s-2);
+}
+
+.names li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.names a {
+  flex: 1 1 auto;
+  padding-block: 0.6875rem 0.5rem;
+  text-decoration: none;
+}
+
+.names a:hover {
+  text-decoration: underline;
+}
+
+.sleeps {
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-quiet);
+}
+
+.names-block .more {
+  margin-top: var(--s-4);
+}
+
+
+/* 12. The pool
+   ========================================================================== */
+
+.pool .plate-frame img {
+  object-position: 50% 62%;
+}
+
+
+/* 13. The table
+   The places as a ledger: name, two sentences, the link.
+   ========================================================================== */
+
+.ledger {
+  border-top: 1px solid var(--ink);
+}
+
+.ledger-row {
+  padding-block: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-name {
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.ledger-text {
+  max-width: var(--measure);
+  margin-top: var(--s-3);
+  text-wrap: pretty;
+}
+
+.ledger-row .more {
+  margin-top: var(--s-1);
+}
+
+
+/* 14. Chiusure
+   A diptych: the village on the left, the abbey on the right.
+   ========================================================================== */
+
+.diptych {
+  display: grid;
+  row-gap: var(--gap-block);
+}
+
+.leaf-title {
+  margin-top: var(--s-5);
+}
+
+.leaf-text {
+  max-width: var(--measure);
+  margin-top: var(--s-3);
+  text-wrap: pretty;
+}
+
+/* the abbey, a little closer: the roadside poles stay under the lower edge */
+.leaf-abbey img {
+  height: 106%;
+  object-position: 72% 50%;
+}
+
+
+/* 15. The land
+   ========================================================================== */
+
+.spread {
+  display: grid;
+  row-gap: var(--s-6);
+}
+
+.spread .plate-major .plate-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.spread .plate-major img {
+  object-position: 50% 58%;
+}
+
+.spread-text {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.spread .plate-minor img {
+  object-position: 62% 60%;
+}
+
+.arranged {
+  display: grid;
+}
+
+.arranged-intro {
+  max-width: var(--measure);
+  margin-top: var(--s-3);
+}
+
+.arranged-list {
+  margin-top: var(--s-5);
+  border-top: 1px solid var(--ink);
+}
+
+.arranged-list li {
+  padding-block: 0.625rem 0.6875rem;
+  border-bottom: 1px solid var(--rule);
+  text-wrap: pretty;
+}
+
+.arranged .more {
+  margin-top: var(--s-3);
+}
+
+.arranged .plate-minor {
+  margin-top: var(--s-6);
+  justify-self: start;
+}
+
+
+/* 16. Getting here
+   ========================================================================== */
+
+.getting .intro address {
+  margin-bottom: var(--s-2);
+}
+
+.getting-body {
+  display: grid;
+  row-gap: var(--s-6);
+}
+
+.distances {
+  border-top: 1px solid var(--ink);
+}
+
+.distances div {
+  padding-block: 0.625rem 0.6875rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.distances dd {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-quiet);
+}
+
+/* the aerial view is shown whole, at its own 4:3 */
+.plate-natural img {
+  object-position: 50% 50%;
+}
+
+
+/* 17. Reserve
+   The three choices again, set large.
+   ========================================================================== */
+
+.booking-choices {
+  margin-top: var(--s-5);
+}
+
+.booking-choice {
+  padding-block: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.booking-choice:first-child {
+  padding-top: 0;
+}
+
+.booking-word {
+  display: block;
+  width: fit-content;
+  padding-block: 0.25rem;
+  font-size: var(--fs-big);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: var(--track-display);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.booking-mark {
+  border-bottom: 1px solid var(--accent);
+}
+
+.booking-word:hover {
+  color: var(--accent);
+}
+
+.booking-note {
+  max-width: var(--measure);
+  margin-top: var(--s-3);
+  color: var(--ink-quiet);
+  text-wrap: balance;
+}
+
+.booking-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: var(--s-1);
+}
+
+.booking-contact a {
+  display: inline-grid;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 18. Accessibility
+   ========================================================================== */
+
+.access-body {
+  margin-top: var(--s-5);
+}
+
+.access-text {
+  max-width: 24em;
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.access .more {
+  margin-top: var(--s-4);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 19. Footer
+   ========================================================================== */
+
+.site-footer {
+  padding-bottom: var(--s-7);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.facts {
+  display: grid;
+  row-gap: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--ink);
+}
+
+.facts dt {
+  margin-bottom: var(--s-2);
+}
+
+.facts dd {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.facts a,
+.colophon a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.75rem;
+  color: var(--ink);
+}
+
+.facts a:hover,
+.colophon a:hover {
+  color: var(--accent);
+}
+
+.facts li:first-child a {
+  margin-top: -0.75rem;
+}
+
+.colophon {
+  display: grid;
+  row-gap: var(--s-2);
+  margin-top: var(--s-6);
+  font-size: var(--fs-small);
+  color: var(--ink-quiet);
+}
+
+.colophon p {
+  max-width: 44em;
+}
+
+
+/* 20. Brand notes
+   The same page set as a short document: a label column and a text column.
+   ========================================================================== */
+
+.notes {
+  padding-block: var(--s-6) var(--section);
+}
+
+.notes-title {
+  margin-left: -0.02em;
+  font-size: var(--fs-display);
+  font-weight: 300;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+}
+
+.notes-lede {
+  max-width: var(--measure);
+  margin-top: var(--s-5);
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.note {
+  margin-top: var(--gap-body);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.note-body {
+  margin-top: var(--s-4);
+}
+
+.note-body > p {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.note-body > p + p {
+  margin-top: var(--s-3);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5) var(--gutter);
+  margin-top: var(--s-5);
+}
+
+.swatch-chip {
+  display: block;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--s-3);
+}
+
+/* the paper chip on the paper needs its edge drawn */
+.swatch-paper .swatch-chip {
+  box-shadow: inset 0 0 0 1px var(--creta);
+}
+
+.swatch-name {
+  font-weight: 500;
+}
+
+.hex,
+.swatch-role {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.hex {
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch-role {
+  color: var(--ink-quiet);
+}
+
+.specimen {
+  margin-top: var(--s-5);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.specimen-line {
+  margin-top: var(--s-2);
+  font-size: var(--fs-title);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: var(--track-display);
+}
+
+.specimen-line.voce {
+  display: block;
+  font-size: calc(var(--fs-title) * 1.12);
+  line-height: 1.08;
+  white-space: normal;
+}
+
+.changes {
+  width: 100%;
+  margin-top: var(--s-5);
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.changes th,
+.changes td {
+  text-wrap: pretty;
+  padding: var(--s-3) var(--gutter) var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.changes thead th {
+  padding-block: 0 var(--s-2);
+  border-bottom-color: var(--ink);
+}
+
+.changes td:first-child {
+  color: var(--ink-quiet);
+}
+
+.supply {
+  max-width: var(--measure);
+}
+
+.supply li {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.supply li:first-child {
+  border-top: 1px solid var(--ink);
+}
+
+
+/* 21. Up to 375px: narrow phones
+   The five words stay in one row: smaller, with a point between them.
+   ========================================================================== */
+
+@media (max-width: 23.4375em) {
+  :root {
+    --fs-nav: 0.75rem;
+    --reserve-w: 3rem;
+    --lang-gap: 0rem;
+  }
+
+  .reserve > summary {
+    font-size: 0.8125rem;
+  }
+
+  .site-nav li + li::before {
+    content: "\00b7";
+    content: "\00b7" / "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    font-size: var(--fs-nav);
+    line-height: 1;
+    color: var(--ink-quiet);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 22.5em) {
+  :root {
+    --fs-nav: 0.6875rem;
+  }
+}
+
+
+/* 22. From 30em: the navigation stands left
+   Wider than a phone, the five words stop sharing the row and keep one gap.
+   ========================================================================== */
+
+@media (min-width: 30em) {
+  .site-nav ul {
+    column-gap: var(--s-6);
+  }
+
+  .site-nav li,
+  .site-nav li:first-child,
+  .site-nav li:last-child {
+    flex: 0 0 auto;
+  }
+
+  /* each word keeps its place; the hit area grows 8px into the gap on both sides */
+  .site-nav li a,
+  .site-nav li:first-child a,
+  .site-nav li:last-child a {
+    justify-items: center;
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+  }
+}
+
+
+/* 23. From 44em: tablet
+   Twelve columns; the second half starts at column 7.
+   ========================================================================== */
+
+@media (min-width: 44em) {
+  :root {
+    --fs-display: clamp(4.25rem, 10.4vw, 5rem);
+    --fs-nav: 0.9375rem;
+    --fs-figure: clamp(5.5rem, 12.2vw, 11rem);
+    --mark-w: 11.5rem;
+    --place-track: 0.178em;
+    --reserve-w: 3.5rem;
+    --lang-gap: 1rem;
+    --top: 9.625rem;
+    --print-min: 16rem;
+  }
+
+  .concept {
+    font-size: 0.78125rem;
+  }
+
+  .concept-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: var(--s-6);
+  }
+
+  .concept-notes {
+    flex: none;
+  }
+
+  .site-header {
+    padding-top: var(--s-3);
+  }
+
+  .brand-place {
+    font-size: var(--fs-label);
+  }
+
+  .reserve > summary {
+    font-size: 0.9375rem;
+  }
+
+  /* The grid, wherever a section needs one */
+  .choices,
+  .hero,
+  .head,
+  .pair,
+  .ledger,
+  .diptych,
+  .spread,
+  .arranged,
+  .getting-body,
+  .booking-choices,
+  .access-body,
+  .facts,
+  .colophon,
+  .note,
+  .swatches {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .head,
+  .ledger,
+  .booking-choices,
+  .access-body,
+  .note {
+    display: grid;
+  }
+
+  /* Chooser: three columns on the page grid */
+  .choices {
+    display: grid;
+  }
+
+  .choice {
+    grid-column: span 4;
+    padding-block: var(--s-4) var(--s-5);
+    border-bottom: 0;
+  }
+
+  /* First screen */
+  .hero {
+    padding-bottom: var(--s-6);
+  }
+
+  .print,
+  .hero h1 {
+    grid-column: 1 / -1;
+  }
+
+  .print-frame img {
+    object-position: 50% 42%;
+  }
+
+  .hero h1 {
+    margin-top: var(--s-6);
+  }
+
+  .hero-text {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+    margin-top: var(--s-5);
+  }
+
+  .lede {
+    grid-column: 1 / span 6;
+  }
+
+  .reserve-line {
+    grid-column: 7 / -1;
+    margin-top: 0.4em;
+  }
+
+  .reserve-line ul {
+    column-gap: var(--s-5);
+  }
+
+  /* Captions of full-width prints: the credit moves to the second half */
+  .print .caption,
+  .plate-band .caption {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .print .caption-body,
+  .plate-band .caption-body {
+    grid-column: 1 / span 6;
+  }
+
+  .print .caption-credit,
+  .plate-band .caption-credit {
+    grid-column: 7 / -1;
+  }
+
+  /* Section heads */
+  .head .title {
+    grid-column: 1 / -1;
+  }
+
+  .head .intro {
+    grid-column: 1 / span 9;
+  }
+
+  /* Pairs of prints: the large one across, the small one in a half */
+  .pair .plate-major {
+    grid-column: 1 / -1;
+  }
+
+  .plate-minor,
+  .pair-flip .plate-minor,
+  .arranged .plate-minor {
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .pair .plate-minor {
+    grid-column: 7 / -1;
+  }
+
+  .pair-flip .plate-minor {
+    grid-column: 1 / span 6;
+  }
+
+  /* Three figures as a ledger: figure left, sentence right */
+  .figure-row {
+    row-gap: 0;
+    margin-top: var(--s-6);
+  }
+
+  .figure {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+    padding-block: var(--s-5) var(--s-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .figure:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .figure-head {
+    grid-column: 1 / span 6;
+  }
+
+  .figure-text {
+    grid-column: 7 / -1;
+    margin-block: 0 -0.2em;
+  }
+
+  /* The houses: three columns of four names, read downwards */
+  .names {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+  }
+
+  /* The pool: a wide band */
+  .pool .plate-frame {
+    aspect-ratio: 2 / 1;
+  }
+
+  /* The table: name in the first third, sentences and link after it */
+  .ledger-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .ledger-name {
+    grid-column: 1 / span 4;
+  }
+
+  .ledger-text,
+  .ledger-row .more {
+    grid-column: 5 / -1;
+  }
+
+  .ledger-text {
+    margin-top: 0;
+  }
+
+  /* Chiusure: the two leaves side by side, their parts on shared lines.
+     The village's link stays with its paragraph (.leaf-body), not on a fourth line. */
+  .diptych {
+    grid-template-rows: repeat(3, auto);
+    row-gap: 0;
+  }
+
+  .leaf {
+    grid-column: span 6;
+    grid-row: span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+
+  /* The land: the riders across, the sentence and the artichokes in two halves */
+  .spread {
+    align-items: start;
+  }
+
+  .spread .plate-major {
+    grid-column: 1 / -1;
+  }
+
+  .spread-text {
+    grid-column: 1 / span 6;
+  }
+
+  .spread .plate-minor {
+    grid-column: 7 / -1;
+  }
+
+  .arranged > * {
+    grid-column: 1 / span 10;
+  }
+
+  .arranged .plate-minor {
+    grid-column: 7 / -1;
+  }
+
+  /* Getting here */
+  .distances {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .distances div {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .distances dt {
+    grid-column: 1 / span 6;
+  }
+
+  .distances dd {
+    grid-column: 7 / -1;
+  }
+
+  .getting-body .plate-minor {
+    grid-column: 7 / -1;
+  }
+
+  /* Reserve: one ruled line per choice */
+  .booking-choice {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .booking-word {
+    grid-column: 1 / span 6;
+  }
+
+  .booking-note {
+    grid-column: 7 / -1;
+    margin-top: 0;
+  }
+
+  /* Accessibility */
+  .access-text {
+    grid-column: 1 / span 10;
+  }
+
+  .access .more {
+    grid-column: 1 / span 10;
+  }
+
+  /* Footer */
+  .facts {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .facts > div {
+    grid-column: span 4;
+  }
+
+  .colophon {
+    align-items: baseline;
+  }
+
+  .colophon p:first-child {
+    grid-column: span 4;
+  }
+
+  .colophon p:last-child {
+    grid-column: span 8;
+  }
+
+  /* Brand notes: label in the first third, text after it */
+  .note-label {
+    grid-column: 1 / span 4;
+  }
+
+  .note-body {
+    grid-column: 5 / -1;
+    margin-top: 0;
+  }
+
+  .note .swatches {
+    grid-column: 1 / -1;
+  }
+
+  .swatches {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .swatch {
+    grid-column: span 4;
+  }
+}
+
+
+/* 24. From 64em: desktop
+   Every section shares the axes of columns 1, 5 and 9: headings in the first
+   two thirds, introductions and small prints in the last third.
+   ========================================================================== */
+
+@media (min-width: 64em) {
+  :root {
+    --fs-display: clamp(4rem, 6.4vw, 6rem);
+    --top: 7.5rem;
+    --print-min: 20rem;
+  }
+
+  /* Header in one line */
+  .site-header {
+    padding-top: var(--s-4);
+    padding-bottom: 1.125rem;
+  }
+
+  .header-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .brand {
+    grid-column: 1 / span 4;
+    justify-self: start;
+    padding-bottom: 0;
+  }
+
+  .site-nav {
+    grid-column: 5 / -1;
+    grid-row: 1;
+    justify-self: start;
+    border-top: 0;
+  }
+
+  .site-nav ul {
+    column-gap: clamp(1.125rem, 2vw, 1.875rem);
+  }
+
+  .lang {
+    grid-column: 9 / -1;
+  }
+
+  .reserve {
+    grid-row: 2;
+  }
+
+  .reserve-panel {
+    margin-top: var(--s-4);
+    border-top-color: var(--rule);
+  }
+
+  .choice {
+    padding-block: var(--s-5) var(--s-4);
+  }
+
+  /* First screen: headline left, sentence and reservation line right */
+  .hero {
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-bottom: var(--s-7);
+  }
+
+  /* the wide crop keeps the far ridges and brings the grey clay into the lower edge */
+  .print-frame img {
+    object-position: 50% 58%;
+  }
+
+  .hero h1 {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+    margin-top: var(--s-7);
+  }
+
+  .hero-text {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    display: block;
+    margin-top: calc(var(--s-7) + 0.5rem);
+  }
+
+  .reserve-line {
+    margin-top: var(--s-5);
+  }
+
+  .print .caption-body,
+  .plate-band .caption-body {
+    grid-column: 1 / span 8;
+  }
+
+  .print .caption-credit,
+  .plate-band .caption-credit {
+    grid-column: 9 / -1;
+  }
+
+  /* Three figures in three columns; kicker, figure, label and sentence share their lines */
+  .figure-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: var(--gutter);
+    margin-top: var(--s-7);
+  }
+
+  .figure {
+    grid-template-columns: none;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-items: start;
+    padding-block: 0;
+    border-top: 0;
+  }
+
+  .figure-head,
+  .figure-text {
+    grid-column: auto;
+  }
+
+  .figure-text {
+    margin-block: var(--s-5) 0;
+    padding-right: var(--s-5);
+  }
+
+  /* Section heads: the heading in two thirds, the introduction on its first line */
+  .head {
+    align-items: baseline;
+  }
+
+  .head .title {
+    grid-column: 1 / span 8;
+    grid-row: 1;
+  }
+
+  .head .intro {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  /* Pairs: both prints end on one line, both captions start on one line */
+  .pair {
+    grid-template-rows: auto auto;
+    row-gap: 0;
+  }
+
+  .pair > .plate {
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .pair .plate-frame {
+    align-self: end;
+  }
+
+  .pair .plate-major {
+    grid-column: 1 / span 8;
+  }
+
+  .pair .plate-minor {
+    grid-column: 9 / -1;
+  }
+
+  .pair-flip .plate-major {
+    grid-column: 5 / -1;
+  }
+
+  .pair-flip .plate-minor {
+    grid-column: 1 / span 4;
+  }
+
+  /* The pool: a wider band */
+  .pool .plate-frame {
+    aspect-ratio: 9 / 4;
+  }
+
+  /* The table: name, sentences and link on the three axes */
+  .ledger-text {
+    grid-column: 5 / span 4;
+  }
+
+  .ledger-row .more {
+    grid-column: 9 / -1;
+    margin-top: 0;
+  }
+
+  /* The land: the riders left; the sentence and the artichokes in the last third.
+     Both prints end on one line and both captions start on one line. */
+  .spread {
+    grid-template-rows: auto minmax(12rem, 1fr) auto;
+    row-gap: 0;
+  }
+
+  .spread .plate-major {
+    grid-column: 1 / span 8;
+    grid-row: 1 / span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .spread .plate-major .plate-frame {
+    grid-row: 1 / span 2;
+  }
+
+  .spread .plate-major .caption {
+    grid-row: 3;
+  }
+
+  .spread-text {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    margin-top: -0.35em;
+  }
+
+  .spread .plate-minor {
+    grid-column: 9 / -1;
+    grid-row: 2 / span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    padding-top: var(--s-6);
+  }
+
+  .spread .plate-minor .plate-frame {
+    aspect-ratio: auto;
+    min-height: 12rem;
+  }
+
+  /* Out on the land: the list in two thirds, the cyclists in the last third */
+  .arranged {
+    grid-template-rows: repeat(4, auto) 1fr;
+  }
+
+  .arranged > * {
+    grid-column: 1 / span 8;
+  }
+
+  .arranged .plate-minor {
+    grid-column: 9 / -1;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  /* Getting here: distances in two thirds, the hamlet from above beside them.
+     The list keeps its own height: stretched to the print, its rows drifted apart. */
+  .distances {
+    grid-column: 1 / span 8;
+    align-self: start;
+  }
+
+  .distances dt {
+    grid-column: 1 / span 4;
+  }
+
+  .distances dd {
+    grid-column: 5 / -1;
+  }
+
+  .getting-body .plate-minor {
+    grid-column: 9 / -1;
+    grid-row: 1;
+  }
+
+  /* Reserve: three columns */
+  .booking-choice {
+    grid-column: span 4;
+    display: block;
+    padding-top: 0;
+    border-bottom: 0;
+  }
+
+  .booking-note {
+    margin-top: var(--s-3);
+  }
+
+  /* Accessibility: the sentence in two thirds, the two ways to ask beside it */
+  .access-body {
+    align-items: baseline;
+  }
+
+  .access-text {
+    grid-column: 1 / span 8;
+  }
+
+  .access .more {
+    grid-column: 9 / -1;
+    margin-top: 0;
+  }
+
+  /* Brand notes */
+  .swatch {
+    grid-column: span 2;
+  }
+
+  /* Footer: compact lines where the pointer is fine */
+  .colophon p:first-child {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 64em) and (pointer: fine) {
+  .choice-note a {
+    padding-block: 0.375rem;
+  }
+
+  .facts a,
+  .colophon a {
+    padding-block: 0;
+  }
+
+  .facts li:first-child a {
+    margin-top: 0;
+  }
+}
+
+
+/* 25. Motion
+   ========================================================================== */
+
+/* No smooth scrolling: on a page this long a jump to a section should be immediate. */
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  .reserve > summary {
+    transition: color 0.15s ease-out;
+  }
+
+  .reserve[open] > .reserve-panel {
+    animation: open-chooser 0.24s ease-out;
+  }
+}
+
+@keyframes open-chooser {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

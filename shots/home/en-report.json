@@ -1,0 +1,964 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/site/home/index.html",
+  "checkedAt": "2026-12-14T18:50:25.729Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 10189
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 662,
+          "bottom": 851
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 50,
+          "bottom": 94
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 62,
+          "bottom": 81
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: Twelve houses, each with a name.",
+        "h3: ALL TWELVE, BY NAME",
+        "h2: An infinity pool among olive trees and lavender, facing the badlands, for guests",
+        "h2: An osteria, a bottega and a bar.",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar",
+        "h3: Amant",
+        "h2: A village of about a hundred people, and an abbey next door.",
+        "h3: The village",
+        "h3: The abbey",
+        "h2: The Crete Senesi are the bed of an ancient sea.",
+        "h3: Out on the land",
+        "h2: A little under an hour from Siena by car.",
+        "h2: RESERVE",
+        "h2: ACCESSIBILITY"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a",
+          "text": "+39 0577 134 1121",
+          "width": 129,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 147,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "Accessibility",
+          "width": 72,
+          "height": 21
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "184x18",
+          "shown": "184x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 62
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "1360x764",
+          "shown": "1360x468",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 119
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "1074x604",
+          "shown": "899x599",
+          "alt": "In Patrizia, dark beams run above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1803
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "584x328",
+          "shown": "437x328",
+          "alt": "In Caterina, a fire burns in the fireplace beside two pale armchairs, with a white kitchen and a dining table beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2074
+        },
+        {
+          "file": "1920-Piscina_DSC4967.jpg",
+          "natural": "0x0",
+          "shown": "1360x604",
+          "alt": "At the edge of the pool the water lies still among olive trees and a single cypress, with hills in haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3237
+        },
+        {
+          "file": "1920-Osteria4.jpg",
+          "natural": "0x0",
+          "shown": "899x599",
+          "alt": "At midday the terrace of Osteria Il Pozzo sits under a parasol on the square, opposite a brick house with green shutters.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4170
+        },
+        {
+          "file": "1920-Bar_DSC5117.jpg",
+          "natural": "0x0",
+          "shown": "437x328",
+          "alt": "In the bar, a lit wall of wine bottles stands behind two green marble tables.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4441
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "0x0",
+          "shown": "668x501",
+          "alt": "Between two brick walls the view runs down to the small square and its well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5735
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "668x531",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5735
+        },
+        {
+          "file": "1080-Passeggiateacavallo.jpg",
+          "natural": "0x0",
+          "shown": "899x674",
+          "alt": "Riders on horseback follow a white road through yellow broom in flower, with the abbey among trees behind them.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 6934
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "437x481",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7127
+        },
+        {
+          "file": "1920-_DSC0476.jpg",
+          "natural": "0x0",
+          "shown": "437x328",
+          "alt": "Two cyclists ride out of the village through its gate.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7734
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "0x0",
+          "shown": "437x328",
+          "alt": "Seen straight from above, the terracotta roofs of the hamlet follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 8720
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 768,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 575.2,
+        "byTypeKB": {
+          "Document": 39.5,
+          "Stylesheet": 38.9,
+          "Script": 0.6,
+          "Image": 433.3,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "tablet": {
+      "viewport": {
+        "width": 768,
+        "height": 1024,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 768,
+        "scrollHeight": 11010
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 592,
+          "bottom": 755
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 46,
+          "bottom": 90
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 58,
+          "bottom": 77
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: Twelve houses, each with a name.",
+        "h3: ALL TWELVE, BY NAME",
+        "h2: An infinity pool among olive trees and lavender, facing the badlands, for guests",
+        "h2: An osteria, a bottega and a bar.",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar",
+        "h3: Amant",
+        "h2: A village of about a hundred people, and an abbey next door.",
+        "h3: The village",
+        "h3: The abbey",
+        "h2: The Crete Senesi are the bed of an ancient sea.",
+        "h3: Out on the land",
+        "h2: A little under an hour from Siena by car.",
+        "h2: RESERVE",
+        "h2: ACCESSIBILITY"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "184x18",
+          "shown": "184x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 58
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "688x387",
+          "shown": "691x361",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 154
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "818x460",
+          "shown": "691x461",
+          "alt": "In Patrizia, dark beams run above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1912
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "0x0",
+          "shown": "339x254",
+          "alt": "In Caterina, a fire burns in the fireplace beside two pale armchairs, with a white kitchen and a dining table beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2450
+        },
+        {
+          "file": "1920-Piscina_DSC4967.jpg",
+          "natural": "0x0",
+          "shown": "691x346",
+          "alt": "At the edge of the pool the water lies still among olive trees and a single cypress, with hills in haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3483
+        },
+        {
+          "file": "1920-Osteria4.jpg",
+          "natural": "0x0",
+          "shown": "691x461",
+          "alt": "At midday the terrace of Osteria Il Pozzo sits under a parasol on the square, opposite a brick house with green shutters.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4106
+        },
+        {
+          "file": "1920-Bar_DSC5117.jpg",
+          "natural": "0x0",
+          "shown": "339x254",
+          "alt": "In the bar, a lit wall of wine bottles stands behind two green marble tables.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4644
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "0x0",
+          "shown": "339x254",
+          "alt": "Between two brick walls the view runs down to the small square and its well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5910
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "339x270",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5910
+        },
+        {
+          "file": "1080-Passeggiateacavallo.jpg",
+          "natural": "0x0",
+          "shown": "691x518",
+          "alt": "Riders on horseback follow a white road through yellow broom in flower, with the abbey among trees behind them.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 6940
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "339x254",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7536
+        },
+        {
+          "file": "1920-_DSC0476.jpg",
+          "natural": "0x0",
+          "shown": "339x254",
+          "alt": "Two cyclists ride out of the village through its gate.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 8524
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "0x0",
+          "shown": "339x254",
+          "alt": "Seen straight from above, the terracotta roofs of the hamlet follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 9479
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 444,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 311.5,
+        "byTypeKB": {
+          "Document": 39.5,
+          "Stylesheet": 38.5,
+          "Script": 0.6,
+          "Image": 170,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 11686
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 496,
+          "bottom": 601
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 58,
+          "bottom": 102
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 72,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: Twelve houses, each with a name.",
+        "h3: ALL TWELVE, BY NAME",
+        "h2: An infinity pool among olive trees and lavender, facing the badlands, for guests",
+        "h2: An osteria, a bottega and a bar.",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar",
+        "h3: Amant",
+        "h2: A village of about a hundred people, and an abbey next door.",
+        "h3: The village",
+        "h3: The abbey",
+        "h2: The Crete Senesi are the bed of an ancient sea.",
+        "h3: Out on the land",
+        "h2: A little under an hour from Siena by car.",
+        "h2: RESERVE",
+        "h2: ACCESSIBILITY"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "150x15",
+          "shown": "150x15",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 72
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "526x296",
+          "shown": "351x244",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 164
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "351x234",
+          "alt": "In Patrizia, dark beams run above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2134
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "In Caterina, a fire burns in the fireplace beside two pale armchairs, with a white kitchen and a dining table beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2445
+        },
+        {
+          "file": "1920-Piscina_DSC4967.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "At the edge of the pool the water lies still among olive trees and a single cypress, with hills in haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3473
+        },
+        {
+          "file": "1920-Osteria4.jpg",
+          "natural": "0x0",
+          "shown": "351x234",
+          "alt": "At midday the terrace of Osteria Il Pozzo sits under a parasol on the square, opposite a brick house with green shutters.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4025
+        },
+        {
+          "file": "1920-Bar_DSC5117.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "In the bar, a lit wall of wine bottles stands behind two green marble tables.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4356
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "Between two brick walls the view runs down to the small square and its well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5720
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "351x279",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 6316
+        },
+        {
+          "file": "1080-Passeggiateacavallo.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "Riders on horseback follow a white road through yellow broom in flower, with the abbey among trees behind them.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7342
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7892
+        },
+        {
+          "file": "1920-_DSC0476.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Two cyclists ride out of the village through its gate.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 8903
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Seen straight from above, the terracotta roofs of the hamlet follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 9913
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 200,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 9,
+        "transferredKB": 310.9,
+        "byTypeKB": {
+          "Document": 39.5,
+          "Stylesheet": 38.5,
+          "Script": 0.6,
+          "Image": 169.4,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "small": {
+      "viewport": {
+        "width": 320,
+        "height": 640,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 320,
+        "scrollHeight": 11755
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 461,
+          "bottom": 548
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 74,
+          "bottom": 118
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 89,
+          "bottom": 104
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: Twelve houses, each with a name.",
+        "h3: ALL TWELVE, BY NAME",
+        "h2: An infinity pool among olive trees and lavender, facing the badlands, for guests",
+        "h2: An osteria, a bottega and a bar.",
+        "h3: Osteria Il Pozzo",
+        "h3: La Bottega di Licia",
+        "h3: The bar",
+        "h3: Amant",
+        "h2: A village of about a hundred people, and an abbey next door.",
+        "h3: The village",
+        "h3: The abbey",
+        "h2: The Crete Senesi are the bed of an ancient sea.",
+        "h3: Out on the land",
+        "h2: A little under an hour from Siena by car.",
+        "h2: RESERVE",
+        "h2: ACCESSIBILITY"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "150x15",
+          "shown": "150x15",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 89
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "432x243",
+          "shown": "288x192",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 181
+        },
+        {
+          "file": "1920-PatriziaP_DSC4846.jpg",
+          "natural": "0x0",
+          "shown": "288x192",
+          "alt": "In Patrizia, dark beams run above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2152
+        },
+        {
+          "file": "1920-Caterina-_DSC4353.jpg",
+          "natural": "0x0",
+          "shown": "216x162",
+          "alt": "In Caterina, a fire burns in the fireplace beside two pale armchairs, with a white kitchen and a dining table beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2441
+        },
+        {
+          "file": "1920-Piscina_DSC4967.jpg",
+          "natural": "0x0",
+          "shown": "288x216",
+          "alt": "At the edge of the pool the water lies still among olive trees and a single cypress, with hills in haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3461
+        },
+        {
+          "file": "1920-Osteria4.jpg",
+          "natural": "0x0",
+          "shown": "288x192",
+          "alt": "At midday the terrace of Osteria Il Pozzo sits under a parasol on the square, opposite a brick house with green shutters.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3964
+        },
+        {
+          "file": "1920-Bar_DSC5117.jpg",
+          "natural": "0x0",
+          "shown": "216x162",
+          "alt": "In the bar, a lit wall of wine bottles stands behind two green marble tables.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4271
+        },
+        {
+          "file": "1920-Chiusure_1355138.jpg",
+          "natural": "0x0",
+          "shown": "288x216",
+          "alt": "Between two brick walls the view runs down to the small square and its well, with rooftops and haze beyond.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 5675
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "288x229",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 6268
+        },
+        {
+          "file": "1080-Passeggiateacavallo.jpg",
+          "natural": "0x0",
+          "shown": "288x216",
+          "alt": "Riders on horseback follow a white road through yellow broom in flower, with the abbey among trees behind them.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7375
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "216x162",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 7922
+        },
+        {
+          "file": "1920-_DSC0476.jpg",
+          "natural": "0x0",
+          "shown": "216x162",
+          "alt": "Two cyclists ride out of the village through its gate.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 8950
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "0x0",
+          "shown": "216x162",
+          "alt": "Seen straight from above, the terracotta roofs of the hamlet follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 9921
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 144,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 9,
+        "transferredKB": 201.9,
+        "byTypeKB": {
+          "Document": 39.5,
+          "Stylesheet": 38.5,
+          "Script": 0.6,
+          "Image": 60.4,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-tablet.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-tablet-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-tablet-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-mobile-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-small.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-small-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/en-small-open.jpg"
+  ],
+  "faults": []
+}

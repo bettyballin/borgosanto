@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Borgo Santo · work sample, part 3 · The next 90 days
+   One A4 page. Print first: the sheet is 210 x 297 mm with its own padding
+   and @page has no margin. On a screen the sheet sits centred on the paper of
+   the home page; on a phone it reflows to one column.
+
+   Sizes are in rem. The root is 9 pt for print and for the sheet on a screen,
+   so 1rem is the body size; on a phone the root becomes 16 px and every size
+   and space grows with it.
+   ========================================================================== */
+
+/* Fonts of the home page and the dashboard (SIL Open Font License 1.1) */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 200 500;
+  font-display: swap;
+  src: url("../../site/home/fonts/hanken-grotesk-latin-200-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../site/home/fonts/hanken-grotesk-latin-italic-400.woff2") format("woff2");
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --ink: #20262a;
+  --quiet: #666c64;
+  --accent: #4f6b7c;      /* small labels and rules only */
+  --paper: #f3f1eb;
+  --sheet: #fff;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --fs-h1: 2.5rem;         /* 22.5 pt */
+  --fs-phase: 1.4rem;      /* 12.6 pt */
+  --fs-byline: 0.9444rem;  /* 8.5 pt */
+  --fs-label: 0.8333rem;   /* 7.5 pt, the smallest size on the page */
+  --lh: 1.3;
+  --track-label: 0.12em;
+  --rule: 0.6pt;
+  --rule-strong: 0.9pt;
+  --gap: 6mm;              /* between columns */
+  --row: 1.45rem;          /* between rows of blocks */
+
+  font-size: 9pt;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: var(--lh);
+  font-kerning: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+strong {
+  font-weight: 500;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+
+/* The sheet and its grid
+   ========================================================================== */
+
+.sheet {
+  width: 210mm;
+  min-height: 296mm;
+  margin: 8mm auto;
+  padding: 12mm 14mm 11mm;
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgb(32 38 42 / 0.10), 0 10px 30px rgb(32 38 42 / 0.08);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas:
+    "head head head"
+    "diag ques base"
+    "p1   p2   p3"
+    "deci noty ai"
+    "assu assu assu";
+  column-gap: var(--gap);
+}
+
+.masthead      { grid-area: head; }
+#diagnosis     { grid-area: diag; }
+#questions     { grid-area: ques; }
+#baselines     { grid-area: base; }
+#days-1-30     { grid-area: p1; }
+#days-31-60    { grid-area: p2; }
+#days-61-90    { grid-area: p3; }
+#decisions     { grid-area: deci; }
+#not-yet       { grid-area: noty; }
+#ai            { grid-area: ai; }
+#assumptions   { grid-area: assu; align-self: end; }
+
+
+/* Title and the line under it
+   ========================================================================== */
+
+.masthead {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-areas:
+    "title title how"
+    "byline byline how";
+  align-items: end;
+  padding-bottom: 0.7rem;
+  border-bottom: var(--rule-strong) solid var(--ink);
+}
+
+h1      { grid-area: title; }
+.byline { grid-area: byline; }
+.how    { grid-area: how; }
+
+.how {
+  align-self: end;
+  font-size: var(--fs-byline);
+  font-style: italic;
+  color: var(--quiet);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.byline {
+  margin-top: 0.35rem;
+  font-size: var(--fs-byline);
+  color: var(--quiet);
+}
+
+.sep {
+  padding-inline: 0.3em;
+}
+
+
+/* Blocks: a label in small capitals over a thin rule
+   ========================================================================== */
+
+section {
+  margin-top: var(--row);
+  padding-top: 0.4rem;
+  border-top: var(--rule) solid var(--accent);
+}
+
+#diagnosis,
+#questions,
+#baselines {
+  margin-top: 0.85rem;
+  border-top: 0;
+  padding-top: 0;
+}
+
+h2 {
+  margin-bottom: 0.4rem;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--accent);
+}
+
+#diagnosis p {
+  text-wrap: pretty;
+}
+
+#questions li + li,
+.plain li + li {
+  margin-top: 0.3rem;
+}
+
+/* Numbered lists: the figure in the accent, hanging */
+.numbered {
+  counter-reset: item;
+}
+
+.numbered li {
+  position: relative;
+  padding-left: 1.1rem;
+  counter-increment: item;
+}
+
+.numbered li + li {
+  margin-top: 0.3rem;
+}
+
+.numbered li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+
+/* The three phases
+   ========================================================================== */
+
+.phase {
+  padding-top: 0.45rem;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.month {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.phase h2 {
+  margin: 0.05rem 0 0;
+  font-size: var(--fs-phase);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.aim {
+  margin: 0.1rem 0 0.55rem;
+  font-style: italic;
+  color: var(--quiet);
+}
+
+.outcomes li + li {
+  margin-top: 0.5rem;
+}
+
+.done {
+  margin-right: 0.15em;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+
+/* AI and the assumptions
+   ========================================================================== */
+
+#ai .uses {
+  margin: 0.35rem 0;
+}
+
+#ai .uses li + li {
+  margin-top: 0.15rem;
+}
+
+#assumptions {
+  margin-top: var(--row);
+}
+
+
+/* Print: the sheet is the page
+   ========================================================================== */
+
+@media print {
+  body {
+    background: none;
+  }
+
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+
+/* A phone or a narrow window: one column, read top to bottom
+   ========================================================================== */
+
+@media screen and (max-width: 52em) {
+  :root {
+    font-size: 16px;
+    --lh: 1.5;
+    --fs-h1: 2.25rem;
+    --fs-phase: 1.375rem;
+    --fs-byline: 0.875rem;
+    --fs-label: 0.75rem;
+    --row: 2rem;
+  }
+
+  .sheet {
+    display: block;
+    width: auto;
+    max-width: 38rem;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    box-shadow: none;
+  }
+
+  body {
+    background: var(--sheet);
+  }
+
+  .masthead {
+    display: block;
+  }
+
+  .how {
+    margin-top: 0.5rem;
+  }
+
+  .byline .sep {
+    padding-inline: 0.2em;
+  }
+
+  #diagnosis {
+    margin-top: 1.5rem;
+  }
+
+  #questions,
+  #baselines {
+    margin-top: var(--row);
+    padding-top: 0.5rem;
+    border-top: var(--rule) solid var(--accent);
+  }
+
+  .outcomes li + li {
+    margin-top: 0.75rem;
+  }
+}

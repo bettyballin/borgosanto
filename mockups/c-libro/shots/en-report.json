@@ -1,0 +1,626 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/index.html",
+  "checkedAt": "2026-12-14T17:32:03.068Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 3227
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 230,
+          "bottom": 370
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 74,
+          "bottom": 118
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 62,
+          "bottom": 81
+        }
+      },
+      "headings": [
+        "h1: Twelve houses in a village of about a hundred people.",
+        "h2: Reserve",
+        "h2: Contents",
+        "h3: The Houses",
+        "h3: The Table",
+        "h3: Chiusure",
+        "h3: The Land",
+        "h3: Journal",
+        "h2: The year in Chiusure",
+        "h3: The Great Cloister",
+        "h3: Vespers",
+        "h3: The artichoke festival",
+        "h3: The white-truffle fair",
+        "h2: Colophon",
+        "h3: Address",
+        "h3: Contact",
+        "h3: Company"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 3,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a.toc-link",
+          "text": "See the twelve houses",
+          "width": 179,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Read about the Osteria",
+          "width": 189,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Read about the village",
+          "width": 188,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Read about the clay hills",
+          "width": 209,
+          "height": 16
+        },
+        {
+          "el": "a.toc-link",
+          "text": "Read the calendar",
+          "width": 150,
+          "height": 16
+        },
+        {
+          "el": "a.figure",
+          "text": "+39 0577 134 1121",
+          "width": 135,
+          "height": 21
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 164,
+          "height": 27
+        },
+        {
+          "el": "a",
+          "text": "Accessibility",
+          "width": 384,
+          "height": 27
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "185x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 62
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "384x288",
+          "shown": "384x288",
+          "alt": "The hamlet of Chiusure is seen straight from above: terracotta roofs follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 176
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "512x288",
+          "shown": "384x288",
+          "alt": "The red-brick abbey stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1871
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "384x288",
+          "alt": "A hand lays dark purple artichokes in a wicker basket set in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2394
+        }
+      ],
+      "fonts": [
+        "DM Mono 400 normal",
+        "Spectral 400 italic",
+        "Spectral 300 normal",
+        "Spectral 400 normal",
+        "Spectral SC 500 normal"
+      ],
+      "lcp": {
+        "ms": 452,
+        "el": "h1#title",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 12,
+        "transferredKB": 206.6,
+        "byTypeKB": {
+          "Document": 13.7,
+          "Stylesheet": 17.5,
+          "Script": 0.9,
+          "Image": 103.3,
+          "Font": 71.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "tablet": {
+      "viewport": {
+        "width": 768,
+        "height": 1024,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 768,
+        "scrollHeight": 4245
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 223,
+          "bottom": 341
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 66,
+          "bottom": 110
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 54,
+          "bottom": 72
+        }
+      },
+      "headings": [
+        "h1: Twelve houses in a village of about a hundred people.",
+        "h2: Reserve",
+        "h2: Contents",
+        "h3: The Houses",
+        "h3: The Table",
+        "h3: Chiusure",
+        "h3: The Land",
+        "h3: Journal",
+        "h2: The year in Chiusure",
+        "h3: The Great Cloister",
+        "h3: Vespers",
+        "h3: The artichoke festival",
+        "h3: The white-truffle fair",
+        "h2: Colophon",
+        "h3: Address",
+        "h3: Contact",
+        "h3: Company"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 3,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "185x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 54
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "353x264",
+          "shown": "334x250",
+          "alt": "The hamlet of Chiusure is seen straight from above: terracotta roofs follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 550
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "393x295",
+          "alt": "The red-brick abbey stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2552
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "393x295",
+          "alt": "A hand lays dark purple artichokes in a wicker basket set in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3154
+        }
+      ],
+      "fonts": [
+        "DM Mono 400 normal",
+        "Spectral 400 italic",
+        "Spectral 300 normal",
+        "Spectral 400 normal",
+        "Spectral SC 500 normal"
+      ],
+      "lcp": {
+        "ms": 312,
+        "el": "p.lead",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 165.1,
+        "byTypeKB": {
+          "Document": 13.7,
+          "Stylesheet": 17.1,
+          "Script": 0.9,
+          "Image": 62.2,
+          "Font": 71.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 5296
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 267,
+          "bottom": 382
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 81,
+          "bottom": 125
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 68,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: Twelve houses in a village of about a hundred people.",
+        "h2: Reserve",
+        "h2: Contents",
+        "h3: The Houses",
+        "h3: The Table",
+        "h3: Chiusure",
+        "h3: The Land",
+        "h3: Journal",
+        "h2: The year in Chiusure",
+        "h3: The Great Cloister",
+        "h3: Vespers",
+        "h3: The artichoke festival",
+        "h3: The white-truffle fair",
+        "h2: Colophon",
+        "h3: Address",
+        "h3: Contact",
+        "h3: Company"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 3,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "185x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 68
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "349x262",
+          "shown": "351x263",
+          "alt": "The hamlet of Chiusure is seen straight from above: terracotta roofs follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 913
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "The red-brick abbey stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3324
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "351x263",
+          "alt": "A hand lays dark purple artichokes in a wicker basket set in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3937
+        }
+      ],
+      "fonts": [
+        "DM Mono 400 normal",
+        "Spectral 400 italic",
+        "Spectral 300 normal",
+        "Spectral 400 normal",
+        "Spectral SC 500 normal"
+      ],
+      "lcp": {
+        "ms": 132,
+        "el": "p.lead",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 258.2,
+        "byTypeKB": {
+          "Document": 13.7,
+          "Stylesheet": 17.1,
+          "Script": 0.9,
+          "Image": 155.3,
+          "Font": 71.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "small": {
+      "viewport": {
+        "width": 320,
+        "height": 640,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 320,
+        "scrollHeight": 5460
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 266,
+          "bottom": 369
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 81,
+          "bottom": 125
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 68,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: Twelve houses in a village of about a hundred people.",
+        "h2: Reserve",
+        "h2: Contents",
+        "h3: The Houses",
+        "h3: The Table",
+        "h3: Chiusure",
+        "h3: The Land",
+        "h3: Journal",
+        "h2: The year in Chiusure",
+        "h3: The Great Cloister",
+        "h3: Vespers",
+        "h3: The artichoke festival",
+        "h3: The white-truffle fair",
+        "h2: Colophon",
+        "h3: Address",
+        "h3: Contact",
+        "h3: Company"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 3,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "185x19",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 68
+        },
+        {
+          "file": "1024-ChiusureDJI_0062.jpg",
+          "natural": "280x210",
+          "shown": "289x217",
+          "alt": "The hamlet of Chiusure is seen straight from above: terracotta roofs follow a curved ridge, with lanes between them and fields all around.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 966
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "288x216",
+          "alt": "The red-brick abbey stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 3481
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "288x216",
+          "alt": "A hand lays dark purple artichokes in a wicker basket set in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 4099
+        }
+      ],
+      "fonts": [
+        "DM Mono 400 normal",
+        "Spectral 400 italic",
+        "Spectral 300 normal",
+        "Spectral 400 normal",
+        "Spectral SC 500 normal"
+      ],
+      "lcp": {
+        "ms": 116,
+        "el": "p.lead",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 11,
+        "transferredKB": 164.7,
+        "byTypeKB": {
+          "Document": 13.7,
+          "Stylesheet": 17.1,
+          "Script": 0.9,
+          "Image": 61.8,
+          "Font": 71.1
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-tablet.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-tablet-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-tablet-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-mobile-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-small.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-small-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/c-libro/shots/en-small-open.jpg"
+  ],
+  "faults": []
+}

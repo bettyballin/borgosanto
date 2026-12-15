@@ -1,0 +1,518 @@
+{
+  "url": "http://localhost:8130/site/dashboard/",
+  "checkedAt": "2026-12-14T22:53:31.064Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "From building site to first sellable night · Made-up data",
+      "robots": "noindex",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 7319
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 32,
+          "bottom": 60
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": false,
+          "visible": false
+        }
+      },
+      "headings": [
+        "h1: From building site to first sellable night",
+        "h2: Brief of the week",
+        "h2: Needs a decision this week",
+        "h3: ALERTS WITHOUT A DECISION REQUEST",
+        "h2: Road to first sellable night",
+        "h2: Buildings",
+        "h2: Sellable keys",
+        "h2: Money",
+        "h2: Permit clocks",
+        "h3: OTHER PROCEDURES",
+        "h2: Readiness matrix",
+        "h2: Opportunity",
+        "h2: Revenue at risk, closures and long-lead orders",
+        "h3: REVENUE AT RISK",
+        "h3: BOOKINGS INSIDE CLOSURES",
+        "h3: LONG-LEAD ORDERS",
+        "h2: ABOUT THIS DATA",
+        "h2: NOT EVALUATED",
+        "h2: GLOSSARY",
+        "h2: RULES AND THEIR BASIS",
+        "h2: THRESHOLDS",
+        "h2: ASSUMPTIONS"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 0,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a.top__link",
+          "text": "How this was made",
+          "width": 117,
+          "height": 32
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 20,
+          "height": 56
+        },
+        {
+          "el": "button.fig",
+          "text": "9",
+          "width": 20,
+          "height": 56
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 7,
+          "height": 18
+        },
+        {
+          "el": "button.bname",
+          "text": "La Canonica",
+          "width": 72,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "21 May 2027",
+          "width": 75,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "EUR 14.41 M",
+          "width": 74,
+          "height": 19
+        },
+        {
+          "el": "button.fig",
+          "text": "EUR 500 k below",
+          "width": 98,
+          "height": 19
+        },
+        {
+          "el": "button.bname",
+          "text": "Palazzo del Podestà",
+          "width": 116,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "EUR 332 k",
+          "width": 59,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 20,
+          "height": 56
+        },
+        {
+          "el": "button.fig",
+          "text": "14",
+          "width": 15,
+          "height": 19
+        },
+        {
+          "el": "button.fig",
+          "text": "6",
+          "width": 7,
+          "height": 19
+        },
+        {
+          "el": "button.fig",
+          "text": "4",
+          "width": 7,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "102",
+          "width": 24,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 8,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "9",
+          "width": 8,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 8,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "21 May 2027",
+          "width": 81,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "0.90",
+          "width": 27,
+          "height": 20
+        }
+      ],
+      "textOnPictures": [],
+      "images": [],
+      "fonts": [
+        "Hanken Grotesk 200 500 normal",
+        "Hanken Grotesk 400 italic"
+      ],
+      "lcp": {
+        "ms": 132,
+        "el": "li",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 9,
+        "transferredKB": 313.1,
+        "byTypeKB": {
+          "Document": 2.3,
+          "Stylesheet": 28.2,
+          "Script": 166.8,
+          "Font": 47.8,
+          "Fetch": 68
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "click": {
+        "selector": "[data-building]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "From building site to first sellable night · Made-up data",
+      "robots": "noindex",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 17233
+      },
+      "horizontalOverflow": false,
+      "overflowing": [
+        {
+          "el": "table.t.btable",
+          "top": 5112,
+          "bottom": 5932,
+          "left": 16,
+          "right": 1196,
+          "width": 1180,
+          "height": 820
+        },
+        {
+          "el": "thead",
+          "top": 5112,
+          "bottom": 5151,
+          "left": 16,
+          "right": 1196,
+          "width": 1180,
+          "height": 39
+        },
+        {
+          "el": "tr",
+          "top": 5112,
+          "bottom": 5151,
+          "left": 16,
+          "right": 1196,
+          "width": 1180,
+          "height": 39
+        },
+        {
+          "el": "th",
+          "top": 5112,
+          "bottom": 5151,
+          "left": 382,
+          "right": 461,
+          "width": 79,
+          "height": 39
+        },
+        {
+          "el": "th",
+          "top": 5112,
+          "bottom": 5151,
+          "left": 461,
+          "right": 540,
+          "width": 79,
+          "height": 39
+        },
+        {
+          "el": "th.num",
+          "top": 5112,
+          "bottom": 5151,
+          "left": 540,
+          "right": 609,
+          "width": 69,
+          "height": 39
+        },
+        {
+          "el": "th",
+          "top": 5112,
+          "bottom": 5151,
+          "left": 609,
+          "right": 751,
+          "width": 142,
+          "height": 39
+        },
+        {
+          "el": "th.num",
+          "top": 5112,
+          "bottom": 5151,
+          "left": 751,
+          "right": 864,
+          "width": 113,
+          "height": 39
+        }
+      ],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 30,
+          "bottom": 53
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": false,
+          "visible": false
+        }
+      },
+      "headings": [
+        "h1: From building site to first sellable night",
+        "h2: Brief of the week",
+        "h2: Needs a decision this week",
+        "h3: ALERTS WITHOUT A DECISION REQUEST",
+        "h2: Road to first sellable night",
+        "h2: Buildings",
+        "h2: Sellable keys",
+        "h2: Money",
+        "h2: Permit clocks",
+        "h3: OTHER PROCEDURES",
+        "h2: Readiness matrix",
+        "h2: Opportunity",
+        "h2: Revenue at risk, closures and long-lead orders",
+        "h3: REVENUE AT RISK",
+        "h3: BOOKINGS INSIDE CLOSURES",
+        "h3: LONG-LEAD ORDERS",
+        "h2: ABOUT THIS DATA",
+        "h2: NOT EVALUATED",
+        "h2: GLOSSARY",
+        "h2: RULES AND THEIR BASIS",
+        "h2: THRESHOLDS",
+        "h2: ASSUMPTIONS"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 0,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "button.fig",
+          "text": "102",
+          "width": 43,
+          "height": 45
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 14,
+          "height": 45
+        },
+        {
+          "el": "button.fig",
+          "text": "9",
+          "width": 14,
+          "height": 45
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 7,
+          "height": 18
+        },
+        {
+          "el": "button.bname",
+          "text": "La Canonica",
+          "width": 69,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "21 May 2027",
+          "width": 72,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "EUR 14.41 M",
+          "width": 71,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "EUR 500 k below",
+          "width": 94,
+          "height": 18
+        },
+        {
+          "el": "button.bname",
+          "text": "Palazzo del Podestà",
+          "width": 111,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "EUR 332 k",
+          "width": 57,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 14,
+          "height": 45
+        },
+        {
+          "el": "button.fig",
+          "text": "14",
+          "width": 14,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "6",
+          "width": 7,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "4",
+          "width": 7,
+          "height": 18
+        },
+        {
+          "el": "button.fig",
+          "text": "102",
+          "width": 24,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 8,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "9",
+          "width": 8,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "5",
+          "width": 8,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "21 May 2027",
+          "width": 81,
+          "height": 20
+        },
+        {
+          "el": "button.fig",
+          "text": "0.90",
+          "width": 27,
+          "height": 20
+        }
+      ],
+      "textOnPictures": [],
+      "images": [],
+      "fonts": [
+        "Hanken Grotesk 200 500 normal",
+        "Hanken Grotesk 400 italic"
+      ],
+      "lcp": {
+        "ms": 76,
+        "el": "li",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 9,
+        "transferredKB": 313.1,
+        "byTypeKB": {
+          "Document": 2.3,
+          "Stylesheet": 28.2,
+          "Script": 166.8,
+          "Font": 47.8,
+          "Fetch": 68
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "click": {
+        "selector": "[data-building]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/detail-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/detail-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/detail-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/dashboard/detail-mobile-open.jpg"
+  ],
+  "faults": []
+}

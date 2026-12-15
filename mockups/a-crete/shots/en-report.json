@@ -1,0 +1,544 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/index.html",
+  "checkedAt": "2026-12-14T17:31:46.028Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 2818
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 662,
+          "bottom": 851
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 50,
+          "bottom": 94
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 62,
+          "bottom": 81
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: The Crete Senesi are the bed of an ancient sea."
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a",
+          "text": "+39 0577 134 1121",
+          "width": 129,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 147,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "Accessibility",
+          "width": 72,
+          "height": 21
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "184x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 62
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "1360x764",
+          "shown": "1360x468",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 119
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "1060x596",
+          "shown": "899x635",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1810
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "437x251",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2158
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 904,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 555.1,
+        "byTypeKB": {
+          "Document": 14.2,
+          "Stylesheet": 25,
+          "Script": 0.6,
+          "Image": 452.4,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "tablet": {
+      "viewport": {
+        "width": 768,
+        "height": 1024,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 768,
+        "scrollHeight": 3069
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 592,
+          "bottom": 755
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 46,
+          "bottom": 90
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 58,
+          "bottom": 77
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: The Crete Senesi are the bed of an ancient sea."
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "184x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 58
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "688x387",
+          "shown": "691x361",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 154
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "688x387",
+          "shown": "691x412",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1867
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "339x254",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2341
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 480,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 283.7,
+        "byTypeKB": {
+          "Document": 14.2,
+          "Stylesheet": 24.6,
+          "Script": 0.6,
+          "Image": 181.5,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 3611
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 496,
+          "bottom": 601
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 58,
+          "bottom": 102
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 72,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: The Crete Senesi are the bed of an ancient sea."
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "150x15",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 72
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "526x296",
+          "shown": "351x244",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 164
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "351x279",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2194
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2729
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 208,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 9,
+        "transferredKB": 277.3,
+        "byTypeKB": {
+          "Document": 14.2,
+          "Stylesheet": 24.6,
+          "Script": 0.6,
+          "Image": 175.1,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "small": {
+      "viewport": {
+        "width": 320,
+        "height": 640,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 320,
+        "scrollHeight": 3606
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 445,
+          "bottom": 531
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 58,
+          "bottom": 102
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 72,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: A hamlet above the clay hills.",
+        "h2: BORGO SANTO IN THREE FIGURES",
+        "h2: The Crete Senesi are the bed of an ancient sea."
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "150x15",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 72
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "432x243",
+          "shown": "288x192",
+          "alt": "Grey clay badlands fall away below green fields and woods in low sun.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 164
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "288x229",
+          "alt": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2228
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "216x162",
+          "alt": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2760
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 188,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 9,
+        "transferredKB": 168.2,
+        "byTypeKB": {
+          "Document": 14.2,
+          "Stylesheet": 24.6,
+          "Script": 0.6,
+          "Image": 66,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-tablet.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-tablet-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-tablet-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-mobile-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-small.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-small-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/en-small-open.jpg"
+  ],
+  "faults": []
+}

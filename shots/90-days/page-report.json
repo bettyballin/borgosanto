@@ -1,0 +1,249 @@
+{
+  "url": "http://localhost:8130/print/90-days/",
+  "checkedAt": "2026-12-15T09:46:20.737Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "The next 90 days · Borgo Santo, Chiusure · Bettina Ballin",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 1179
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 76,
+          "bottom": 107
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": false,
+          "visible": false
+        }
+      },
+      "headings": [
+        "h1: The next 90 days",
+        "h2: HOW I READ IT",
+        "h2: SEEN FROM OUTSIDE",
+        "h2: FIVE NUMBERS, MEASURED FROM WEEK ONE",
+        "h2: Days 1 to 30",
+        "h2: Days 31 to 60",
+        "h2: Days 61 to 90",
+        "h2: DECISIONS I WOULD ASK OF YOU",
+        "h2: WHAT I WOULD NOT DO YET",
+        "h2: AI BEHIND THE SCENES, PEOPLE IN FRONT",
+        "h2: ASSUMPTIONS AND BUDGET"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 0,
+        "nav": 0,
+        "skipLink": false
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [],
+      "fonts": [
+        "Hanken Grotesk 200 500 normal",
+        "Hanken Grotesk 400 italic"
+      ],
+      "lcp": {
+        "ms": 104,
+        "el": "p",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 4,
+        "transferredKB": 63,
+        "byTypeKB": {
+          "Document": 8,
+          "Stylesheet": 7.3,
+          "Font": 47.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": []
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "The next 90 days · Borgo Santo, Chiusure · Bettina Ballin",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 3922
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 32,
+          "bottom": 70
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": false,
+          "visible": false
+        }
+      },
+      "headings": [
+        "h1: The next 90 days",
+        "h2: HOW I READ IT",
+        "h2: SEEN FROM OUTSIDE",
+        "h2: FIVE NUMBERS, MEASURED FROM WEEK ONE",
+        "h2: Days 1 to 30",
+        "h2: Days 31 to 60",
+        "h2: Days 61 to 90",
+        "h2: DECISIONS I WOULD ASK OF YOU",
+        "h2: WHAT I WOULD NOT DO YET",
+        "h2: AI BEHIND THE SCENES, PEOPLE IN FRONT",
+        "h2: ASSUMPTIONS AND BUDGET"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 0,
+        "nav": 0,
+        "skipLink": false
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [],
+      "fonts": [
+        "Hanken Grotesk 200 500 normal",
+        "Hanken Grotesk 400 italic"
+      ],
+      "lcp": {
+        "ms": 28,
+        "el": "p",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 4,
+        "transferredKB": 63,
+        "byTypeKB": {
+          "Document": 8,
+          "Stylesheet": 7.3,
+          "Font": 47.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": []
+    },
+    "small": {
+      "viewport": {
+        "width": 320,
+        "height": 640,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "The next 90 days · Borgo Santo, Chiusure · Bettina Ballin",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 320,
+        "scrollHeight": 4475
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 32,
+          "bottom": 70
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": false,
+          "visible": false
+        }
+      },
+      "headings": [
+        "h1: The next 90 days",
+        "h2: HOW I READ IT",
+        "h2: SEEN FROM OUTSIDE",
+        "h2: FIVE NUMBERS, MEASURED FROM WEEK ONE",
+        "h2: Days 1 to 30",
+        "h2: Days 31 to 60",
+        "h2: Days 61 to 90",
+        "h2: DECISIONS I WOULD ASK OF YOU",
+        "h2: WHAT I WOULD NOT DO YET",
+        "h2: AI BEHIND THE SCENES, PEOPLE IN FRONT",
+        "h2: ASSUMPTIONS AND BUDGET"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 0,
+        "nav": 0,
+        "skipLink": false
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [],
+      "fonts": [
+        "Hanken Grotesk 200 500 normal",
+        "Hanken Grotesk 400 italic"
+      ],
+      "lcp": {
+        "ms": 28,
+        "el": "p",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 4,
+        "transferredKB": 63,
+        "byTypeKB": {
+          "Document": 8,
+          "Stylesheet": 7.3,
+          "Font": 47.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": []
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/90-days/page-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/90-days/page-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/90-days/page-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/90-days/page-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/90-days/page-small.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/90-days/page-small-full.jpg"
+  ],
+  "faults": []
+}

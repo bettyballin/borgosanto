@@ -1,0 +1,284 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/it.html",
+  "checkedAt": "2026-12-14T17:31:58.163Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 2818
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 662,
+          "bottom": 851
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 50,
+          "bottom": 94
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 62,
+          "bottom": 81
+        }
+      },
+      "headings": [
+        "h1: Un borgo sopra le Crete.",
+        "h2: BORGO SANTO IN TRE NUMERI",
+        "h2: Le Crete Senesi sono il fondo di un mare antico."
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a",
+          "text": "+39 0577 134 1121",
+          "width": 129,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 147,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "Accessibilità",
+          "width": 72,
+          "height": 21
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "184x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 62
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "1360x764",
+          "shown": "1360x468",
+          "alt": "Calanchi di argilla grigia scendono sotto campi verdi e boschi, con il sole basso.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 119
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "1060x596",
+          "shown": "899x635",
+          "alt": "L’abbazia di Monte Oliveto Maggiore, in mattoni rossi, sorge tra i cipressi in una piega delle colline; dietro, un crinale dopo l’altro nella luce della sera.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 1810
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "489x275",
+          "shown": "437x306",
+          "alt": "Una mano posa carciofi viola scuro in un cesto di vimini, nell’erba alta.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2103
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 672,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 10,
+        "transferredKB": 586.9,
+        "byTypeKB": {
+          "Document": 14,
+          "Stylesheet": 25,
+          "Script": 0.6,
+          "Image": 498.1,
+          "Font": 49.2
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "it",
+      "title": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 3611
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 496,
+          "bottom": 601
+        },
+        "reserve": {
+          "found": true,
+          "visible": true,
+          "top": 58,
+          "bottom": 102
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 72,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: Un borgo sopra le Crete.",
+        "h2: BORGO SANTO IN TRE NUMERI",
+        "h2: Le Crete Senesi sono il fondo di un mare antico."
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 2,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "800x80",
+          "shown": "150x15",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 72
+        },
+        {
+          "file": "1920-_1177122-Alessandro-Coyle.jpg",
+          "natural": "526x296",
+          "shown": "351x244",
+          "alt": "Calanchi di argilla grigia scendono sotto campi verdi e boschi, con il sole basso.",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 164
+        },
+        {
+          "file": "1920-_1177118-Alessandro-Coyle.jpg",
+          "natural": "0x0",
+          "shown": "351x279",
+          "alt": "L’abbazia di Monte Oliveto Maggiore, in mattoni rossi, sorge tra i cipressi in una piega delle colline; dietro, un crinale dopo l’altro nella luce della sera.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2194
+        },
+        {
+          "file": "1920-_DSC0031.jpg",
+          "natural": "0x0",
+          "shown": "263x197",
+          "alt": "Una mano posa carciofi viola scuro in un cesto di vimini, nell’erba alta.",
+          "hasDimensions": true,
+          "lazy": true,
+          "broken": false,
+          "top": 2729
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 200 normal",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 640,
+        "el": "img",
+        "url": "1920-_1177122-Alessandro-Coyle.jpg"
+      },
+      "firstLoad": {
+        "requests": 8,
+        "transferredKB": 263.8,
+        "byTypeKB": {
+          "Document": 14,
+          "Stylesheet": 24.6,
+          "Script": 0.6,
+          "Image": 175.4,
+          "Font": 49.2
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": [],
+      "click": {
+        "selector": "[data-reserve]",
+        "found": true,
+        "overflowWhenOpen": false
+      }
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/it-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/it-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/it-desktop-open.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/it-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/it-mobile-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/mockups/a-crete/shots/it-mobile-open.jpg"
+  ],
+  "faults": []
+}

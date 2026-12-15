@@ -1,0 +1,15 @@
+{
+  "name": "borgo-santo-work-sample",
+  "version": "0.1.0",
+  "description": "Work sample for Borgo Santo: concept home page, property dashboard and 90-day plan. Static files, no dependencies.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8130",
+    "test": "node --test tests/",
+    "shot": "node tools/shot.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

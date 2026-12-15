@@ -1,0 +1,218 @@
+{
+  "url": "file:///Users/bettinaballin/Documents/code/borgo-santo/site/home/brand.html",
+  "checkedAt": "2026-12-14T18:50:52.355Z",
+  "sizes": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Brand notes (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 1440,
+        "scrollHeight": 2917
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 151,
+          "bottom": 245
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 62,
+          "bottom": 81
+        }
+      },
+      "headings": [
+        "h1: Brand notes",
+        "h2: POSITIONING",
+        "h2: TONE",
+        "h2: COLOURS",
+        "h2: TYPEFACES",
+        "h2: IMAGERY",
+        "h2: WHAT STAYS",
+        "h2: WHAT CHANGED",
+        "h2: WHAT BORGO SANTO WOULD NEED TO SUPPLY"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [
+        {
+          "el": "a",
+          "text": "+39 0577 134 1121",
+          "width": 129,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "info@borgosanto.com",
+          "width": 147,
+          "height": 24
+        },
+        {
+          "el": "a",
+          "text": "Accessibility",
+          "width": 72,
+          "height": 21
+        }
+      ],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "184x18",
+          "shown": "184x18",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 62
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 684,
+        "el": "p.notes-lede",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 7,
+        "transferredKB": 117.4,
+        "byTypeKB": {
+          "Document": 10,
+          "Stylesheet": 38.9,
+          "Image": 5.6,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": []
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2
+      },
+      "lang": "en",
+      "title": "Borgo Santo | Brand notes (concept)",
+      "robots": "noindex, nofollow",
+      "page": {
+        "scrollWidth": 390,
+        "scrollHeight": 4148
+      },
+      "horizontalOverflow": false,
+      "overflowing": [],
+      "firstScreen": {
+        "h1": {
+          "found": true,
+          "visible": true,
+          "top": 196,
+          "bottom": 249
+        },
+        "reserve": {
+          "found": false,
+          "visible": false
+        },
+        "wordmark": {
+          "found": true,
+          "visible": true,
+          "top": 72,
+          "bottom": 87
+        }
+      },
+      "headings": [
+        "h1: Brand notes",
+        "h2: POSITIONING",
+        "h2: TONE",
+        "h2: COLOURS",
+        "h2: TYPEFACES",
+        "h2: IMAGERY",
+        "h2: WHAT STAYS",
+        "h2: WHAT CHANGED",
+        "h2: WHAT BORGO SANTO WOULD NEED TO SUPPLY"
+      ],
+      "landmarks": {
+        "main": 1,
+        "header": 1,
+        "footer": 1,
+        "nav": 1,
+        "skipLink": true
+      },
+      "contrastFailures": [],
+      "smallTargets": [],
+      "textOnPictures": [],
+      "images": [
+        {
+          "file": "logo.png",
+          "natural": "150x15",
+          "shown": "150x15",
+          "alt": "Borgo Santo",
+          "hasDimensions": true,
+          "lazy": false,
+          "broken": false,
+          "top": 72
+        }
+      ],
+      "fonts": [
+        "Hanken Grotesk 400 italic",
+        "Hanken Grotesk 300 normal",
+        "Hanken Grotesk 400 normal",
+        "Hanken Grotesk 500 normal",
+        "Instrument Serif 400 italic"
+      ],
+      "lcp": {
+        "ms": 248,
+        "el": "p",
+        "url": ""
+      },
+      "firstLoad": {
+        "requests": 7,
+        "transferredKB": 116.9,
+        "byTypeKB": {
+          "Document": 10,
+          "Stylesheet": 38.5,
+          "Image": 5.6,
+          "Font": 62.8
+        },
+        "note": "bytes over the network before any scrolling; local files count as 0"
+      },
+      "failedRequests": [],
+      "consoleErrors": [],
+      "brokenAfterScroll": []
+    }
+  },
+  "files": [
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/brand-desktop.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/brand-desktop-full.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/brand-mobile.jpg",
+    "/Users/bettinaballin/Documents/code/borgo-santo/shots/home/brand-mobile-full.jpg"
+  ],
+  "faults": []
+}
