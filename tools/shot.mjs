@@ -12,10 +12,16 @@
  *
  * Usage
  *   node tools/shot.mjs <file-or-url> --out <dir> [--name en] [--sizes desktop,mobile] [--full] [--strict]
- *                       [--click "<css selector>"]
+ *                       [--click "<css selector>"] [--reduced-motion]
  *
  * --click presses the first element that matches the selector (for example the control that opens a menu)
  * and saves one more screenshot per size, `<name>-<size>-open.jpg`, so that the opened state can be checked.
+ * --reduced-motion opens the page as a visitor who has asked for reduced motion would see it
+ * (CDP Emulation.setEmulatedMedia, prefers-reduced-motion: reduce).
+ * --full scrolls through the page (instantly, even where the page asks for smooth scrolling), then waits
+ * up to 3 s for the animations and transitions that are due to finish, so that the full-page screenshot
+ * shows entrances finished rather than halfway.
+ * Pages that load fonts need http(s): serve the project root (npm start) and pass the URL.
  *
  * Sizes: desktop 1440x900, laptop 1280x720, tablet 768x1024, mobile 390x844 (2x), small 320x640.
  * --strict exits with code 1 when the report contains a hard fault (see `faults` in the report).
@@ -52,7 +58,7 @@ for (let i = 0; i < argv.length; i++) {
 const flag = (name, fallback) => (opts[name] === undefined ? fallback : opts[name]);
 const target = positional[0];
 if (!target) {
-  console.error('usage: node tools/shot.mjs <file-or-url> --out <dir> [--name en] [--sizes desktop,mobile] [--full] [--strict] [--click "<selector>"]');
+  console.error('usage: node tools/shot.mjs <file-or-url> --out <dir> [--name en] [--sizes desktop,mobile] [--full] [--strict] [--click "<selector>"] [--reduced-motion]');
   process.exit(2);
 }
 const url = /^(https?|file):/.test(target) ? target : pathToFileURL(resolve(target)).href;
@@ -62,6 +68,7 @@ const sizes = String(flag('sizes', 'desktop,mobile')).split(',').map((s) => s.tr
 const full = Boolean(flag('full', false));
 const strict = Boolean(flag('strict', false));
 const clickSelector = flag('click', null);
+const reducedMotion = Boolean(flag('reduced-motion', false));
 for (const s of sizes) if (!SIZES[s]) { console.error(`unknown size "${s}". Known: ${Object.keys(SIZES).join(', ')}`); process.exit(2); }
 
 const chromePath = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -75,8 +82,8 @@ const WAIT_FOR_ASSETS = (eager) => `(async () => {
   if (${eager}) {
     document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
     const h = document.documentElement.scrollHeight;
-    for (let y = 0; y < h; y += innerHeight) { scrollTo(0, y); await sleep(120); }
-    scrollTo(0, 0);
+    for (let y = 0; y < h; y += innerHeight) { scrollTo({ top: y, behavior: 'instant' }); await sleep(120); }
+    scrollTo({ top: 0, behavior: 'instant' });
   }
   try { await document.fonts.ready; } catch (e) {}
   const pending = [...document.images].filter((i) => !i.complete && (${eager} || i.loading !== 'lazy'));
@@ -86,6 +93,14 @@ const WAIT_FOR_ASSETS = (eager) => `(async () => {
   ]);
   await sleep(450);
   return true;
+})()`;
+
+// After a scroll-through: wait, at most 3 s, for the animations and transitions that will end by then.
+const SETTLE = `(async () => {
+  const left = (a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) ? t.endTime - (t.localTime || 0) : Infinity; };
+  const due = document.getAnimations().filter((a) => a.playState === 'running' && left(a) <= 3000);
+  await Promise.race([Promise.all(due.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]);
+  return due.length;
 })()`;
 
 const INSPECT = `(async () => {
@@ -188,6 +203,7 @@ const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: t
 const S = (method, params) => send(method, params, sessionId);
 await S('Page.enable'); await S('Runtime.enable'); await S('Network.enable'); await S('Log.enable');
 await S('Network.setCacheDisabled', { cacheDisabled: true });
+if (reducedMotion) await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
 // Per-load bookkeeping
 let requests = new Map(); let failed = []; let consoleErrors = [];
@@ -202,10 +218,14 @@ mkdirSync(outDir, { recursive: true });
 const evaluate = async (expression) => { const r = await S('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error('page script failed: ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; };
 const shoot = async (file, params) => { const { data } = await S('Page.captureScreenshot', { format: 'jpeg', quality: 82, ...params }); writeFileSync(join(outDir, file), Buffer.from(data, 'base64')); return join(outDir, file); };
 
-const report = { url, checkedAt: new Date().toISOString(), sizes: {}, files: [], faults: [] };
+const report = { url, checkedAt: new Date().toISOString(), reducedMotion, sizes: {}, files: [], faults: [] };
 try {
   for (const sizeName of sizes) {
     const size = SIZES[sizeName];
+    // a blank page first, so that no request of the previous size lands in this size's first load
+    const blank = once('Page.loadEventFired', 10000).catch(() => {});
+    await S('Page.navigate', { url: 'about:blank' });
+    await blank;
     requests = new Map(); failed = []; consoleErrors = [];
     await S('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: size.deviceScaleFactor, mobile: size.mobile });
     await S('Emulation.setTouchEmulationEnabled', { enabled: size.mobile });
@@ -225,6 +245,7 @@ try {
 
     if (full) {
       await evaluate(WAIT_FOR_ASSETS(true));
+      facts.settledAnimations = await evaluate(SETTLE);
       await S('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: size.mobile });
       const { cssContentSize } = await S('Page.getLayoutMetrics');
       const height = Math.min(Math.ceil(cssContentSize.height), MAX_FULL_HEIGHT);
@@ -235,7 +256,7 @@ try {
 
     if (clickSelector) {
       await S('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: size.deviceScaleFactor, mobile: size.mobile });
-      const pressed = await evaluate(`(async () => { scrollTo(0, 0); const e = document.querySelector(${JSON.stringify(clickSelector)}); if (!e) return false; e.click(); await new Promise((r) => setTimeout(r, 450)); return true; })()`);
+      const pressed = await evaluate(`(async () => { scrollTo({ top: 0, behavior: 'instant' }); const e = document.querySelector(${JSON.stringify(clickSelector)}); if (!e) return false; e.click(); await new Promise((r) => setTimeout(r, 450)); return true; })()`);
       facts.click = { selector: clickSelector, found: pressed };
       if (pressed) {
         report.files.push(await shoot(`${name}-${sizeName}-open.jpg`, {}));

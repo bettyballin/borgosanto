@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Borgo Santo · concept · scene: the table (#the-table)
+   The heading as a statement in word masks; a collage in depth, the osteria
+   large and slow, the bar small and near, the pale words "a tavola" between
+   them; the four places as rows whose hairlines draw.
+   Everything that moves needs html.motion (js/scenes/table.js).
+   ========================================================================== */
+
+/* the pale words exist only for the film */
+.tbl-ghost {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+
+  /* The statement */
+  .motion #the-table .head {
+    margin-top: var(--s-6);
+  }
+
+  .motion #the-table .title {
+    grid-column: 1 / -1;
+    max-width: 12em;
+    font-size: var(--fs-statement);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  /* italic words inside a mask: the mask keeps the title's line height */
+  .motion #the-table .title .voce .w {
+    line-height: 0.9;
+  }
+
+
+  /* The collage in depth. --p (js) runs 0 to 1 while it crosses the screen. */
+  .motion #the-table .pair {
+    position: relative;
+    margin-top: clamp(3rem, 8vh, 6rem);
+    padding-bottom: clamp(2rem, 6vh, 4rem);
+  }
+
+  .motion #the-table .pair > .plate {
+    position: relative;
+    z-index: 1;
+    will-change: translate;
+  }
+
+  /* the osteria: far, slow (6 % of its height) */
+  .motion #the-table .plate-major {
+    translate: 0 calc((0.5 - var(--p, 0.5)) * 6%);
+  }
+
+  /* the bar: near, fast (18 % of its height) */
+  .motion #the-table .plate-minor {
+    z-index: 2;
+    width: 70%;
+    justify-self: end;
+    margin-top: var(--s-7);
+    translate: 0 calc((0.5 - var(--p, 0.5)) * 18%);
+  }
+
+  .motion #the-table .plate-minor .plate-frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* the frame opens upwards (js adds .is-in when its figure enters: a frame clipped
+     to nothing never counts as visible to an IntersectionObserver) */
+  .motion #the-table [data-wipe] {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.8s var(--ease-camera);
+  }
+
+  .motion #the-table [data-wipe].is-in {
+    clip-path: inset(0);
+  }
+
+  .motion #the-table [data-wipe] {
+  }
+
+  .motion #the-table .plate-minor [data-wipe] {
+    transition-delay: 0.25s;
+  }
+
+  /* the print settles while its frame opens; .drift moves it slowly after */
+  .motion #the-table [data-wipe] img {
+    scale: 1.18;
+    transition: scale 2.6s var(--ease-out);
+  }
+
+  .motion #the-table [data-wipe].is-in img {
+    scale: 1;
+  }
+
+  .motion #the-table .plate-minor [data-wipe] img {
+    transition-delay: 0.25s;
+  }
+
+  .motion #the-table .caption {
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-in-out) 0.9s;
+  }
+
+  .motion #the-table .is-in + .caption {
+    opacity: 1;
+  }
+
+  /* "a tavola": pale, behind both prints, drifting sideways with the scroll */
+  .motion #the-table .tbl-ghost {
+    display: block;
+    position: absolute;
+    left: -0.04em;
+    bottom: 0.22em;
+    z-index: 0;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 24vw;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--rule);
+    pointer-events: none;
+    user-select: none;
+    translate: calc((var(--p, 0.5) - 0.2) * 22vw) 0;
+    will-change: translate;
+  }
+
+
+  /* The four places as rows */
+  .motion #the-table .ledger {
+    position: relative;
+    margin-top: clamp(3rem, 10vh, 7rem);
+    border-top-color: transparent;
+  }
+
+  .motion #the-table [data-line]::before,
+  .motion #the-table [data-row]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.6s var(--ease-camera) var(--d, 0ms);
+  }
+
+  .motion #the-table [data-line]::before {
+    top: -1px;
+    background: var(--ink);
+  }
+
+  .motion #the-table [data-row]::after {
+    bottom: -1px;
+    background: var(--rule);
+  }
+
+  .motion #the-table [data-line].is-in::before,
+  .motion #the-table [data-row].is-in::after {
+    transform: none;
+  }
+
+  .motion #the-table .ledger-row {
+    --d: calc(var(--i, 0) * 140ms);
+    position: relative;
+    padding-block: var(--s-5) var(--s-6);
+    border-bottom-color: transparent;
+  }
+
+  .motion #the-table .ledger-name {
+    font-size: var(--fs-big);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    transition: transform 0.9s var(--ease-expo);
+  }
+
+  .motion #the-table .ledger-text,
+  .motion #the-table .ledger-row .more {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity 1.2s var(--ease-out) calc(var(--d) + 280ms),
+      translate 1.6s var(--ease-expo) calc(var(--d) + 280ms);
+  }
+
+  .motion #the-table .ledger-row .more {
+    transition-delay: calc(var(--d) + 420ms);
+  }
+
+  .motion #the-table .ledger-row.is-in .ledger-text,
+  .motion #the-table .ledger-row.is-in .more {
+    opacity: 1;
+    translate: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .motion #the-table .ledger-row:hover .ledger-name {
+      transform: translateX(0.75rem);
+    }
+  }
+
+  /* Phones: the pale words stand in the flow between the two prints, and the bar
+     comes up over their lower half */
+  @media (max-width: 43.99em) {
+    .motion #the-table .tbl-ghost {
+      position: relative;
+      width: max-content;
+      left: auto;
+      bottom: auto;
+      margin: var(--s-5) 0 -0.5em -0.04em;
+      font-size: 25vw;
+    }
+
+    .motion #the-table .pair-flip .plate-minor {
+      margin-top: 0;
+    }
+  }
+
+
+  /* From 44em: the twelve columns */
+  @media (min-width: 44em) {
+    .motion #the-table .pair {
+      row-gap: 0;
+    }
+
+    .motion #the-table .pair-flip .plate-major {
+      grid-column: 1 / span 9;
+    }
+
+    .motion #the-table .pair-flip .plate-minor {
+      grid-column: 7 / -1;
+      width: auto;
+      margin-top: var(--s-8);
+    }
+
+    .motion #the-table .ledger-name {
+      grid-column: 1 / -1;
+    }
+
+    .motion #the-table .ledger-text,
+    .motion #the-table .ledger-row .more {
+      grid-column: 5 / -1;
+    }
+
+    .motion #the-table .tbl-ghost {
+      font-size: 19vw;
+    }
+  }
+
+
+  /* From 64em: the osteria over seven columns, the bar in four, a third lower */
+  @media (min-width: 64em) {
+    .motion #the-table .pair {
+      grid-template-rows: auto;
+    }
+
+    .motion #the-table .pair > .plate {
+      grid-row: 1;
+      display: block;
+    }
+
+    .motion #the-table .pair-flip .plate-major {
+      grid-column: 1 / span 7;
+    }
+
+    .motion #the-table .pair-flip .plate-minor {
+      grid-column: 9 / -1;
+      margin-top: clamp(14rem, 42vh, 27rem);
+    }
+
+    .motion #the-table .tbl-ghost {
+      font-size: 16vw;
+    }
+
+    .motion #the-table .ledger-row {
+      align-items: baseline;
+      padding-block: var(--s-6) var(--s-7);
+    }
+
+    .motion #the-table .ledger-name {
+      grid-column: 1 / span 6;
+      grid-row: span 2;
+    }
+
+    .motion #the-table .ledger-text,
+    .motion #the-table .ledger-row .more {
+      grid-column: 7 / -1;
+    }
+
+    .motion #the-table .ledger-row .more {
+      margin-top: var(--s-2);
+    }
+  }
+}

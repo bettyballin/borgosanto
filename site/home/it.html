@@ -13,8 +13,10 @@
   <link rel="preconnect" href="https://cdn.blastness.biz">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');</script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </head>
 <body>
 
@@ -86,9 +88,10 @@
     <!-- 1. Prima schermata -->
     <section class="hero wrap" aria-labelledby="hero-title">
 
-      <figure class="print">
-        <div class="print-frame">
-          <img
+      <figure class="print film" data-film>
+        <div class="print-frame film-frame">
+          <div class="film-stage">
+          <img class="film-shot is-current"
             src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg"
             srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 640w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 800w,
@@ -97,18 +100,83 @@
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 1280w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 1600w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 1920w"
-            sizes="(min-width: 105em) 100rem, (min-width: 44em) calc(100vw - 5rem), 135vw"
+            sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
             width="1920" height="1080"
             alt="Calanchi di argilla grigia scendono sotto campi verdi e boschi, con il sole basso."
             fetchpriority="high" decoding="async">
+          </div>
+          <!-- Altre quattro fotografie per il film d’apertura: js/motion.js le inserisce una alla volta a pagina caricata, mai con movimento ridotto o Save-Data. -->
+          <template class="film-reel">
+            <img class="film-shot" data-shot="pool"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-PiscinaDJI_0001.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-PiscinaDJI_0001.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-PiscinaDJI_0001.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-PiscinaDJI_0001.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-PiscinaDJI_0001.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-PiscinaDJI_0001.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-PiscinaDJI_0001.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-PiscinaDJI_0001.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="Vista dall’alto, la piscina sul suo terrazzo tra gli ulivi, con fiori viola lungo il muro sopra e, più in alto, le case di mattoni e la chiesa del paese."
+              decoding="async">
+            <img class="film-shot" data-shot="lane"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Chiusure_DSC5410.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-Chiusure_DSC5410.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-Chiusure_DSC5410.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-Chiusure_DSC5410.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-Chiusure_DSC5410.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-Chiusure_DSC5410.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Chiusure_DSC5410.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-Chiusure_DSC5410.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="Due persone camminano in un vicolo lastricato con il sole alle spalle; una, in abito bianco di pizzo, porta una borsa nera e un cappello a righe."
+              decoding="async">
+            <img class="film-shot" data-shot="dough"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_DSC4395.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-_DSC4395.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-_DSC4395.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-_DSC4395.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-_DSC4395.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_DSC4395.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_DSC4395.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_DSC4395.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="Due paia di mani lavorano due panetti d’impasto su un tavolo di marmo; davanti, uova, farina e peperoni."
+              decoding="async">
+            <img class="film-shot" data-shot="abbey"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="L’abbazia di mattoni rossi e la sua torre tra i cipressi; dietro, un crinale dopo l’altro."
+              decoding="async">
+          </template>
         </div>
-        <figcaption class="caption">
-          <span class="caption-body"><span class="caption-place">Crete Senesi.</span> L’argilla erosa in calanchi sotto i campi e i boschi, con il sole basso.</span>
-          <span class="caption-credit">Fotografia: Alessandro Coyle</span>
+        <figcaption class="caption film-caption">
+          <span class="film-cap"><span class="caption-body"><span class="caption-place">Crete Senesi.</span> L’argilla erosa in calanchi sotto i campi e i boschi, con il sole basso.</span>
+          <span class="caption-credit">Fotografia: Alessandro Coyle</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place">La piscina.</span> Dall’alto: il terrazzo tra ulivi e fiori viola e, sopra, le case del paese.</span>
+          <span class="caption-credit">Fotografia: Borgo Santo</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place">Chiusure.</span> Due persone camminano in un vicolo lastricato, con il sole alle spalle.</span>
+          <span class="caption-credit">Fotografia: Borgo Santo</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place">L’impasto.</span> Due paia di mani lo lavorano su un tavolo di marmo.</span>
+          <span class="caption-credit">Fotografia: Borgo Santo</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place">Monte Oliveto Maggiore.</span> L’abbazia tra i cipressi; dietro, un crinale dopo l’altro.</span>
+          <span class="caption-credit">Fotografia: Alessandro Coyle</span></span>
+          <button class="film-toggle" type="button" hidden data-pause="Pausa" data-play="Riproduci" data-pause-label="Metti in pausa la sequenza di fotografie" data-play-label="Riproduci la sequenza di fotografie" aria-label="Metti in pausa la sequenza di fotografie">Pausa</button>
         </figcaption>
       </figure>
 
-      <h1 id="hero-title"><span class="line">Un borgo sopra</span> <span class="line">le <span class="voce">Crete</span>.</span></h1>
+      <h1 id="hero-title"><span class="line"><span class="line-in">Un borgo sopra</span></span> <span class="line"><span class="line-in">le <span class="voce">Crete</span>.</span></span></h1>
 
       <div class="hero-text">
         <p class="lede">Borgo Santo è un albergo diffuso: dodici case nei vicoli di Chiusure, un paese delle Crete&nbsp;Senesi, le colline d’argilla <span class="nb">a sud-est di Siena</span>.</p>
@@ -235,7 +303,7 @@
         <p class="intro more"><a href="https://www.borgosanto.com/it/albergo-diffuso-vicino-siena-toscana/piscina">Di più sulla piscina</a></p>
       </div>
 
-      <figure class="plate plate-band body">
+      <figure class="plate plate-band panel body">
         <div class="plate-frame">
           <img
             src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-Piscina_DSC4967.jpg"
@@ -247,6 +315,7 @@
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Piscina_DSC4967.jpg 1600w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-Piscina_DSC4967.jpg 1920w"
             sizes="(min-width: 105em) 100rem, (min-width: 44em) calc(100vw - 5rem), 120vw"
+                data-panel-sizes="(min-width: 64em) 100vw, (min-width: 44em) 200vw, 320vw"
             width="1920" height="1080"
             alt="Sul bordo della piscina l’acqua è ferma, tra gli ulivi e un solo cipresso; oltre, le colline sfumano nella foschia."
             loading="lazy" decoding="async">
@@ -353,6 +422,8 @@
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-Chiusure_1355138.jpg 1120w,
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-Chiusure_1355138.jpg 1280w"
                 sizes="(min-width: 105em) 66rem, (min-width: 44em) calc((100vw - 5rem) * 0.67), 120vw"
+                data-panel-srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Chiusure_1355138.jpg 1600w, https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-Chiusure_1355138.jpg 1920w"
+                data-panel-sizes="(min-width: 105em) 100rem, (min-width: 64em) calc(100vw - 5rem), (min-width: 44em) calc((100vw - 5rem) * 1.5), 135vw"
                 width="1920" height="1080"
                 alt="Tra due muri di mattoni la vista scende alla piazzetta con il pozzo; più in là, i tetti e la foschia."
                 loading="lazy" decoding="async">
@@ -370,7 +441,7 @@
         </div>
 
         <div class="leaf leaf-abbey">
-          <figure class="plate">
+          <figure class="plate panel">
             <div class="plate-frame">
               <img
                 src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg"
@@ -381,6 +452,8 @@
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1120w,
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1280w"
                 sizes="(min-width: 105em) 70rem, (min-width: 44em) calc((100vw - 5rem) * 0.71), 127vw"
+                data-panel-srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1600w, https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1920w"
+                data-panel-sizes="(min-width: 64em) 100vw, (min-width: 44em) 200vw, 320vw"
                 width="1920" height="1080"
                 alt="L’abbazia di Monte Oliveto Maggiore, in mattoni rossi, sorge tra i cipressi in una piega delle colline; dietro, un crinale dopo l’altro nella luce della sera."
                 loading="lazy" decoding="async">

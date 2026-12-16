@@ -13,8 +13,10 @@
   <link rel="preconnect" href="https://cdn.blastness.biz">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');</script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </head>
 <body>
 
@@ -86,9 +88,10 @@
     <!-- 1. First screen -->
     <section class="hero wrap" aria-labelledby="hero-title">
 
-      <figure class="print">
-        <div class="print-frame">
-          <img
+      <figure class="print film" data-film>
+        <div class="print-frame film-frame">
+          <div class="film-stage">
+          <img class="film-shot is-current"
             src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg"
             srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 640w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 800w,
@@ -97,18 +100,83 @@
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 1280w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 1600w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_1177122-Alessandro-Coyle.jpg 1920w"
-            sizes="(min-width: 105em) 100rem, (min-width: 44em) calc(100vw - 5rem), 135vw"
+            sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
             width="1920" height="1080"
             alt="Grey clay badlands fall away below green fields and woods in low sun."
             fetchpriority="high" decoding="async">
+          </div>
+          <!-- Four more photographs for the opening film. js/motion.js inserts them one at a time after the page has loaded, never with reduced motion or Save-Data. -->
+          <template class="film-reel">
+            <img class="film-shot" data-shot="pool"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-PiscinaDJI_0001.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-PiscinaDJI_0001.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-PiscinaDJI_0001.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-PiscinaDJI_0001.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-PiscinaDJI_0001.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-PiscinaDJI_0001.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-PiscinaDJI_0001.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-PiscinaDJI_0001.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="Seen from the air, the pool lies on its terrace among olive trees, with purple flowers along the wall above it and the brick houses and church of the village higher up."
+              decoding="async">
+            <img class="film-shot" data-shot="lane"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Chiusure_DSC5410.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-Chiusure_DSC5410.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-Chiusure_DSC5410.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-Chiusure_DSC5410.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-Chiusure_DSC5410.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-Chiusure_DSC5410.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Chiusure_DSC5410.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-Chiusure_DSC5410.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="Two people walk along a stone-paved lane with the sun behind them, one in a white lace dress carrying a black bag and a striped hat."
+              decoding="async">
+            <img class="film-shot" data-shot="dough"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_DSC4395.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-_DSC4395.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-_DSC4395.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-_DSC4395.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-_DSC4395.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_DSC4395.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_DSC4395.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_DSC4395.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="Two pairs of hands knead balls of dough on a marble table, with eggs, flour and peppers in front."
+              decoding="async">
+            <img class="film-shot" data-shot="abbey"
+              src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg"
+              srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=640/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 640w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=800/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 800w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 960w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1120w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1280w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1600w,
+                      https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1920w"
+              sizes="(min-width: 105em) 100vw, (min-width: 44em) calc(100vw - 5rem), 135vw"
+              width="1920" height="1080"
+              alt="The red-brick abbey and its tower stand among cypresses, with ridge after ridge of hills behind them."
+              decoding="async">
+          </template>
         </div>
-        <figcaption class="caption">
-          <span class="caption-body"><span class="caption-place" lang="it">Crete Senesi.</span> Clay eroded into badlands, the <i lang="it">calanchi</i>, below fields and woods in low sun.</span>
-          <span class="caption-credit">Photograph: Alessandro Coyle</span>
+        <figcaption class="caption film-caption">
+          <span class="film-cap"><span class="caption-body"><span class="caption-place" lang="it">Crete Senesi.</span> Clay eroded into badlands, the <i lang="it">calanchi</i>, below fields and woods in low sun.</span>
+          <span class="caption-credit">Photograph: Alessandro Coyle</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place">The pool.</span> From the air: its terrace among olive trees and purple flowers, the houses of the village above.</span>
+          <span class="caption-credit">Photograph: Borgo Santo</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place">Chiusure.</span> Two people walk along a stone-paved lane, the sun behind them.</span>
+          <span class="caption-credit">Photograph: Borgo Santo</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place">Dough.</span> Two pairs of hands knead it on a marble table.</span>
+          <span class="caption-credit">Photograph: Borgo Santo</span></span>
+          <span class="film-cap" hidden><span class="caption-body"><span class="caption-place" lang="it">Monte Oliveto Maggiore.</span> The abbey among its cypresses, ridge after ridge behind it.</span>
+          <span class="caption-credit">Photograph: Alessandro Coyle</span></span>
+          <button class="film-toggle" type="button" hidden data-pause="Pause" data-play="Play" data-pause-label="Pause the photographs" data-play-label="Play the photographs" aria-label="Pause the photographs">Pause</button>
         </figcaption>
       </figure>
 
-      <h1 id="hero-title"><span class="line">A hamlet above</span> <span class="line">the clay hills.</span></h1>
+      <h1 id="hero-title"><span class="line"><span class="line-in">A hamlet above</span></span> <span class="line"><span class="line-in">the clay hills.</span></span></h1>
 
       <div class="hero-text">
         <p class="lede">Borgo Santo is an <i lang="it">albergo diffuso</i>: a&nbsp;hotel of twelve houses in the lanes of Chiusure, a&nbsp;hamlet in the <span lang="it" class="nb">Crete Senesi</span>, the clay hills <span class="nb">south-east of Siena</span>.</p>
@@ -235,7 +303,7 @@
         <p class="intro more"><a href="https://www.borgosanto.com/en/country-resort-near-siena-tuscany/pool">Read about the pool</a></p>
       </div>
 
-      <figure class="plate plate-band body">
+      <figure class="plate plate-band panel body">
         <div class="plate-frame">
           <img
             src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-Piscina_DSC4967.jpg"
@@ -247,6 +315,7 @@
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Piscina_DSC4967.jpg 1600w,
                     https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-Piscina_DSC4967.jpg 1920w"
             sizes="(min-width: 105em) 100rem, (min-width: 44em) calc(100vw - 5rem), 120vw"
+                data-panel-sizes="(min-width: 64em) 100vw, (min-width: 44em) 200vw, 320vw"
             width="1920" height="1080"
             alt="At the edge of the pool the water lies still among olive trees and a single cypress, with hills in haze beyond."
             loading="lazy" decoding="async">
@@ -353,6 +422,8 @@
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-Chiusure_1355138.jpg 1120w,
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-Chiusure_1355138.jpg 1280w"
                 sizes="(min-width: 105em) 66rem, (min-width: 44em) calc((100vw - 5rem) * 0.67), 120vw"
+                data-panel-srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-Chiusure_1355138.jpg 1600w, https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-Chiusure_1355138.jpg 1920w"
+                data-panel-sizes="(min-width: 105em) 100rem, (min-width: 64em) calc(100vw - 5rem), (min-width: 44em) calc((100vw - 5rem) * 1.5), 135vw"
                 width="1920" height="1080"
                 alt="Between two brick walls the view runs down to the small square and its well, with rooftops and haze beyond."
                 loading="lazy" decoding="async">
@@ -370,7 +441,7 @@
         </div>
 
         <div class="leaf leaf-abbey">
-          <figure class="plate">
+          <figure class="plate panel">
             <div class="plate-frame">
               <img
                 src="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=960/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg"
@@ -381,6 +452,8 @@
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1120/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1120w,
                         https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1280/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1280w"
                 sizes="(min-width: 105em) 70rem, (min-width: 44em) calc((100vw - 5rem) * 0.71), 127vw"
+                data-panel-srcset="https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1600/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1600w, https://cdn.blastness.biz/cdn-cgi/image/format=auto,w=1920/storage/1447/top/1920-_1177118-Alessandro-Coyle.jpg 1920w"
+                data-panel-sizes="(min-width: 64em) 100vw, (min-width: 44em) 200vw, 320vw"
                 width="1920" height="1080"
                 alt="The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light."
                 loading="lazy" decoding="async">

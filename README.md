@@ -4,7 +4,7 @@ Work sample for the **Digital Marketing, Technology & AI Specialist** applicatio
 an albergo diffuso in Chiusure (Asciano, Siena). Current site: <https://www.borgosanto.com>
 
 **Status:** the home page (direction A, English and Italian) and the brand notes are built in `site/home/`
-and checked. The dashboard is built in `site/dashboard/` and checked; the 90-day page is next. Nothing is published.
+and checked. The dashboard is built in `site/dashboard/` and checked; the 90-day page is in `print/90-days/` (HTML and a one-page PDF) and checked. Nothing is published.
 
 ## The brief
 
@@ -36,16 +36,16 @@ developing over time a second hotel, villas and new restaurants. On one page, te
 | Path | What it is |
 |---|---|
 | `site/` | The only folder that goes online: home page, brand notes, dashboard. |
-| `site/home/` | The concept home page: `index.html` (English), `it.html` (Italian), `brand.html` (brand notes), fonts hosted with the site (SIL Open Font License, licences in `fonts/`). |
+| `site/home/` | The concept home page: `index.html` (English), `it.html` (Italian), `brand.html` (brand notes), `css/style.css`, `js/main.js` (the reservation chooser: Escape and a click outside close it) and `js/motion.js` (the opening film, the panels and the entrances; the page is complete without it), fonts hosted with the site (SIL Open Font License, licences in `fonts/`). |
 | `site/dashboard/` | The dashboard: `index.html`, `about.html` (how it was made), `css/style.css`, `js/app.js` (loads and draws), `js/render.js` and `js/charts.js` (pure, tested in node). |
 | `site/dashboard/data/portfolio.json` | The made-up portfolio the dashboard shows. It holds only what a project team records; nothing derived. |
 | `site/dashboard/js/model.js` | Pure functions that derive every figure on the dashboard from the dataset. |
-| `tests/` | `npm test`: proves that the dataset is coherent, that the model computes what it claims, that the dashboard prints only figures from the model, and that the 90-day page keeps its copy rules and fits one A4 page. |
+| `tests/` | `npm test`: proves that the dataset is coherent, that the model computes what it claims, that the dashboard prints only figures from the model, that the 90-day page keeps its copy rules and fits one A4 page, and that the home page keeps its copy rules, its alt texts, captions and credits, and the limits on its motion (`tests/home.test.mjs`). |
 | `print/` | Delivered as files, never online: the 90-day page (`print/90-days/`, HTML source and its PDF). It names plans Borgo Santo has not made public. |
 | `briefs/` | Specifications for each build and the notes that come back from it (home page, dashboard, 90-day page). Never published. |
 | `shots/` | Screenshots and check reports written by `tools/shot.mjs`. Never published. |
 | `mockups/` | Three alternative first screens for the home page (`a-crete`, `b-case`, `c-libro`) and the brief they were built from (`BRIEF.md`). Working material, never published. |
-| `tools/shot.mjs` | Opens a page in the installed Chrome at phone and desktop size, saves screenshots and reports faults (overflow, contrast, images, bytes). No dependencies. |
+| `tools/shot.mjs` | Opens a page in the installed Chrome at phone and desktop size, saves screenshots and reports faults (overflow, contrast, images, bytes). `--reduced-motion` opens it as a visitor who has asked for reduced motion; `--full` scrolls through the page and waits up to 3 s for the entrances to finish before the full-page screenshot. No dependencies. |
 | `research/` | Background dossiers: audit of the current site, the project and the place, benchmarks, domain notes, fact-check. Working material, never published. |
 
 ## Running it
@@ -62,3 +62,11 @@ npm test
 ```
 
 runs the tests. They need Node 22 or later and nothing else.
+
+```bash
+node tools/shot.mjs http://localhost:8130/site/home/index.html --out shots --name en --full --strict
+node tools/shot.mjs http://localhost:8130/site/home/index.html --out shots --name en-still --full --strict --reduced-motion
+```
+
+checks the home page with and without motion. Give it the address on the local server rather than the file: the fonts
+do not load from `file://`.

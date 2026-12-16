@@ -1,0 +1,996 @@
+/* ==========================================================================
+   Borgo Santo · concept · the film layer
+   The page as a slow film. Everything here needs html.motion, which the head
+   sets only without a reduced-motion preference; without it css/style.css
+   lays out the page standing still.
+
+   F1. Tokens and the dusk theme
+   F2. Shared pieces: reveals, word masks, pictures that drift
+   F3. The opening and the page-wide pieces (written with js/film.js)
+   The scenes are in css/scenes/.
+   ========================================================================== */
+
+
+/* F1. Tokens and the dusk theme
+   ========================================================================== */
+
+:root {
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);      /* titles and prints arriving */
+  --ease-camera: cubic-bezier(0.45, 0, 0.15, 1);    /* curtains, wipes, pans */
+  --t-reveal: 1.2s;
+  --t-slow: 1.6s;
+  --t-camera: 2.2s;
+
+  /* large type of the film layer: Hanken Grotesk light, as the page's titles */
+  --fs-statement: clamp(2.75rem, 1.2rem + 6.4vw, 8.25rem);
+  --fs-scene: clamp(2.5rem, 1.4rem + 4.6vw, 6.5rem);
+}
+
+/* Dusk: the page turns to ink for the village at evening, the closing shot and the
+   credits. Set by Film.theme() while such a section covers the middle of the screen. */
+html[data-theme="dusk"] {
+  --paper: #1b2023;
+  --ink: #f3f1eb;
+  --ink-quiet: #a9afa8;
+  --rule: #394147;
+  --mat: #2a3136;
+  --accent: #a9c1d0;
+  --figure: #c9a96a;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+
+  .motion body {
+    transition: background-color 1.4s var(--ease-in-out), color 1.4s var(--ease-in-out);
+  }
+
+
+  /* F2. Shared pieces
+     ======================================================================== */
+
+  /* Reveals. js/film-core.js adds .is-in once, when the element enters the view.
+     --i staggers the members of a group. */
+  .motion [data-reveal="rise"] {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    transition:
+      opacity var(--t-reveal) var(--ease-out) calc(var(--i, 0) * 90ms),
+      transform var(--t-slow) var(--ease-expo) calc(var(--i, 0) * 90ms);
+  }
+
+  .motion [data-reveal="fade"] {
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-in-out) calc(var(--i, 0) * 90ms);
+  }
+
+  /* a hairline that draws itself from the left */
+  .motion [data-reveal="rule"] {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.5s var(--ease-camera) calc(var(--i, 0) * 70ms);
+  }
+
+  /* a picture frame that opens upwards while its picture settles */
+  .motion [data-reveal="wipe"] {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.5s var(--ease-camera) calc(var(--i, 0) * 120ms);
+  }
+
+  .motion [data-reveal="wipe"] img {
+    transform: scale(1.22);
+    transition: transform var(--t-camera) var(--ease-out) calc(var(--i, 0) * 120ms);
+  }
+
+  .motion [data-reveal="rise"].is-in,
+  .motion [data-reveal="fade"].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion [data-reveal="rule"].is-in {
+    transform: none;
+  }
+
+  .motion [data-reveal="wipe"].is-in {
+    clip-path: inset(0);
+  }
+
+  .motion [data-reveal="wipe"].is-in img {
+    transform: none;
+  }
+
+  /* Word masks (Film.split). The words of a line rise together, line after line.
+     The padding keeps descenders and italic overhang inside the mask. */
+  .motion .w {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.08em 0.06em 0.16em;
+    margin: -0.08em -0.06em -0.16em;
+    vertical-align: bottom;
+  }
+
+  .motion .w-in {
+    display: inline-block;
+    transform: translateY(118%);
+    transition: transform var(--t-slow) var(--ease-expo) calc(var(--l, 0) * 110ms + var(--d, 0ms));
+  }
+
+  .motion .is-in .w-in,
+  .motion .is-in.w-in {
+    transform: none;
+  }
+
+  /* shown at once: reached by keyboard focus */
+  .motion .is-now,
+  .motion .is-now * {
+    transition: none !important;
+  }
+
+  /* A picture that never quite stands still: put .drift on the img, inside a frame
+     that hides the overflow. It moves only while its scene is near the view. */
+  .motion .drift {
+    animation: drift 26s var(--ease-in-out) infinite alternate paused;
+  }
+
+  .motion .is-near .drift,
+  .motion .drift.is-near {
+    animation-play-state: running;
+  }
+
+  @keyframes drift {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); }
+  }
+
+
+  /* F3. The opening and the page-wide pieces
+     ========================================================================
+     js/film.js writes: --bar and --head (heights of the concept bar and the
+     header), --tail (phones: the sentence under the stage), the film frame's
+     transform and clip-path, and the classes named below. --p is the opening's
+     progress (Film.scene on .hero). */
+
+  html.motion {
+    scroll-padding-top: calc(var(--head, 5rem) + 1.5rem);
+  }
+
+  /* F3.1 Concept bar over the top edge of the film: never covered */
+  .motion .concept {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 40;
+  }
+
+  /* F3.2 Header: fixed. White on the film, ink on paper (dusk swaps the ink);
+     it leaves on scrolling down after the opening and returns on scrolling up. */
+  .motion .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    padding-bottom: var(--s-3);
+    translate: 0 var(--bar-off, var(--bar, 2.25rem));
+    background-color: transparent;
+    box-shadow: 0 1px 0 transparent;
+    transition:
+      transform 0.6s var(--ease-camera),
+      opacity 1.2s var(--ease-out) 0.35s,
+      background-color 0.6s var(--ease-in-out),
+      box-shadow 0.6s var(--ease-in-out);
+  }
+
+  .motion .site-header :is(.brand, .brand-place, .site-nav, .site-nav a, .lang a, .reserve > summary) {
+    transition: color 0.6s var(--ease-in-out), border-color 0.6s var(--ease-in-out), background-size 0.5s var(--ease-camera);
+  }
+
+  .motion .site-header .brand-mark {
+    transition: filter 0.6s var(--ease-in-out), opacity 0.6s var(--ease-in-out);
+  }
+
+  .motion .site-header.is-film {
+    --ink: #fff;
+    --ink-quiet: rgb(255 255 255 / 0.86);
+    --rule: rgb(255 255 255 / 0.32);
+    --accent: #fff;
+  }
+
+  .motion .site-header.is-film .brand-mark,
+  html.motion[data-theme="dusk"] .site-header .brand-mark {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+  }
+
+  .motion .site-header.is-solid {
+    background-color: var(--paper);
+    box-shadow: 0 1px 0 var(--rule);
+  }
+
+  .motion .site-header.is-away {
+    transform: translateY(calc(-100% - 2px));
+  }
+
+  .motion.overture:not(.is-open) .site-header {
+    opacity: 0;
+  }
+
+  /* F3.3 Title card: paper below the concept bar, the wordmark, a hairline that
+     draws, the place. It rises like a curtain. Hidden by CSS alone after 4.5 s. */
+  .motion.overture .overture[hidden] {
+    display: grid;
+  }
+
+  .motion .overture {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    place-items: center;
+    background: var(--paper);
+    clip-path: inset(0);
+    animation: overture-gone 0.6s var(--ease-camera) 4.5s forwards;
+  }
+
+  .motion .overture-in {
+    display: grid;
+    justify-items: center;
+    width: clamp(16rem, 38vw, 36rem);
+    transition: transform 1.5s var(--ease-camera), opacity 0.9s var(--ease-in-out);
+  }
+
+  .motion .overture-mark {
+    width: 100%;
+    filter: brightness(0);
+    opacity: 0.88;
+    animation: overture-rise 1s var(--ease-expo) both;
+  }
+
+  .motion .overture-rule {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-top: clamp(1.25rem, 2.4vw, 2.25rem);
+    background: var(--ink);
+    transform-origin: 0 50%;
+    animation: overture-rule 1.1s var(--ease-camera) 0.3s both;
+  }
+
+  .motion .overture-place {
+    margin-top: clamp(1rem, 1.8vw, 1.5rem);
+    margin-right: -0.42em;
+    font-size: clamp(0.71875rem, 0.6rem + 0.3vw, 0.875rem);
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink-quiet);
+    animation: overture-fade 1.1s var(--ease-in-out) 0.5s both;
+  }
+
+  .motion .overture-in:not(.is-ready) > * {
+    animation-play-state: paused;
+  }
+
+  .motion .overture.is-lifting {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.5s var(--ease-camera);
+  }
+
+  .motion .overture.is-lifting .overture-in {
+    opacity: 0;
+    transform: translateY(-14vh);
+  }
+
+  .motion .overture.is-quick,
+  .motion .overture.is-quick .overture-in {
+    transition-duration: 0.6s;
+  }
+
+  /* F3.4 The track and its stage. The stage holds the screen (sticky) while the
+     film recedes into the print on the paper beneath. */
+  .motion .hero.wrap {
+    position: relative;
+    display: block;
+    width: auto;
+    min-height: 0;
+    height: calc(230vh);
+    height: calc(100svh + 130svh);
+    margin: 0 0 var(--tail, 22rem);
+    padding: 0;
+  }
+
+  .motion .hero-stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    height: 100vh;
+    height: 100svh;
+    overflow-x: clip;
+    padding: calc(var(--bar, 2.25rem) + var(--head, 7.5rem)) max(var(--margin), (100% - var(--page-max)) / 2) var(--s-6);
+  }
+
+  /* the print's place on the paper, on its mat */
+  .motion .hero .film {
+    display: block;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .motion .film-slot[hidden] {
+    display: block;
+  }
+
+  .motion .film-slot {
+    aspect-ratio: 5 / 4;
+    padding: clamp(0.625rem, 1.1vw, 1.125rem);
+    background: var(--mat);
+    opacity: clamp(0, (var(--p, 0) - 0.56) * 4.5, 1);
+  }
+
+  /* the film: the whole stage, then the print. Its transform and clip-path are written by js/film.js */
+  .motion .hero .film-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    background: var(--calanco);
+    transform-origin: 50% 50%;
+    will-change: transform, clip-path;
+  }
+
+  .motion .film-stage {
+    position: absolute;
+    inset: 0;
+    transition: transform 2.6s var(--ease-out);
+  }
+
+  .motion.overture:not(.is-open) .film-stage {
+    transform: scale(1.14);
+  }
+
+  .motion .film-stage > .film-shot {
+    display: block;
+    will-change: transform, opacity;
+  }
+
+  .motion .film-shot:not(.is-current, .is-next) {
+    visibility: hidden;
+  }
+
+  .motion .film-stage > [data-shot="pool"] { object-position: 50% 70%; }
+  .motion .film-stage > [data-shot="lane"] { object-position: 55% 40%; }
+  .motion .film-stage > [data-shot="dough"] { object-position: 50% 30%; }
+  .motion .film-stage > [data-shot="abbey"] { object-position: 72% 60%; }
+
+  .motion .film-video {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-in-out);
+  }
+
+  .motion .film-video.is-on {
+    opacity: 1;
+  }
+
+  /* scrims: soft at the top for the header, deeper at the bottom for the subtitle */
+  .motion .film-scrim[hidden] {
+    display: block;
+  }
+
+  .motion .film-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .motion .film-scrim::before,
+  .motion .film-scrim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .motion .film-scrim::before {
+    bottom: auto;
+    height: 12rem;
+    background: linear-gradient(to bottom, rgb(14 17 19 / 0.5), rgb(14 17 19 / 0.22) 5rem, rgb(14 17 19 / 0));
+    transition: opacity 0.6s var(--ease-in-out);
+  }
+
+  .motion .film-scrim.is-top-off::before {
+    opacity: 0;
+  }
+
+  .motion .film-scrim::after {
+    top: auto;
+    height: 17rem;
+    background: linear-gradient(to top, rgb(14 17 19 / 0.72), rgb(14 17 19 / 0.58) 5rem, rgb(14 17 19 / 0.3) 10rem, rgb(14 17 19 / 0));
+    opacity: clamp(0, 1 - (var(--p, 0) - 0.04) * 4, 1);
+  }
+
+  /* F3.5 On the film, in white: subtitle, scroll cue, Pause and the film's time.
+     They fade and rise 2rem over p 0 to 0.18. */
+  .motion .film-ui[hidden] {
+    display: grid;
+  }
+
+  .motion .film-ui {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 5;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: var(--s-4);
+    padding: 0 max(var(--margin), (100% - var(--page-max)) / 2) clamp(1rem, 2.4vh, 2rem);
+    color: #fff;
+    opacity: clamp(0, 1 - var(--p, 0) / 0.18, 1);
+    transform: translateY(calc(-2rem * min(1, var(--p, 0) / 0.18)));
+  }
+
+  .motion .film-ui.is-gone {
+    visibility: hidden;
+  }
+
+  .motion .film-sub {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 34em;
+    font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 0 1.5rem rgb(14 17 19 / 0.45);
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: opacity 1.4s var(--ease-in-out), transform 1.6s var(--ease-expo);
+  }
+
+  .motion .film-sub i {
+    font-family: var(--serif);
+    font-size: 1.14em;
+    letter-spacing: 0.005em;
+  }
+
+  .motion .film-cue,
+  .motion .film-controls {
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-in-out);
+  }
+
+  .motion.is-open .film-sub {
+    opacity: 1;
+    transform: none;
+    transition-delay: 1.2s;
+  }
+
+  .motion.is-open .film-cue,
+  .motion.is-open .film-controls {
+    opacity: 1;
+    transition-delay: 1.6s;
+  }
+
+  .motion .film-cue {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+  }
+
+  .motion .film-cue-line,
+  .motion .film-time {
+    position: relative;
+    display: block;
+    height: 1px;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.34);
+  }
+
+  .motion .film-cue-line {
+    width: 4.5rem;
+  }
+
+  .motion .film-cue-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 1.5rem;
+    background: #fff;
+    animation: film-cue 2.4s var(--ease-in-out) infinite;
+  }
+
+  .motion .film-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--s-4);
+  }
+
+  .motion .film-where {
+    font-size: var(--fs-small);
+    white-space: nowrap;
+  }
+
+  .motion .film-where:empty {
+    display: none;
+  }
+
+  .motion .film-play {
+    min-width: var(--tap);
+    min-height: var(--tap);
+    margin: 0;
+    padding: 0 var(--s-2);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 500 var(--fs-label) / 1 var(--sans);
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .motion .film-play:focus-visible {
+    outline-color: #fff;
+  }
+
+  .motion .film-time {
+    width: 8rem;
+  }
+
+  .motion .film-time-in {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  /* F3.6 On the paper: title, sentence, reservation line and caption, each
+     arriving once at its own pace (js/film.js adds .is-in). */
+  .motion .hero h1 {
+    position: relative;
+    z-index: 1;
+    grid-row: 2;
+    margin: clamp(1.5rem, 4vh, 2.5rem) 0 0 -0.04em;
+    font-size: var(--fs-statement);
+    line-height: 0.98;
+    letter-spacing: -0.032em;
+  }
+
+  .motion .hero h1 .line-in {
+    display: inline;
+  }
+
+  .motion .hero h1 .w-in {
+    transition-duration: 1.9s;
+  }
+
+  .motion .hero h1 .voce .w {
+    line-height: 1;
+  }
+
+  .motion .hero-text {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    margin: 0;
+    padding: var(--s-6) max(var(--margin), (100% - var(--page-max)) / 2) 0;
+  }
+
+  .motion .hero :is(.lede, .reserve-line, .film-caption) {
+    transition: opacity 1.4s var(--ease-in-out), transform 1.8s var(--ease-expo);
+  }
+
+  .motion .hero :is(.lede, .reserve-line, .film-caption):not(.is-in) {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  .motion .hero .reserve-line {
+    position: relative;
+    border-top-color: transparent;
+    transition-delay: 0.1s;
+  }
+
+  .motion .hero .reserve-line::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.6s var(--ease-camera) 0.25s;
+  }
+
+  .motion .hero .reserve-line.is-in::before {
+    transform: none;
+  }
+
+  /* the caption under the print: the film's own, or the current photograph's */
+  .motion .film-caption {
+    display: grid;
+    padding-top: var(--s-3);
+  }
+
+  .motion .film-cap,
+  .motion .film-cap[hidden] {
+    display: block;
+    grid-area: 1 / 1;
+  }
+
+  .motion .film-cap[hidden] {
+    visibility: hidden;
+  }
+
+  .motion .hero .film-toggle {
+    display: none;
+  }
+
+  /* F3.7 Page-wide Pause: once the film has become a print */
+  .motion .film-pause[hidden] {
+    display: grid;
+  }
+
+  .motion .film-pause {
+    position: fixed;
+    right: max(0.75rem, var(--margin) / 2);
+    bottom: max(0.75rem, var(--margin) / 2);
+    z-index: 29;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.75rem);
+    transition: opacity 0.9s var(--ease-in-out), transform 0.9s var(--ease-expo), visibility 0s 0.9s, background-color 1.4s var(--ease-in-out), border-color 1.4s var(--ease-in-out);
+  }
+
+  .motion .film-pause.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .motion .film-pause:hover {
+    border-color: var(--ink);
+  }
+
+  .motion .film-pause-icon {
+    position: relative;
+    display: block;
+    width: 0.625rem;
+    height: 0.75rem;
+    border-inline: 2px solid currentColor;
+    box-sizing: border-box;
+  }
+
+  .motion .film-pause-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0 -2px;
+    display: none;
+    background: currentColor;
+    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+  }
+
+  .motion.is-paused .film-pause-icon {
+    border-color: transparent;
+  }
+
+  .motion.is-paused .film-pause-icon::before {
+    display: block;
+  }
+
+  /* Pause stops every moving picture and loop on the page, for the visit */
+  .motion.is-paused *,
+  .motion.is-paused *::after {
+    animation-play-state: paused !important;
+  }
+
+  /* F3.8 Cursor ring (fine pointers): follows with a glide, grows over links */
+  .motion .film-ring[hidden] {
+    display: block;
+  }
+
+  .motion .film-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem 0 0 -1.25rem;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-in-out), scale 0.9s var(--ease-expo);
+  }
+
+  .motion .film-ring.is-on {
+    opacity: 1;
+  }
+
+  .motion .film-ring.is-link {
+    scale: 1.8;
+  }
+
+  /* F3.9 Progress (80em and wider): a hairline that fills with the page, and the chapter */
+  .motion .film-rail {
+    display: none;
+  }
+
+  /* F3.10 Links: an underline that draws from the left on hover and leaves to the right */
+  .motion :is(.site-nav a, .reserve-line a, .more a) {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 100% 100%;
+    background-size: 0 1px;
+    transition: color 0.4s var(--ease-in-out), background-size 0.5s var(--ease-camera);
+  }
+
+  /* in a 44px cell the line sits under the word */
+  .motion :is(.site-nav a, .reserve-line a) {
+    background-position-y: calc(50% + 0.8em);
+  }
+
+  .motion :is(.site-nav a):hover {
+    text-decoration: none;
+    background-position-x: 0;
+    background-size: 100% 1px;
+  }
+
+  /* links that stand underlined: on hover the line leaves to the right and draws again from the left */
+  .motion :is(.reserve-line a, .more a) {
+    background-position-x: 0;
+    background-size: 100% 1px;
+  }
+
+  .motion :is(.reserve-line a, .more a):hover {
+    animation: link-redraw 1s var(--ease-camera);
+  }
+
+  /* magnetic Reserve */
+  .motion .reserve > summary span {
+    display: inline-block;
+    transition: transform 0.7s var(--ease-expo);
+  }
+
+
+  @media (max-width: 47.99em) {
+    .motion .hero.wrap {
+      height: calc(210vh);
+      height: calc(100svh + 110svh);
+    }
+
+    .motion .film-cue-line {
+      width: 2.5rem;
+    }
+
+    .motion .film-time {
+      width: 3.5rem;
+    }
+
+    .motion .film-cue,
+    .motion .film-controls {
+      gap: var(--s-3);
+    }
+  }
+
+  /* F3.11 From 64em: title left, the living print right, the sentence beneath */
+  @media (min-width: 64em) {
+    .motion .hero-stage {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1.25fr);
+      column-gap: var(--gutter);
+      align-content: stretch;
+      padding-top: calc(var(--bar, 2.25rem) + var(--head, 5rem));
+      padding-bottom: clamp(1.5rem, 4vh, 3rem);
+    }
+
+    .motion .hero .film {
+      grid-column: 8 / -1;
+      grid-row: 1 / -1;
+      align-self: center;
+      justify-self: end;
+      width: min(100%, 0.8 * min(72vh, 100vh - var(--bar, 2.25rem) - var(--head, 5rem) - 8.5rem));
+      width: min(100%, 0.8 * min(72svh, 100svh - var(--bar, 2.25rem) - var(--head, 5rem) - 8.5rem));
+    }
+
+    .motion .film-slot {
+      aspect-ratio: 4 / 5;
+    }
+
+    .motion .hero h1 {
+      grid-column: 1 / span 7;
+      grid-row: 2;
+      margin-top: 0;
+    }
+
+    .motion .hero-text {
+      position: relative;
+      top: auto;
+      grid-column: 1 / span 6;
+      grid-row: 3;
+      padding: clamp(1.5rem, 4.5vh, 3rem) 0 0;
+    }
+
+    .motion .hero.wrap {
+      margin-bottom: 0;
+    }
+
+    .motion .hero .lede {
+      max-width: 22em;
+      font-size: var(--fs-lead);
+      font-weight: 300;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .motion .hero .reserve-line {
+      max-width: 34rem;
+      margin-top: clamp(1.25rem, 3.5vh, 2.25rem);
+    }
+
+    .motion .film-caption {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .motion .film-ui {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .motion .film-sub {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .motion .film-cue {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .motion .film-controls {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  @media (min-width: 80em) {
+    .motion .film-rail[hidden] {
+      display: flex;
+    }
+
+    .motion .film-rail {
+      position: fixed;
+      top: 50%;
+      right: calc(max(var(--margin), (100vw - var(--page-max)) / 2) / 2 - 0.5rem);
+      z-index: 20;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s-5);
+      width: 1rem;
+      opacity: 0;
+      transform: translateY(-50%);
+      transition: opacity 0.9s var(--ease-in-out);
+      pointer-events: none;
+    }
+
+    .motion .film-rail.is-on {
+      opacity: 1;
+    }
+
+    .motion .film-rail-line {
+      position: relative;
+      width: 1px;
+      height: 30vh;
+      background: var(--rule);
+      transition: background-color 1.4s var(--ease-in-out);
+    }
+
+    .motion .film-rail-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      transform-origin: 50% 0;
+      transform: scaleY(var(--page-p, 0));
+    }
+
+    .motion .film-rail-name {
+      writing-mode: vertical-rl;
+      font-size: 0.65625rem;
+      font-weight: 500;
+      letter-spacing: var(--track-label);
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink-quiet);
+      transition: opacity 0.45s var(--ease-in-out), color 1.4s var(--ease-in-out);
+    }
+
+    .motion .film-rail-name.is-changing {
+      opacity: 0;
+    }
+  }
+}
+
+/* the stage is only a frame for the film layer: without html.motion it lets its
+   children stand in the first screen's grid, as the still page has them */
+.hero-stage {
+  display: contents;
+}
+
+@keyframes overture-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes overture-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes overture-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes overture-gone {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+@keyframes film-cue {
+  from {
+    transform: translateX(-1.5rem);
+  }
+  to {
+    transform: translateX(4.5rem);
+  }
+}
+
+@keyframes link-redraw {
+  0% {
+    background-position-x: 100%;
+    background-size: 100% 1px;
+  }
+  45% {
+    background-position-x: 100%;
+    background-size: 0 1px;
+  }
+  55% {
+    background-position-x: 0;
+    background-size: 0 1px;
+  }
+  100% {
+    background-position-x: 0;
+    background-size: 100% 1px;
+  }
+}
