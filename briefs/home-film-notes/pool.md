@@ -35,3 +35,13 @@ None. Every visible string is the section's existing copy.
 - Replace the pool section in `index.html` and `it.html` with the fragments (the indentation already matches `main`). Link `css/scenes/pool.css` after `film.css` and `js/scenes/pool.js` (defer) after `film-core.js`.
 - The pinned stage leaves 4.5rem at the top for the fixed header. At p ≥ 0.62 the header sits over the photograph, so the opening's header logic decides its colour there (white on picture would suit).
 - No shared piece was added to the core or to `film.css`.
+
+## Polish round
+
+- The statement is set at most 8.4svh on landscape screens, so the label, the statement and the 3:4 window stand as one frame inside the stage at 1280x720 and 1440x900 in both languages. The section has no top padding in the film and a link to #the-pool lands on the pinned stage itself.
+- The picture is fetched and decoded while the houses are on screen (it drops `loading=lazy` once the pool is within two and a half screens). The window opens only once the picture is decoded, so it never opens on a grey frame.
+- The push is capped so the 1920px photograph is never shown wider than 2400px (1.25 times); from 2400px wide there is no push.
+- From 64em the card is about a third of the screen (up to 34rem) with its first line at the lead size, and it stands under the header on the trees and the sky, clear of the horizon and the still edge. It waits for the picture.
+- While the open picture lies behind the header, the scene calls `Film.onPicture('pool', true)`, and false otherwise.
+- The hand-over to the table: once the picture holds the screen the words under it step out. When the stage lets go, the card steps back and the picture closes from its foot half again as fast as the page rises, like a shutter going up, so the table follows on clean paper with no strip of picture left behind and no more than half a screen of bare paper.
+- The script starts only if `window.Film` exists.

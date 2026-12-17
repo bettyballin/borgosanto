@@ -1,0 +1,73 @@
+{
+ "summary": "The interrupted engine fixer left the page whole: both scripts parse, the suite passes 88 of 88, and there are no errors, failed requests or sideways overflow at five sizes in either language. The opening reaches is-open, and the film plays at 1440. The audit's blocker is fixed. With Pause pressed before the footer, after it, or kept across a reload, the credits and wordmark sit in place at 1440 and 768 in both languages. Ten of its eleven changes are right. Change 4, its N3 fix, is fixed wrongly. It sets overflow-x: clip on .chiusure.is-set, but that section is narrower than the screen, so the abbey pan is now cut to the section's width. That leaves dark bands on both sides of the whole-screen picture: 40 px each at 1440, 160 at 1920, 38 at 768 and 20 at 390. N3 itself is gone, and a cleaner fix (tested by injecting CSS) clears N3 without cutting the pan. Smaller loose ends: a chiusure comment that the dvh change made wrong, data-wordmark still in brand.html, a wrong line in polish.md, and four audit items left open (VoiceOver, iPad finale, will-change layers, the @property hand check). The still page matches site/home in height and layout. The pixel hashes could not be made to repeat even for site/home against itself, so pixel identity is shown only where the capture repeated.",
+ "findings": [
+  {
+   "severity": "blocker",
+   "where": "css/film.css about line 2645, the new rule '.motion .chiusure.is-set { overflow-x: clip; }' (interrupted change 4, the N3 fix); Chiusure abbey pan, every size, EN and IT",
+   "what": "The abbey pan is meant to fill the screen edge to edge. The section it bleeds out of is narrower than the screen, and the new clip cuts the pan back to the section. A visitor sees the moving picture with dark dusk-coloured bands down both sides. N3 is gone, but by the wrong means.",
+   "evidence": "Measured with the pan pinned: section 40..1400 against pan 0..1440 at 1440; 160..1760 against 0..1920 at 1920; 480..2080 at 2560; 38..730 at 768; 20..371 at 390. Frames: /private/tmp/claude-501/s/517817672198/scratchpad/finish2/verify-engine/pan-1440s.png and pan-1920s.png show the bands. With the clip overridden to visible the picture is full-bleed again (pan-1440-noclip-s.png) and scrollWidth minus clientWidth stays 0.",
+   "fix": "Delete the rule '.motion .chiusure.is-set { overflow-x: clip; }' and its comment. In '.motion .chiusure.is-set .pan' change 'width: var(--dusk-vw, 100vw);' to 'width: var(--dusk-vw, 100%);'. Before the first measure the pan then stays inside the section, and after it the pan bleeds. Comment: '/* until the first measure has set the width and the bleed, the pan keeps to the section, so the page never scrolls sideways */'. Verified by injected CSS: with rAF frozen and is-open removed, sw is 0 and the pan is 40..1400 at 1440, 20..371 at 390 and 160..1760 at 1920. Live after the measure, sw is 0 and the pan is 0..1440, 0..390 and 0..1920."
+  },
+  {
+   "severity": "minor",
+   "where": "js/film.js chiusure measure(), lines 1604-1606, comment on 'const vh = stage.clientHeight || st.vh;'",
+   "what": "The comment says the stage 'stays the small viewport's while the browser's bar comes and goes'. Change 2 made that stage 100dvh, so it now follows the bar. The code is right but the comment describes the opposite.",
+   "evidence": "css/film.css line 2662-2663: .pan-stage height: 100svh; height: 100dvh. In Chrome stage.clientHeight equals innerHeight (stage 0..1080 at 1920x1080), so nothing changes there.",
+   "fix": "Replace the comment with: '// the stage's own height (100dvh, or 100svh where dvh is unknown): the abbey is framed for the stage, which is not always innerHeight'."
+  },
+  {
+   "severity": "minor",
+   "where": "site/home-film/brand.html line 33: <img class=\"brand-mark\" data-wordmark ...>",
+   "what": "Change 11 removed the unread data-wordmark from index.html and it.html but not from brand.html, the third page in the same folder. Nothing reads it there either. The test only looks at index.html and it.html, so it passes.",
+   "evidence": "grep data-wordmark site/home-film: only brand.html:33. No CSS or JS in site/home-film reads data-wordmark or dataset.wordmark.",
+   "fix": "Remove ' data-wordmark' from that img in site/home-film/brand.html. Leave site/home alone."
+  },
+  {
+   "severity": "minor",
+   "where": "briefs/home-film-notes/polish.md line 46",
+   "what": "The audit said this note is wrong: it claims Firefox has no requestVideoFrameCallback and that the finale band keeps its photograph. It is still there. The audit's optional iPad finale note (the second film probably never plays on iPadOS) is not written down anywhere either.",
+   "evidence": "polish.md:46 '`requestVideoFrameCallback` (Firefox: none): the finale band keeps its photograph instead of dissolving into the second film.' Audit: Firefox has had it since 132, and without it the code dissolves at once.",
+   "fix": "Rewrite line 46: Firefox has requestVideoFrameCallback from 132; where it is missing the band dissolves at once. Add a line under 'Safari and Firefox': on an iPad the finale band probably stays a photograph, because iPadOS does not buffer ahead before play(), and the page stays tidy."
+  },
+  {
+   "severity": "major",
+   "where": "js/film.js Film.split (audit finding 4, VoiceOver word by word)",
+   "what": "Not done. The audit made it depend on its hand test, item 7, which nobody can run here. Split headings may still be read one word at a time in Safari with VoiceOver.",
+   "evidence": "Film.split still wraps each word in inline-block .w > .w-in with no .vh copy and no aria-hidden wrapper. Status unsure, as in the audit.",
+   "fix": "If the hand test shows the problem: in Film.split, keep the original text in a <span class=\"vh\"> and put the word spans inside an aria-hidden=\"true\" wrapper."
+  },
+  {
+   "severity": "minor",
+   "where": "css/film.css line 2115-2116 (.pool.is-film .plate-frame img: will-change: transform; backface-visibility: hidden) and line 2691/2702 (abbey pan img)",
+   "what": "Not done (audit finding 9). On phones the pool print stays a permanent layer of about 5300x3000 device pixels next to the abbey and hero layers. Safari may drop tiles or reload the tab on 3 to 4 GB iPhones.",
+   "evidence": "The will-change and backface-visibility lines are unchanged. Severity unsure, as in the audit.",
+   "fix": "Move will-change to a near state: '.motion .pool.is-film .pool-track.is-near .plate-frame img { will-change: transform }' (the pool scene already tracks 'near'). Drop backface-visibility, and do the same for the abbey pan's img."
+  },
+  {
+   "severity": "minor",
+   "where": "js/film.js finale makeFilm()/whole() (audit finding 5, iPad second film)",
+   "what": "Not done, which the audit allowed as optional. On an iPad the finale band probably always stays a photograph.",
+   "evidence": "The playback gate still waits for v.buffered to hold 49.8 to 56.2 s, with no touch path.",
+   "fix": "Optional: on a touch screen, call play() once canplaythrough fires and keep the requestVideoFrameCallback reveal. Otherwise just note it in polish.md, as in the finding above."
+  }
+ ],
+ "checks": [
+  "Audit blocker (Pause hides the credits): FIXED and verified by running it. Change 1 adds a more specific !important rule that keeps the three scroll-driven credit animations running. At 1440x900 and 768x1024, EN and IT, the .wrap is 25..900 (768: 241..1024), shade opacity 0.0003, wordmark img 719..855 inside its clip (768: 923..993), and all six credits opaque. This holds with Pause pressed before reaching the footer, after reaching it, after a reload with Pause kept, and after scrolling back up and down again. Half-way (shade 0.36, wrap translateY -450) it plays with the scroll as when playing. playState is 'running' on wrap and ::after while html has is-paused. No console errors.",
+  "Audit major (100svh stages on iPhone): FIXED. Change 2 adds 'height: 100dvh' after 100svh on the hero, figures, pool and abbey stages; the tracks stay in svh. Fallback is right: dvh needs Safari 15.4 and Firefox 101, and older engines keep svh or vh. Chrome desktop is unchanged (stage = innerHeight). The chiusure measure now reads stage.clientHeight; only its comment is wrong (finding).",
+  "Audit major (resize storms on iPhone): FIXED. Core resize re-indexes split headings only when root.clientWidth changes. Pool and chiusure write img.sizes only when larger, each with its own 'asked'. Verified at 1440: height 900→780 kept 1888px/2304px; 780→1000 raised the pool to 2098px; width 1100 kept 2098px/2304px; no errors, sw 0.",
+  "Audit minor (sticky hover on touch): FIXED. .film-pause:hover, .site-nav a:hover, link-redraw on .reserve-line/.more and the booking-choice hover rules are now inside (hover: hover) and (pointer: fine). Verified at 1440: hovering a Reserve choice moves .booking-mark 12px (0.75rem).",
+  "Audit minor (Firefox ESR 115 drops :has lists): FIXED. The hover and :has(:focus-visible) halves are now separate rules, and the remaining :has lists contain only :has selectors. Verified in Chrome: keyboard focus on a booking word still moves the mark 12px.",
+  "Audit minor (header drops in at the end on rubber-band): FIXED. The header frame uses y = min(st.y, docH), and docH now uses innerHeight with a plain comment. Verified at 1440: at the end the header is is-away; a 300px wheel up brings it back (is-away removed).",
+  "Audit minor (pointerleave on document): FIXED. Change 8 uses root.addEventListener('mouseleave'), and root is in the finale's scope (line 1890). Verified: the ring leaned to --mx -9.96px / --my 7.47px near the pointer and returned to 0 after mouseleave.",
+  "Audit minor (@property transition cost): no change needed until the hand test, as the audit says. Left as is.",
+  "Test porter 1 (.houses-print not under .motion): FIXED. The four rules are now .motion .houses-print...; the comment names 'the houses scene in js/film.js'.",
+  "Test porter 2 (comments naming merged-away files): FIXED in EN and IT HTML (lines 336, 655, 708), style.css section 25 and film.css (pool clip, Owner: dusk). grep finds no scenes/, _scenes, film-core, houses.js, pool.js, finale.js, credits.js or motion.js left in site/home-film.",
+  "Test porter 3 (unread data attributes): FIXED in index.html and it.html (data-wordmark, data-reserve, both data-panel-sizes removed together). The same attribute is left in brand.html (finding).",
+  "N3 (40 px sideways before the card lifts): the overflow is GONE but FIXED WRONGLY. Reproduced with requestAnimationFrame frozen and is-open removed: without the new clip, sw is 40 at 1440 and 20 at 390; with it, sw is 0. The clip cuts the abbey pan (blocker finding), and an injected-CSS test confirms the proposed fix.",
+  "node --check js/film.js and js/main.js: both pass.",
+  "HOME_DIR=site/home-film node --test tests/: 88 tests, 88 pass, 0 fail.",
+  "Motion on, EN and IT at 1440x900, 1280x720, 768x1024, 390x844, 320x640, scrolled the whole page down and back up: 0 console errors, 0 failed requests (only the video's aborted range requests), 0 sideways overflow. is-open reached at 1.8 to 2.5 s. The hotel's film plays at 1440, 1280 and 768 (readyState 4, currentTime advancing 1.5 s in 1.5 s, not paused); phones get the photographs. Page heights equal the merge report: 23760/23805 at 1440, 19771/19785 at 390.",
+  "Still page against site/home, at 1440x900 and 390x844, EN and IT, with reduced motion, with JS off, and with js/film.js blocked: html class is empty in every film case (the failsafe withdrew motion when film.js was blocked). Page heights are identical to site/home (10161/10189 and 11718/11744 with images; 10170/10198 and 11729/11756 with CDN images blocked). The 0..110 px header strip compares pixel for pixel identical (0 differing pixels). The full-page hashes did not repeat even for site/home against itself (CDN image decode and font timing). Where a reference capture repeated, the film page's hash matched it: EN 1440 JS off, EN 390 film.js blocked, IT 390 JS off. The engine fixer's changes to the still page's files are only comments and unread data attributes; style.css differs from site/home only in a comment and the moved motion rules.",
+  "Chrome: one instance at a time, each closed; I also killed any profile in my folder left over from runs I stopped. No Chrome or node process of mine is left. Nothing in the project was changed. Scripts and frames are in /private/tmp/claude-501/s/517817672198/scratchpad/finish2/verify-engine."
+ ]
+}

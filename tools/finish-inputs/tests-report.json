@@ -1,0 +1,48 @@
+{
+ "summary": "I ported tests/home.test.mjs to the film page with the merged layout (css/film.css, js/film.js). I changed nothing in the site. The default is still site/home. Until the last step moves the film page there, a run without HOME_DIR fails at load because the old page has no css/film.css. With HOME_DIR=site/home-film the whole suite runs 88 tests: 85 pass, 3 fail. All three failures are home tests, and each is a real problem in the page, not in the test. No visitor sees any of them. They are about rule scoping and code hygiene: a few unscoped .houses-print rules, comments that name the scene files the layer was merged from, and data attributes nothing reads.\n\nI made the copy rules, credits, brand limits, film photographs and language parity fit the present markup. Two adjustments go beyond the brief's wording and you should know about them:\n- An empty alt is accepted only inside aria-hidden markup. That covers the wordmark on the title card, the last shot and the credits' wordmark.\n- The rule that a film photograph may appear only once elsewhere ignores the aria-hidden last shot, because the brief asks that shot to repeat the first photograph.\n\nThe wheel listener that lifts the title card is passive, so it can't hold the scroll. The test therefore bans touchmove listeners and preventDefault outright, and requires every wheel or touch listener to be passive.\n\nI put faults into a scratch copy of the page (a wheel listener that isn't passive, scroll-snap, an unscoped transform, a changed Italian id, a broken failsafe, Film.opened removed). The tests caught each one, and I then deleted the copy.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "site/home-film/css/film.css lines 1818, 1834, 1839, 1851: .houses-print, .houses-print.is-on, .houses-print img, .houses-print img.is-on",
+   "what": "These four rules hide and move the print that follows the pointer in the houses scene. They sit inside the no-preference block but not under .motion. The print exists only when js/film.js runs, so a visitor sees nothing wrong, but the rules break the rule that every moving rule sits under html.motion. Test: \"every rule of css/film.css that hides, moves or animates sits under .motion, inside a no-preference block\".",
+   "evidence": "@media screen and (prefers-reduced-motion: no-preference) .houses-print { opacity: 0; clip-path: inset(100% 0 0 0); transition: ... } and three more",
+   "fix": "Put .motion in front of the four selectors (.motion .houses-print, and so on)."
+  },
+  {
+   "severity": "minor",
+   "where": "index.html and it.html lines 336, 657, 710 (HTML comments); css/style.css line 2061; css/film.css lines 1816, 2084, 2492",
+   "what": "Comments still name the files the film layer was merged from: js/scenes/pool.js, css/scenes/pool.css, css/scenes/finale.css, js/scenes/finale.js, css/scenes/credits.css, the folder css/scenes/, houses.js, pool.js, and _scenes/chiusure.en.html and .it.html. None of these exist any more. Visitors see nothing, but the code no longer reads as if one author wrote it. Test: \"no file of the page names a file that is not there, such as the scene files the film layer was merged from\".",
+   "evidence": "style.css 2061: \"css/film.css and css/scenes/, and needs html.motion\"; index.html 336: \"(js/scenes/pool.js, css/scenes/pool.css)\"; film.css 1816: \"houses.js sizes it\"; film.css 2084: \"pool.js writes --pool-clip\"; film.css 2492: \"Markup: _scenes/chiusure.en.html and .it.html\"",
+   "fix": "Point each comment at css/film.css or js/film.js (for example \"the pool scene in js/film.js\"), in both languages' comments, and drop css/scenes/ from style.css section 25."
+  },
+  {
+   "severity": "minor",
+   "where": "index.html and it.html: data-wordmark on img.brand-mark (line 41), data-reserve on summary (line 67), data-panel-sizes on the village and abbey pictures (lines 472, 504)",
+   "what": "Nothing in css/style.css, css/film.css, js/main.js or js/film.js reads these three attributes. data-panel-sizes was read by the old js/motion.js; js/film.js now sets img.sizes itself. This is dead markup. Test: \"every data attribute of the markup is read by the page's scripts or style sheets\".",
+   "evidence": "grep finds no data-wordmark, data-reserve or data-panel-sizes, and no dataset.wordmark, dataset.reserve or dataset.panelSizes, in the four files",
+   "fix": "Remove data-wordmark, data-reserve and both data-panel-sizes attributes from index.html and it.html together."
+  }
+ ],
+ "checks": [
+  "Whole suite once, HOME_DIR=site/home-film node --test tests/: 88 tests, 85 passed, 3 failed. The failing tests are all in home.test.mjs: \"every rule of css/film.css that hides, moves or animates sits under .motion, inside a no-preference block\", \"no file of the page names a file that is not there, such as the scene files the film layer was merged from\", \"every data attribute of the markup is read by the page's scripts or style sheets\". The dashboard and ninety-days tests all pass.",
+  "home.test.mjs alone has 26 tests: 23 pass, 3 fail (the three above).",
+  "Without HOME_DIR (default site/home, the old still page): home.test.mjs fails at load because css/film.css is missing. This is expected until the last step moves the film page to site/home.",
+  "Pass: alt texts (an empty alt is allowed only inside aria-hidden film-only markup); banned words and corporate filler in both languages (the text includes CSS content strings, words js/film.js writes, the Pause labels and data-chapters); dashes, exclamation marks, ellipses, straight apostrophes; British spelling.",
+  "Pass: credits. Every photograph credit is \"Photograph: Alessandro Coyle|Borgo Santo\" or \"Fotografia: ...\". The hotel's film has one credit, \"Film: Borgo Santo\", in its .film-cap-reel caption, in both languages.",
+  "Pass: brand notes have at most 550 words in <main> and a first-person Motion note of at most 60 words. brand.html loads no script, no inline handler, only css/style.css, and no film file.",
+  "Pass: the film's five photographs. Alt texts, captions, credits and order match in EN and IT. They are 1920x1080 CDN originals with the hero's srcset 640w to 1920w and sizes starting \"(min-width: 105em) 100vw\". At most one appears elsewhere, not counting the aria-hidden last shot.",
+  "Pass: the film is streamed only from https://cdn.blastness.biz/video/1447/*.mp4. There is no <video> or <source> in the markup. Every line that reads effectiveType rules out 2g and asks for no 3g or 4g. There is no video file anywhere in the project folder.",
+  "Pass: css/style.css and css/film.css are the only sheets, js/main.js and js/film.js the only scripts, both deferred, plus one inline head snippet. css/ and js/ hold exactly these files. Both scripts compile under node:vm.",
+  "Pass: size caps, set about 10 % above today's sizes and stated in the test. css/film.css is 111,464 bytes against a cap of 123,000. js/film.js is 97,725 bytes against a cap of 108,000.",
+  "Pass: the head snippet is identical in both pages and comes before the style sheets. I ran it in node:vm against a stand-in browser. With reduced motion there is no motion and no overture. With no preference, motion is set. If js/film.js never arrives, motion and overture are withdrawn 3 s after DOMContentLoaded, or at 15 s if the parse never ends. Once Film.opened is true, motion stays. js/film.js sets window.Film and Film.opened = true.",
+  "Pass: css/style.css names no .motion. Its transitions and animations sit under no-preference, and the reduced-motion block stops animation, transition and scroll-behavior.",
+  "Pass: native scrolling. No scroll-snap and no smooth scroll-behavior in either sheet. No preventDefault, no touchmove or old wheel events, no onwheel or onscroll properties, no behavior 'smooth'. The only wheel and touchstart listener (the title card's quick lift) is passive.",
+  "Pass: standing still, style.css hides every film photograph except the current one. Only rules under .motion inside a screen no-preference block show the others. The first photograph is current in both languages.",
+  "Pass: the Pause controls .film-play and .film-pause exist in both languages. Each has type=button, all six data labels, and an aria-label equal to data-pause-label. The visible word is part of every label. Every label is translated (\"Pausa\" in Italian), and js/film.js reads the labels.",
+  "Pass: EN and IT have the same ids, data attributes (word-valued ones by name only), pictures, larger sources for the film layer, and link targets in the same order. Hotel links are compared by host and language, the EN and IT links by hreflang.",
+  "Pass: hosts. The pages load only from cdn.blastness.biz. Links name only cdn.blastness.biz, www.blastnessbooking.com, www.borgosanto.com, and www.google.com for the map link. The CSS and JS name no host but the CDN (the SVG namespace in a data URL is not counted) and make no fetch, XHR, beacon, socket or @import.",
+  "Fault injection on a scratch copy (since deleted): a wheel listener that isn't passive, scroll-snap, an unscoped transform, an Italian id changed, the failsafe removed from it.html, and Film.opened removed. The tests caught each one.",
+  "No Chrome was started, so none is left running. The old test is kept for reference at /private/tmp/claude-501/s/517817672198/scratchpad/film/finish/tests/home.test.before.mjs."
+ ],
+ "weakest": []
+}

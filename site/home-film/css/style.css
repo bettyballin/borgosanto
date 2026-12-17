@@ -2058,7 +2058,7 @@ main > .section:last-child {
 
 /* 25. The page standing still
    What the still page needs of the film markup. Everything that moves is in
-   css/film.css and css/scenes/, and needs html.motion, which the head sets only
+   css/film.css, and needs html.motion, which the head sets only
    without a reduced-motion preference.
    ========================================================================== */
 

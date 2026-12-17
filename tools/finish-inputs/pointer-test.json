@@ -1,0 +1,77 @@
+{
+ "summary": "I tested every mouse effect on the page in headless Chrome (cdp.mjs) using real mouseMoved, mouseWheel and click events. Sizes were 1728x1000, 1440x900 and 1280x720 in English and Italian, plus 1100, 1024, 900, 800 and 767 wide for the house-name print. Each time I compared the drawn position (getBoundingClientRect, screenshots and pixel diffs) with where the pointer was. The ring fix holds. I ran 720 position checks across every section, with the pointer at all four corners, the middle and over visible links, and the ring never stood more than 2 px from the pointer once it had glided there. I found six other problems. (1) The house print does not appear when the cast list scrolls under a resting pointer, which is the natural way to read the list. (2) The print covers the list's label 'All twelve, by name' and the section's hairline. (3) The print rises over the fixed header when the pointer is near the top of the screen. (4) The magnetic 'Reserve' word stays pulled up to 5 px when the pointer leaves the window, because it sits within its 80 px reach of the top and right edges. (5) The ring nearly disappears on mid-grey backgrounds, such as the header over the film. (6) Smaller: the print stays on screen after a window resize, it stands past the page margin at 1280 and below, and if the photo fails to load it shows as an empty grey card. I changed no files. My scripts and screenshots are in /private/tmp/claude-501/s/517817672198/scratchpad/hover/, and no Chrome of mine is left running.",
+ "ringFix": "Yes. On plain paper, over text links, the header menu, Reserve and every link in its open panel, buttons, the film and the photographs, the ring's drawn centre stood within 2 px of the pointer after its glide. That covers 180 checks at each of 1728x1000 (EN), 1440x900 (EN and IT) and 1280x720 (IT): 720 in all, at 1 to 2 stops per section with the pointer at all four corners, the middle and up to 4 visible links. The only exception was two readings at the top of the page (scrollY 10, pointer at 25,25), where the ring was 8.6 px (EN) and 6.9 px (IT) away 450 ms after a fast move. That was still the glide arriving: a timed run showed it reaching 25.4,25.3 within 420 ms. Over links the ring grows to 72 px wide (40 x 1.8) and keeps its centre on the pointer, for example pointer 233,169 and ring 233.1,169 on 'Prenotate Una casa' at 1280 IT. In a scan of every element at half-screen scroll steps (1440 and 1280), none had a scale or rotate value together with a transform that moves it, so the 1.8x mistake does not recur anywhere else.",
+ "findings": [
+  {
+   "what": "When the house list scrolls under a pointer that is resting on it, the rows light up and their arrows appear, but the Caterina and Patrizia prints never show. Whether a print appears depends on whether the pointer happened to move inside the list before the scrolling began.",
+   "where": "Houses scene, .houses-print. js/film.js: the scroll handler at lines 1206-1211 starts with `if (!inside) return;`, and `inside` is only set by the list's own pointermove handler (lines 1198-1203). Chrome sends hover changes after a scroll but sends no pointermove.",
+   "how_bad": "broken",
+   "evidence": "1440x900 EN, pointer held still at 900,450 and the page scrolled down with the wheel 50 px at a time. The list moved up under the pointer, and on every step from Beatrice to Ortensia (Caterina included) the row had :hover and the ring had is-link, but the print stayed off. Scrolling back up the same way gave the same result: rows hovered, print off for Caterina at scrollY 5702. It did show while scrolling down, but only because the pointer had been moved onto Caterina first: Patrizia then came up at scrollY 6602.",
+   "fix": "Make the scroll handler always check what is under the pointer once the pointer is known. Drop the `if (!inside) return` guard, track the last pointer position page-wide or use `names.matches(':hover')`, then set `inside` from the elementFromPoint result."
+  },
+  {
+   "what": "Hovering Caterina or Patrizia while the top of the list is on screen puts the print over the list's label 'All twelve, by name' (only 'ALL T' stays readable) and over the section's top hairline.",
+   "where": "Houses scene. js/film.js fit() at lines 1174-1180 places the print 40 px left of the names, which falls inside the label's column. It is centred on the pointer (target at line 1187), and css/film.css line 1829 draws it opaque (mat background, z-index 30).",
+   "how_bad": "rough",
+   "evidence": "1440x900: the label text runs from 40,150 to 194,165 and the print, with the pointer on Caterina at y 287, from 74,119 to 346,455. Screenshot img-caterina.png shows 'ALL T' and then the print. At 1728x1000 the label starts at 64 and the print covers 158-430 by 105-441. At 1280x720 the print covers 33-305 by 78-414.",
+   "fix": "Keep the print's top below the label, for example by clamping its top to the label's bottom plus a gap, measured in fit(). Alternatively give the label a z-index above the print."
+  },
+  {
+   "what": "Near the top of the screen the print rises over the fixed header: it is drawn on top of the header's lower band and hairline, and with the pointer closer to the top it would cover the wordmark.",
+   "where": "js/film.js line 1187: the print's top is clamped to 16 px. css/film.css line 1829: the print has z-index 30, the same as .site-header, and comes later in the page, so it is drawn on top.",
+   "how_bad": "rough",
+   "evidence": "1440x900, header shown after scrolling up (0-80) and pointer on Caterina at 900,235: the print measured 74,67 to 346,403, so it overlaps the header from y 67 to 80 across x 74-346 (screenshot h4-header.png). Not measured: by the clamp's arithmetic the top reaches 16 for any pointer y up to 184, which would put it over the wordmark (40,16 to 226,68).",
+   "fix": "Clamp the top to the header's bottom while the header is on screen (Film already writes --head), and/or set the print's z-index below the header's (for example 29)."
+  },
+  {
+   "what": "The magnetic 'Reserve' / 'Prenota' word stays pulled toward the spot where the pointer left the window, by up to 5 px, until the pointer comes back. The word sits so close to the top and right edges that leaving there is the usual way out of its 80 px reach.",
+   "where": "Header, .reserve > summary span. js/film.js lines 860-869 set the pull only on pointermove, and gone() at line 872 does not reset summaryWord.style.transform.",
+   "how_bad": "small",
+   "evidence": "1440x900 EN: the word's centre is at 1373,38, 67 px from the right edge and 38 px from the top, both inside the 80 px reach. After the pointer passed through and left to the right, the drawn offset stayed at +2.7,0 (translate(2.7px, 0px)). After leaving through the top from 20,-10 off the word, it stayed at +5,-2.5 (translate(4.99px, -2.5px)). Measured over the film and on paper after scrolling up. Movement inside the window was smooth: the largest step between frames 40 ms apart was 1.5 px.",
+   "fix": "In gone(), also set `summaryWord.style.transform = ''`. The existing 0.7 s transition will then carry it back."
+  },
+  {
+   "what": "The ring is close to invisible on mid-grey backgrounds: over the header while the film plays, on mid-tone sky in the film, and on the dusk photograph of Chiusure.",
+   "where": ".film-ring: a 1 px white border with mix-blend-mode: difference (css/film.css lines 812-827). On a background of luminance around 128, difference gives about 127.",
+   "how_bad": "small",
+   "evidence": "Contrast measured as the drawn ring minus the same spot without the ring, along the circle, on a 0-255 luminance scale. Header over the film (background 123): median 9, lowest 0, a faint pink line (vis-1440-header-over-film-0.png). Film sky (background 101): median 38, 10th percentile 21. Dusk photograph (background 81-94): median 44-69. Houses plate (background 151): median 34. By comparison it is clear on paper (median 181), over the dark film (median 163-180) and on the dusk paper (median 153).",
+   "fix": "Add a second, dark 1 px edge (for example box-shadow 0 0 0 1px rgba(0,0,0,.35) on a ::after without the blend), or give the border a slight dark outline, so mid-tones keep an edge."
+  },
+  {
+   "what": "Smaller print issues. After a window resize the print stays on screen for a house no longer under the pointer. At 1280 wide and below it stands past the page margin. When the photo has not loaded it shows as an empty grey card.",
+   "where": "js/film.js lines 1171-1212: fit() and resize only reset `size`, and nothing re-checks what is under the pointer. w = min(272, names.left - 56) puts the print's left edge at names.left - 40 - w.",
+   "how_bad": "small",
+   "evidence": "With the print on for Caterina at 1440 and the window resized to 1100 under a resting pointer, the pointer was then over Franca but the Caterina print stayed on (h5-resize.png). Print left edge: 33.4 px at 1280 and 16 px at 1100, 1024, 900 and 800, against a 40 px page margin. In one run where the hotel's image server timed out (ERR_TIMED_OUT), hovering Caterina gave an empty grey mat of 272x336 px (h3-label.png).",
+   "fix": "On resize, re-run the same elementFromPoint check as on scroll. Use max(margin, …) for the left edge. Only add is-on to the print once the image has decoded (im.decode().then(...))."
+  }
+ ],
+ "tested": [
+  "Ring position: 720 checks at 1728/1440/1280 in EN and IT, with the pointer at all four corners, the middle and up to 4 visible links per stop at 1 to 2 stops per section. The drawn centre was within 2 px of the pointer after the glide; the only exceptions were 6.9-8.6 px readings at the top of the page 450 ms after a fast move, still gliding in.",
+  "Ring over links: grows to 72 px around the same centre; is-link matched the element under the pointer in every check.",
+  "Ring over the film's own controls (Pause/Play at 1227,856) and the page-wide Pause (1398,858): gets is-off and opacity 0, then comes back at opacity 1 once the pointer moves off.",
+  "Ring over the header menu, Reserve and every link in the open panel (EN 1728, IT 1280): centred on the pointer, is-link set.",
+  "Ring while the page scrolls under a still pointer (wheel, 3 paths, about 100 steps): position and is-link/is-off stayed correct.",
+  "Ring when the pointer leaves the window through the top, bottom, left or right: fades out and fades back in at the new spot with no glide from the old one.",
+  "Ring after a click on plain paper and after clicking a menu link that jumps the page: stays on the pointer, is-link cleared once no link is under it.",
+  "Ring during the opening title card: follows from the first pointer move (fades in from 0.09 to 1.00 opacity within 600 ms).",
+  "Ring with Pause on: still follows (300,300 gave 300.1,300; 1400,860 gave 1399.9,860).",
+  "Magnetic Reserve: leans toward the pointer and away from it smoothly (at most about 6.6 px), over the film and on paper; it does not react while the header is away.",
+  "House rows: the row under the pointer steps 12 px, its arrow goes to opacity 1, and the other rows dim to 0.68. Checked on every visible row at 1728/1440/1280.",
+  "Print for Caterina and Patrizia: tracks the pointer vertically exactly (print middle 454/496/538 for pointer 454/496/538). Clamped on screen at the bottom (Patrizia: bottom 884 of 900, 984 of 1000, 704 of 720). Fast sweep across all rows in about 600-700 ms: only Caterina flashes, and it ends off. Diagonal exit and leaving through each window edge all turn it off.",
+  "Print at narrow widths: shown at 224/193/167 px wide at 1024/900/800; correctly absent at 767 (single column).",
+  "Link underlines (.more, menu, getting-here): link-redraw animation runs, the line leaves and redraws, and it ends at 100% 1px.",
+  "Table ledger rows: name moves 12 px on hover. Land list items: number and text move 8 px. Booking rows: mark moves 12 px, other rows drop to 0.5, ring fills.",
+  "Booking rings (magnetic): lean about 12 px toward the pointer in all four directions, also after wheel scrolling, and return to 0.0,0.0 when the pointer leaves the window to the right.",
+  "Map and distances links and footer links: hover underline and ring is-link correct.",
+  "Scan for scale or rotate combined with a transform that moves the element, over the whole page at 1440 and 1280: nothing found.",
+  "Keyboard: Tab reaches all 12 house names (focus-visible outline 2 px, 12 px step, arrow shown), every .more link, booking words, footer, skip link, menu, EN/IT, Reserve and Pause; the page scrolls each one into view."
+ ],
+ "notTested": [
+  "Real Safari or Firefox, and a real trackpad with inertial scrolling: tested only in headless Chrome with synthetic events.",
+  "Visibility of the ring at 1728 and 1280 (contrast was measured at 1440 only).",
+  "Keyboard pass in Italian and at 1728/1280 (keyboard was tested at 1440 EN).",
+  "Touch and coarse-pointer devices (the ring and print are fine-pointer only by design).",
+  "Whether the print ever tilts: the tilt follows horizontal speed, and the print's horizontal position is fixed, so it stayed at rotate(0deg) throughout. That matches the code, so it is not reported as a fault.",
+  "The site/home path: the move had not happened, and all tests ran on site/home-film."
+ ]
+}

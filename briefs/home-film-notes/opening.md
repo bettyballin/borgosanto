@@ -45,3 +45,16 @@ None. The opening shares its state with the header inside `js/film.js` only.
 - `.motion .more a` gets the drawn underline from film.css; override in your scene file if a row needs something else.
 - `html.is-paused` pauses every CSS animation on the page.
 - `scroll-padding-top` under motion is the header height plus 1.5rem.
+
+## Polish round
+
+- **Header through the recede**: it no longer turns into a paper band over the moving film. It stays white on the film until p 0.1, then fades up and out (1.2 s) while the film recedes, and comes back in ink on the paper once the print is at rest (p 0.8). Its words change colour only while it is away. Focus inside it brings it back at once. It turns solid only after the opening, so it no longer flickers between plain and solid on the resting hero. After a jump by an in-page link it stays for a second instead of leaving.
+- **Phones at rest**: print, caption, title, sentence and reserve line now stand in one column on the stage, so at 390x844 the rest frame is one composed screen. Where a screen is too short to hold them, they start at the top and the part that runs past the foot follows under the stage (`--tail`, measured). Phones on their side set the title beside the print. Keyboard focus on a hero link brings the print to rest and scrolls the link into view at every width.
+- **Caption 48em to 64em**: one column again (it had fallen into a 12-column caption grid).
+- **Concept bar**: tighter on phones (two lines at 390, one from 768). Over the film the phone header shows wordmark, language and Reserve; the five chapters return on the paper.
+- **Page-wide Pause**: on phones it comes and goes with the header, so it never sits on a line being read; while paused it stays. It rises by `--pause-lift` (set by scenes) with a 1.2 s move.
+- **Cursor ring**: leaves with the pointer (window left or blurred) and gives way over the film's controls and Pause.
+- **Contracts**: `Film.theme(el, name, { lead, trail })`; `Film.onPicture(key, on)` sets `html[data-header="on-picture"]`, where the header stands as on the film (white, no band, a soft top scrim that fades in over 1.4 s); the dusk tokens are registered with `@property` and fade on `html` over 1.4 s, so the body's own colour transition is gone.
+- **Failsafe**: film.js sets `Film.opened` when it has run; the head drops `motion` after 3 s without it, so a failed film.js no longer leaves the hero hidden.
+- **Pictures ahead**: each section's lazy pictures turn eager a screen and a half before it arrives.
+- Choice links in the Reserve chooser are at least 44 px high; the place name on the film's controls is dropped below 22em.

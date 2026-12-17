@@ -1,0 +1,57 @@
+{
+ "summary": "The film layer is now one sheet, css/film.css (F1 to F3 as before, then the nine scenes as F4 to F12), and one script, js/film.js (the core, then the opening, then the nine scenes). Both pages now link two sheets (style.css and film.css) and two deferred scripts (main.js and film.js). A first visit now makes 12 requests at 1440, down from 31, and 13 at 390, down from 32. css/style.css and js/main.js are byte for byte the same.\n\nEach scene now runs through a new runner, Film.part(name, fn). If a scene throws, the runner logs it, undoes what the scene had changed on the page, and the other scenes run. Testing showed one scene needed more than the runner: if the figures script failed (even before the merge), panels 2 and 3 sat off screen in a 2700 px track. Every figures rule now waits for the .is-film class, which the figures script sets first. I also removed the Film.opening flag from the core, because the engine and the opening are now in the same file and it could no longer be missing. The head snippet is unchanged.\n\nAll before/after comparisons came out identical. The only difference: the opening's lift and the film start come up to half a second sooner, because the page loads sooner. The old files were moved to /private/tmp/claude-501/s/517817672198/scratchpad/film/finish/consolidate/replaced/. The notes (polish.md, new section \"Merged files\") and the brief (home-film.md) are updated.",
+ "done": [
+  "Merged css/film.css plus the nine scene sheets into one css/film.css (4172 lines). Rules keep their text and order, with a heading per scene (F4 figures to F12 credits). The only rule changes are .is-film added to the figures selectors; comment paths were updated.",
+  "Merged js/film-core.js, js/film.js and the nine scene scripts into one js/film.js (2216 lines). Each part keeps its own scope and comments. Every scene now goes through Film.part('<name>', ...).",
+  "Added Film.part to the core (it is a no-op when motion is off). If a scene's setup throws: the error is logged with the scene's name, the other scenes run, the scene's changes to the page are put back (elements, text, classes, inline styles, data-split), and its scenes, frames, themes and word splits are dropped.",
+  "Figures fix: every figures rule now waits for .is-film. Before this, a figures failure left panels 2 and 3 off screen in a 2700 px track; now the section is 550 px, the same as the still page.",
+  "Removed the core's Film.opening flag and check, which the merge made pointless. The 'motion' check stays. The head snippet still needs its window.Film check and is unchanged.",
+  "index.html and it.html: eleven stylesheet links became two and twelve script tags became two (main.js and film.js, both deferred). Nothing else changed in them.",
+  "Moved css/scenes, js/scenes, js/film-core.js and the two pre-merge files (renamed film.css.before and film.js.opening) to /private/tmp/claude-501/s/517817672198/scratchpad/film/finish/consolidate/replaced/ with mv.",
+  "Still page (reduced motion, and JavaScript off), full-page shots at 1440x900 and 390x844 in EN and IT: all 8 identical pixel for pixel. The baseline was first shown to repeat exactly from run to run.",
+  "Motion on at 1440, 1280, 768, 390 and 320 in EN and IT: page heights identical (for example 23760 and 23805 at 1440, 19771 and 19785 at 390). 0 console errors, 0 failed requests, 0 sideways overflow at any of 30 to 36 stops per run.",
+  "Motion on in EN with the page's own Pause key set, 44 settled scroll positions: 5783 element states at 1440 and 6086 at 390 compared (box, opacity, transform, translate, scale, rotate, clip-path, visibility, colour, background). 0 differ.",
+  "Opening at 1440: the same class order every half second. Card lifted at 4.0 s (was 4.5 s), film present at 3.5 s (was 4.0 s), playing and advancing 0.5 s per sample, explained by the earlier load event.",
+  "Keyboard walk at 1440 EN: the same 51 stops in the same order, all on screen. Hash jumps to #the-houses, #the-land and #reserve at 1440 and 390 land on the same scroll positions.",
+  "Requests on a first visit: 31 to 12 at 1440 and 32 to 13 at 390. The 19 missing are exactly the 9 scene sheets, film-core.js and the 9 scene scripts; nothing new.",
+  "With js/film.js blocked: html class empty, height 10161 at 1440 and 11718 at 390 (equal to site/home with reduced motion). Only the 17 --i style attributes from the markup remain, the same list as before.",
+  "Slow line (50 KB/s, 400 ms): the film layer survives ('motion film-ready is-open' at 18 s and 22 s).",
+  "Planted faults in copies of the merged script, served by request interception, for figures, table and Chiusure, at the start of the scene and midway. Each time the other eight scenes ran, the error was logged under the scene's name, and every heading, paragraph, list item, picture and link was on screen, opaque and not covered. One exception, noted below: the table's decorative words. Figures height was 550 px, as on the still page.",
+  "Added the section 'Merged files' to briefs/home-film-notes/polish.md. Corrected the file layout in briefs/home-film.md (sections 3 and 7)."
+ ],
+ "notDone": [
+  "Stale comments in index.html and it.html (lines 336, 657, 710) and in css/style.css (section 25) still name css/scenes/ and js/scenes/. Left because this step allowed only link and script changes in the HTML, and style.css had to stay byte for byte. The next writer of those files should update them, in EN and IT together.",
+  "The brief's description of the head failsafe (section 3, 'removes it after 3 s if Film.started is not set') is outdated (it is now Film.opened, 3 s after DOMContentLoaded, 15 s hard limit). Not changed: it does not name the old files."
+ ],
+ "filesChanged": [
+  "/Users/bettinaballin/Documents/code/borgo-santo/site/home-film/css/film.css",
+  "/Users/bettinaballin/Documents/code/borgo-santo/site/home-film/js/film.js",
+  "/Users/bettinaballin/Documents/code/borgo-santo/site/home-film/index.html",
+  "/Users/bettinaballin/Documents/code/borgo-santo/site/home-film/it.html",
+  "/Users/bettinaballin/Documents/code/borgo-santo/briefs/home-film-notes/polish.md",
+  "/Users/bettinaballin/Documents/code/borgo-santo/briefs/home-film.md",
+  "moved out: site/home-film/css/scenes/, site/home-film/js/scenes/, site/home-film/js/film-core.js -> /private/tmp/claude-501/s/517817672198/scratchpad/film/finish/consolidate/replaced/"
+ ],
+ "checks": [
+  "node --check js/film.js and js/main.js: pass",
+  "still.mjs before/after plus pixcmp.mjs: 8 of 8 full-page PNGs identical (0 differing pixels)",
+  "health.mjs: 10 runs (5 sizes x EN/IT): same heights, 0 errors, 0 failed requests, 0 overflow",
+  "scroll.mjs plus scrollcmp.mjs at 1440 and 390: 0 of 11869 element states differ",
+  "opening.mjs at 1440: same class order, video playing",
+  "keys.mjs at 1440: 51 of 51 identical stops",
+  "hash.mjs: 6 of 6 identical landings",
+  "failsafe.mjs: blocked film.js gives the clean still page at old-page heights; slow line survives",
+  "fault.mjs with 6 planted-fault copies (start and midway for figures, table, Chiusure): contained, other scenes ran, content visible",
+  "No Chrome processes left; project server untouched; cuts/1 and site/home untouched"
+ ],
+ "concerns": [
+  "Where things start in js/film.js (2216 lines): file header line 1, core line 9 (IIFE at 14; Film.part is in section 4, just before start()), opening line 318 (IIFE at 326), figures 899, houses 1044, pool 1240, table 1462 (inside its IIFE at 1460), Chiusure 1528, land 1716 (IIFE 1714), getting here 1812 (IIFE 1810), finale 1868, credits 2163. Each scene's own header comment sits a few lines above its Film.part.",
+  "Where things start in css/film.css (4172 lines): F1 line 15, F4 figures 1169, F5 houses 1573, F6 pool 1926, F7 table 2176, F8 Chiusure 2487, F9 land 2867, F10 getting here 3301, F11 finale 3560, F12 credits 3965.",
+  "New scene code must go through Film.part('<name>', () => {...}), not Film.ready, or a fault will not be contained. Its hidden starting states must wait for a class the script sets (.is-set or .is-film) or for an element it adds; never on html.motion alone.",
+  "Every figures rule is now scoped '.motion .figures.is-film ...' (the stage is '.motion .figures.is-film .figures-stage'). New figures rules must follow this scoping, or the figures are no longer protected when their script fails.",
+  "Film.part contains faults during setup only. A Film.frame callback that throws later still stops the whole frame loop for every scene. This was so before the merge too.",
+  "When the table fails, its decorative 'a tavola' words still show behind the prints, because they depend only on html.motion. The same happened before with table.js missing. They hide no text.",
+  "Measurement noise seen in the baseline: at 390, p.concept-notes sometimes wraps differently in the first frame (font timing). It did not appear in the after run.",
+  "Measuring scripts and all results are in /private/tmp/claude-501/s/517817672198/scratchpad/film/finish/consolidate (cdp.mjs with a 'serve' option for request interception, still.mjs, pixcmp.mjs, health.mjs, scroll.mjs, scrollcmp.mjs, opening.mjs, keys.mjs, failsafe.mjs, hash.mjs, fault.mjs, merge.py). The pre-merge copy of the page is in before/ there."
+ ]
+}

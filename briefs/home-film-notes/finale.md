@@ -42,3 +42,12 @@ Owner: finale. Scenes: `finale` (sections `#reserve` and `#accessibility`) and `
 - Link `css/scenes/finale.css` and `credits.css` after film.css. Add `js/scenes/finale.js` and `credits.js` with `defer` after film-core.js.
 - The fragments assume the footer is the last element in the flow of `body`. Fixed elements after it do no harm.
 - The opening's Pause button (fixed, bottom right) sits over the last letters of the wordmark and over the third ring when the page ends on a phone. Hiding the button at the very end, or moving it, is for the opening to decide.
+
+## Polish round
+
+- **Ink before the band.** The theme starts half a screen early (`Film.theme(..., 'dusk', { lead: 0.5 })`), and the band opens only after the page has been ink for 1.2 s (or after 2.5 s in view, should the theme never turn). Its visibility is measured each frame: a band clipped to its centre line never intersects for an IntersectionObserver.
+- **The second film is dependable or absent.** It plays only once one buffered range holds the whole shot (49.8 s to 56.2 s), and it becomes visible only when a frame of that shot has really been drawn (`requestVideoFrameCallback`), then dissolves in over 2.6 s. Until then, and if it fails or stalls, the photograph with its slow push stays. Measured at 1440: with the opening's film loading the same file, the shot was complete after about 16 s; before this change it showed, froze at 50.4 s and 51.6 s and was removed.
+- **Reserve on phones.** The contact line with the address and number stands above the row's link (`z-index`), and it is fully shown while it holds the focus: both links are now hit and opaque at 390.
+- **Pause clear of the end.** While Reserve, Accessibility or the credits are on screen, `finale.js` measures the lines of text, the rings and the wordmark under the round Pause button and sets `--pause-lift` on `<html>` so the button rests just above whatever it would cover (at most 45 % of the screen; 0px otherwise).
+- **Credits.** On phones the credits follow the accessibility lines closely (a smaller top padding). The rows and the wordmark wait for `footer.is-set` (set by the script), so a missing script leaves them in place; without `animation-timeline` the footer stays in the flow and every row and the wordmark rise and end fully shown (checked by turning the feature off).
+- Colour transitions that imitated the page-wide fade are gone (band, hairlines, ring disc, facts rule, wordmark filter). All three scripts do nothing if `window.Film` is missing.

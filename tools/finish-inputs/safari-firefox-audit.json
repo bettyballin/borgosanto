@@ -1,0 +1,96 @@
+{
+ "summary": "The merged film layer is mostly safe in Safari 16.4 and later and in current Firefox. The script parses in older engines: it uses no optional chaining, no ??, no lookbehind and no class fields. Every newer API it calls has a fallback, and the head snippet works in any browser. I measured one blocker in headless Chrome, and it also applies to Safari 26 and later. Once a visitor presses Pause (the setting is kept for the whole visit), the credits are hidden: the footer's content sits 874 px up, clipped out of sight, under a 70 % black shade. The cause is that the rule that pauses animations also freezes the scroll-driven ones. The most serious iPhone problem is height. The pinned stages are 100svh tall, so when Safari's address bar shrinks, the pool and the abbey leave a strip of paper or the next section along the bottom of the 'whole-screen' picture. The abbey is also framed for innerHeight, which is not the stage's height. On top of that, each time the bar moves, Safari fires a resize event, and the whole page is measured again in the middle of scrolling. VoiceOver reading word by word is a likely problem but I could not confirm it. The rest are small: hover effects that stick after a tap, a selector list that Firefox ESR 115 throws away whole, the iPad's second film staying a photograph, very large picture layers on phones, the header coming back when the page springs at its end, and a missed pointerleave. I changed nothing in the project. The check for a person to do by hand is at /private/tmp/claude-501/s/517817672198/scratchpad/film/finish/audit/safari-hand-test.md.",
+ "findings": [
+  {
+   "severity": "blocker",
+   "where": "css/film.css F3 '.motion.is-paused *, .motion.is-paused *::after { animation-play-state: paused !important }' against F12 '@supports (animation-timeline: view())' (.site-footer.is-under > .wrap, ::after, .credits-mark img)",
+   "what": "After the visitor presses Pause (remembered for the visit), the end credits are hidden. At the very bottom of the page the footer shows a dark band with no wordmark and no credits. This happens in Chrome and Safari 26 and later, wherever scroll-driven animations exist and the footer is no taller than the screen, so 1440x900, 1920x1080 and 768x1024. Firefox is not affected.",
+   "evidence": "Measured in headless Chrome at 1440x900, film blocked, scrolled to the end. Playing: .wrap top 25.8 px, transform translateY(-0.4px), shade 0.0003. Paused: .wrap top -847.9 px, bottom 26.25 px (fully above the clipped footer), transform translateY(-874px), shade 0.7, animation playState 'paused'. A paused scroll-driven animation keeps the time it had when it was paused, which was before its range began. Certain for Chrome; likely the same in Safari 26 and later, which follows the same spec.",
+   "fix": "Inside the @supports block in F12, add: '.motion.is-paused .site-footer.is-under > .wrap, .motion.is-paused .site-footer.is-under::after, .motion.is-paused .site-footer.is-under .credits-mark img { animation-play-state: running !important; }'. This works because both rules are !important and this one is more specific. These animations follow the scroll, not the clock, so Pause does not need to stop them."
+  },
+  {
+   "severity": "major",
+   "where": "css/film.css: .pool.is-film .pool-stage, .chiusure.is-set .pan-stage, .hero-stage and the figures stage (height: 100svh); js/film.js chiusure measure() and pool measure(), which use state.vh = innerHeight",
+   "what": "On an iPhone, once Safari's address bar shrinks (it does as soon as you scroll down), each pinned stage is shorter than the screen by roughly 80 to 110 px. The pool's full-screen picture and the abbey pan then show a band of paper or the next section along the bottom. The abbey is framed for the taller innerHeight, so its lift and the poles' crop do not match the stage, and the abbey can slip under the card. Chrome on Android does the same.",
+   "evidence": "The stages are 100svh, which is the small viewport, so they stay the height of the screen with the bar fully shown. The pin progress and the abbey's geometry use innerHeight, which grows when the bar shrinks. The pool picture covers only the stage (g.H = stage height). Nobody checked this: every test ran in Chrome with a fixed window, and no note mentions dvh or lvh. Likely.",
+   "fix": "After each 'height: 100svh' line on those stages, add 'height: 100dvh;'. Keep the svh line as the fallback and keep the tracks in svh. The script already measures again on resize, and Safari changes innerHeight together with dvh. In chiusure measure(), read the stage's own height (stage.clientHeight) instead of st.vh for vh."
+  },
+  {
+   "severity": "major",
+   "where": "js/film.js core: addEventListener('resize', () => { dirty = true; for (const el of splits) index(el); }), plus pool measure() (img.sizes = Math.ceil(iw) + 'px') and chiusure measure() (img.sizes = W + 'px')",
+   "what": "On an iPhone, Safari fires resize each time the address bar shrinks or grows, which happens while the visitor is scrolling. Every split heading's words are measured again (a forced layout over hundreds of spans), and every scene is measured again. On portrait phones the pool's and the abbey's sizes attributes change with the height, so Safari can pick a new image file. The visitor gets a stutter, or a picture that flashes, at the moment the bar moves.",
+   "evidence": "On a portrait phone the pool's cw = max(W, H*ratio) depends on the height, and the abbey's W = vh / RATIO does too. Line breaks of the split headings depend only on the width: their sizes use vw and svh. Likely; how bad it looks depends on the device.",
+   "fix": "In the core: 'let lastW = root.clientWidth; addEventListener('resize', () => { dirty = true; if (root.clientWidth !== lastW) { lastW = root.clientWidth; for (const el of splits) index(el); } });'. In pool and chiusure, only raise img.sizes: write it only when the new value is larger than the one already set."
+  },
+  {
+   "severity": "major",
+   "where": "js/film.js Film.split (each word wrapped in an inline-block .w > .w-in)",
+   "what": "In Safari, VoiceOver may read each split heading one word at a time, with a stop between words, instead of as one sentence. That covers the hero title, the scene statements, the house names and the three Reserve choices.",
+   "evidence": "VoiceOver in WebKit often treats inline-block spans as separate items. Chrome checks cannot show this. Unsure: needs one check with VoiceOver (hand test item 7).",
+   "fix": "If item 7 shows the problem: in Film.split, keep the original text in a '<span class=\"vh\">' (the still page already has the .vh class) and put the word spans inside a wrapper with aria-hidden=\"true\". Links keep their name from the .vh text."
+  },
+  {
+   "severity": "minor",
+   "where": "js/film.js finale makeFilm() and whole(): it plays only once v.buffered holds 49.8 to 56.2 s",
+   "what": "On an iPad (48em or wider, so it gets the films) the finale band will probably always stay a photograph. iPadOS Safari does not buffer far ahead before play() is called, so 'loaded' never becomes true. The page stays tidy, but the second film never plays there. The hero film is not affected.",
+   "evidence": "preload='auto' is a hint that iOS and iPadOS mostly ignore for data until play() is called. Likely. This is a graceful fallback, not a breakage.",
+   "fix": "Optional. On a touch screen, call play() once canplaythrough fires, and keep the requestVideoFrameCallback reveal so no black frame shows. Otherwise leave it and note it."
+  },
+  {
+   "severity": "minor",
+   "where": "css/film.css F3 '.motion .film-pause:hover', '.motion :is(.site-nav a):hover', '.motion :is(.reserve-line a, .more a):hover' (link-redraw); F11 '.motion .booking-choice:hover ...' (lines about 3874 to 3892)",
+   "what": "On an iPhone or iPad, :hover sticks after a tap. A Reserve choice stays pushed 0.75rem sideways with its ring turned. This shows on return from the booking site or from mail through the back button, which restores the page from the page cache. The underline animation replays on tap.",
+   "evidence": "These rules are not inside '(hover: hover) and (pointer: fine)'. The houses, table and land hover rules are. Certain that iOS keeps :hover after a tap. It is a blemish only.",
+   "fix": "Wrap those hover selectors in '@media (hover: hover) and (pointer: fine)'. Keep the :has(:focus-visible) halves outside it, as separate rules."
+  },
+  {
+   "severity": "minor",
+   "where": "css/film.css F11: the selector lists that join '.booking-choice:hover ...' with '.booking-choice:has(.booking-word:focus-visible) ...' (about lines 3874, 3881, 3886, 3891)",
+   "what": "Firefox ESR 115 (and Firefox before 121) does not know :has(). It drops the whole rule, so the Reserve choices lose their hover move as well as their focus move.",
+   "evidence": "MDN: :has() in Firefox from 121, Safari from 15.4. One invalid selector makes the whole list invalid. Certain, but only in old versions.",
+   "fix": "Split each into two rules: one for :hover, one for :has(:focus-visible)."
+  },
+  {
+   "severity": "minor",
+   "where": "js/film.js page-wide header Film.frame (travel and away)",
+   "what": "On an iPhone, pulling past the end of the page and letting it spring back reads as a scroll up of more than 24 px. The header drops back in at the very end each time.",
+   "evidence": "scrollY goes past the last position during rubber-band scrolling in Safari, and the code uses st.y as it is. At the top this does no harm, because y < heroEnd keeps the header in. Likely.",
+   "fix": "In that frame, use 'const y = Math.min(st.y, root.scrollHeight - st.vh)' for dy and lastY."
+  },
+  {
+   "severity": "minor",
+   "where": "css/film.css F5 '.motion .pool.is-film .plate-frame img' (will-change: transform; backface-visibility: hidden) and the pool layout at MAX 1.18; abbey .pan-frame img; hero .film-frame and .film-shot (will-change)",
+   "what": "On phones the pool photograph is laid out at about 1770x996 CSS px. At 3x that is about 5300x3000 device pixels, held as its own layer the whole time, next to the abbey (about 1500x844) and the hero layers. On iPhones with 3 to 4 GB this can push Safari to drop tiles (pictures flash white) or reload the tab.",
+   "evidence": "The numbers come from pool measure() at 390x844 (cw = 844 x 1.78 x 1.18). How WebKit tiles this is not documented. Unsure.",
+   "fix": "Set will-change only while the scene is near, as '.pool.is-film .pool-track.is-near .plate-frame img { will-change: transform }', and drop backface-visibility. Do the same for the abbey."
+  },
+  {
+   "severity": "minor",
+   "where": "css/film.css F1 html.motion transition on the seven registered colour tokens (@property)",
+   "what": "When the dusk theme turns, every element that uses --paper, --ink and the other tokens is styled and painted again on every frame for 1.4 s. On an iPhone, during a scroll, this can drop frames. Safari before 16.4 and Firefox before 128 switch at once, which is the intended fallback.",
+   "evidence": "@property: Safari 16.4, Firefox 128 (MDN). Unsure how much it costs on real devices; hand test item 5.",
+   "fix": "None needed unless the hand test shows a stutter. If it does, transition only --paper and --ink and let the others switch at once."
+  },
+  {
+   "severity": "minor",
+   "where": "js/film.js finale: document.addEventListener('pointerleave', ...)",
+   "what": "When the pointer leaves the window, the magnetic rings stay leaning towards where it was last, in every browser.",
+   "evidence": "pointerleave does not fire on document. The opening already uses document.documentElement mouseleave for the same job. Certain; a blemish.",
+   "fix": "Change it to root.addEventListener('mouseleave', ...)."
+  }
+ ],
+ "checks": [
+  "Hand test for the applicant: /private/tmp/claude-501/s/517817672198/scratchpad/film/finish/audit/safari-hand-test.md (10 checks, iPhone and Mac Safari)",
+  "Syntax: node --check js/film.js passes. I searched for ?., ??, lookbehind, class fields, .at(), replaceAll, structuredClone and Object.hasOwn: none are used. The regular expressions (  classes, split on whitespace, the 2g test) parse in every Safari version in scope. The head snippet is ES5.",
+  "Pause and the credits, measured in headless Chrome at 1440x900 with the film blocked. Playing: footer content in place, shade 0. Paused: content at -874 px, shade 0.7 (the blocker above). The Chrome I started is closed; no Chrome process is left.",
+  "Support from MDN browser-compat-data: overflow: clip Safari 16, Firefox 81. @property Safari 16.4, Firefox 128. :has() Safari 15.4, Firefox 121. translate and scale Safari 14.1, Firefox 72. text-wrap balance Safari 17.5, pretty Safari 26 (Firefox none); without them headings wrap normally and the split's line numbers are still measured after layout. img.decode() Safari 11.1, Firefox 68; every call has then(open, open) or catch. requestVideoFrameCallback Safari 15.4, Firefox 132; without it the reveal runs at once. requestIdleCallback is missing in Safari and falls back to setTimeout. scrollTo options.behavior Safari 14; WebKit's ScrollBehavior IDL includes 'instant', so behavior: 'instant' is safe.",
+  "navigator.connection missing (Safari, Firefox): conn = {}, so the film is allowed. The 2g-only rule is intact in the opening and in the finale.",
+  "sessionStorage: wrapped in try in the head and in store.get and store.set. matchMedia change listeners use addEventListener (Safari 14 and later). IntersectionObserver and ResizeObserver are gated in the head.",
+  "Hero film: muted, defaultMuted, playsInline and the attributes are set before src and play(). NotAllowedError (Low Power Mode, autoplay off) leads to giveUp() and the photographs. A 6 s stall watch is armed at play() and on waiting. canPlayType is checked for H.264 baseline. The loop is handled by a seek at 56.8 s with a dissolve. Whether the CDN answers byte-range requests (Safari needs them) was not checked, because no outside requests were allowed; if it does not, the error handler falls back to the photographs.",
+  "Rubber-band scrolling: goal() clamps progress, pool stageTop and lift use max(0, ...), credits clamp 'shown', the header at the top is held by y < heroEnd. Only the bounce at the page end affects the header (finding).",
+  "env(safe-area-inset-*): the viewport meta has no viewport-fit=cover, so Safari keeps the content clear of the notch when sideways and the insets are 0. The fixed Pause and header cannot fall under the notch.",
+  "No backdrop-filter. mask has a -webkit-mask line beside it. mix-blend-mode on the ring and filter on the brand mark are supported. The scroll-driven credits are gated by @supports and by CSS.supports in the script, so Firefox keeps the footer in the flow.",
+  "Notes correction: polish.md says Firefox has no requestVideoFrameCallback and that the band then keeps its photograph. Firefox has had it since 132, and without it the code dissolves at once. No fault, only the note is wrong."
+ ],
+ "weakest": []
+}

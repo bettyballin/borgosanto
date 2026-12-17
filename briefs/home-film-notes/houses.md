@@ -38,3 +38,19 @@
 - Shared pieces kept in my own files:
   1. The shared wipe (`[data-reveal="wipe"]` on a frame that is `overflow: hidden` and clipped to `inset(100% 0 0 0)`) never counts as intersecting in Chrome, so the core never adds `.is-in`. `houses.js` watches the plates instead. Other scenes that use the wipe on `.plate-frame` will meet the same problem. Fix it in `film-core.js` by observing the parent, or by starting from `inset(99.9% 0 0 0)`.
   2. Word masks: the shared mask leaves 0.16em open below each word, and a word waiting at `translateY(118%)` shows the tops of its capitals and the i dots there (seen on a phone). `houses.css` holds waiting words at 150 %. Consider making 150 % the default in `film.css`.
+
+## Polish round
+
+Figures
+- The numerals never show blank or half turned while their panel travels. Each odometer column now starts on its own digit and turns once (the ones twice) back to it, so a panel is finished from the moment it enters. The roll plays once, when the panel arrives at the centre (the first panel once the stage is pinned), and it never plays again.
+- The slate and the heading come in as the stage rises into view, not when it pins, so the seam from the opening to the figures is already a composed frame.
+- The slate is clearer: 0.875rem, the current figure in 600 weight and ink, ticks of 2.5rem by 2px in the quiet ink at a third, filled with ink for the panel at the centre.
+- Each odometer column is clipped to the numeral's own line box, so no neighbouring digit shows above or below it while it turns.
+- `figures.js` sets `.is-film` on the section; the heading and slate wait hidden only under it, so a missing script never hides the heading.
+
+Houses
+- The statement rises as soon as it enters, and each print wipes in as soon as its plate enters (no longer 12 % in). Both pictures are fetched and decoded while the figures are still on screen, and a print wipes in only once its picture is decoded, so nothing is decoded in the middle of the cut.
+- The print that follows the pointer now stands in the label's column, its right edge 40px short of the names, and only follows the pointer up and down. It never covers a name, and it shrinks to fit narrower windows (no print below 160px).
+- The rows that fall back on hover stay at 0.68, which keeps the ink at 4.5:1 on the paper.
+- Each name link is at least 44px high. On touch screens the arrow stands at the end of every row. A focused name shows a 2px outline in its own colour, 3px out.
+- The scripts start only if `window.Film` exists.

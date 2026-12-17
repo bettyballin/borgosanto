@@ -28,3 +28,12 @@ None. Every visible word is the section's existing copy.
 - **Bug in the shared wipe (css/film.css + film-core.js):** an element with `data-reveal="wipe"` starts at `clip-path: inset(100% 0 0 0)`, and Chrome's IntersectionObserver applies the target's own clip-path, so the frame never intersects and never opens. My script works around it by watching the figure and adding `.is-in` to the frame itself. Other scenes using `wipe` will be affected; the fix belongs in film-core (observe the parent for `wipe`) or film.css.
 - The theme fade covers only body and my section's own elements; elements of neighbouring sections that set `var(--ink-quiet)` and the like switch at once.
 - Kept in my files: the colour transitions, the `dusk-drift` keyframes, a print rule that clears the script's inline transform.
+
+## Polish round
+
+- **Dusk holds until the section has gone.** `Film.theme(section, 'dusk', { trail: 0.5 })`: the abbey's card leaves the screen on ink instead of turning light on the way out. The section's own colour transitions are gone; the colour tokens now fade page-wide (css/film.css).
+- **The abbey is never soft.** The photograph is drawn at 160 % of the width but never more than 1.25 times its 1920 px source (2400 px): on 1920 x 1080 the pan travels less (480 px) instead of showing an enlarged picture. The CDN is never asked for more than w=1920.
+- **No empty stage.** Both photographs (village and abbey) drop `loading="lazy"` once the section is two screens away; the abbey fades in over 1.6 s once it is decoded, so it never appears half drawn. A visitor who jumps straight to the pan on a slow line still sees the ink stage until the picture arrives.
+- **The header on the picture.** While the pinned stage stands behind the header, `Film.onPicture('abbey', true)`, so the header is set as on the film.
+- **Phones.** The statement's title-card height is dropped below 44em and the village print follows the heading closely (56 px gap at 390 instead of about 500 px of empty ink). The abbey's card is tighter (paragraph 0.9375rem, smaller paddings): it now covers about 41 % of the screen at 390 x 844, with the whole abbey above it.
+- **Without the script.** All starting states (the label, the pan, its card and items) wait for `#chiusure.is-set`, which the script adds when it runs; the village wipe stands open without it. The script does nothing if `window.Film` is missing.

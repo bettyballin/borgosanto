@@ -28,8 +28,8 @@ The brand does not change: paper and ink, the six colours, Hanken Grotesk light 
 ## 3. What is already there
 
 - **Working copy:** `site/home-film/` is a copy of `site/home/` with the old motion layer removed. Build there. Never edit `site/home/`: it stays as the comparison. The old layer (`site/home/js/motion.js`, `site/home/css/style.css` section 25) is worth reading for its loading and pause logic.
-- **`site/home-film/js/film-core.js`:** the shared engine. Read it first. `Film.on`, `Film.fine`, `Film.ready(fn)`, `Film.scene(el, {pin, progress, near, measure, damp})` (sets `--p` and `.is-near`), `Film.frame(fn)`, `Film.reveal(scope)`, `Film.inView(el, fn)`, `Film.split(el)`, `Film.theme(el, name)`, and `clamp`, `map`, `mix`, `ease`. Only the opening may add to it, never changing what a call does, and it notes the addition in its notes file (section 9).
-- **`site/home-film/css/film.css`:** tokens (`--ease-expo`, `--ease-camera`, `--t-slow`, `--fs-statement`, `--fs-scene`), the dusk theme, reveals (`data-reveal="rise|fade|rule|wipe"` with `--i`), word masks (`.w`, `.w-in`, `--l`) and `.drift`.
+- **`site/home-film/js/film.js`:** one script for the whole film layer. It opens with the shared engine (the core); read that first. `Film.on`, `Film.fine`, `Film.ready(fn)`, `Film.part(name, fn)` (a scene, run on its own), `Film.scene(el, {pin, progress, near, measure, damp})` (sets `--p` and `.is-near`), `Film.frame(fn)`, `Film.reveal(scope)`, `Film.inView(el, fn)`, `Film.split(el)`, `Film.theme(el, name)`, and `clamp`, `map`, `mix`, `ease`. Then the opening and the page-wide pieces, then the nine scenes in the order of the page. Only the opening may add to the core, never changing what a call does, and it notes the addition in its notes file (section 9).
+- **`site/home-film/css/film.css`:** one sheet for the whole film layer. F1 and F2: tokens (`--ease-expo`, `--ease-camera`, `--t-slow`, `--fs-statement`, `--fs-scene`), the dusk theme, reveals (`data-reveal="rise|fade|rule|wipe"` with `--i`), word masks (`.w`, `.w-in`, `--l`) and `.drift`. F3: the opening and the page-wide pieces. F4 to F12: the nine scenes in the order of the page.
 - **`site/home-film/_scenes/preview.html`:** the harness for one scene (`?scene=pool`, `&lang=it`, `&still=1`, `&theme=dusk`).
 - **Head:** the inline script sets `html.motion` and removes it after 3 s if `Film.started` is not set, so a failed script leaves the still page.
 - **The film:** `https://cdn.blastness.biz/video/1447/BorgoSanto_home2.mp4`, 59.7 s, 1920x1080, 43.2 MB, the hotel's own, on the host the photographs come from. It fades in from black and out to black. In order: the village from the air at dusk, a woman at a window above the land, the roofs from straight above, lavender, a lane with stone steps and blue flowers, the pool's edge, the pool and the badlands from the air, people walking in the lanes, the hills at dusk. Link to it; never download or save it.
@@ -146,16 +146,16 @@ Each scene keeps its section's `id`, heading text, copy, links, photographs, cap
 
 | Owner | Writes | Port |
 | --- | --- | --- |
-| opening | `site/home-film/index.html` and `it.html` (head, concept bar, header, the hero section, elements appended to `body`), `css/film.css` from F3 on, `js/film.js` | 8141 |
-| houses | `_scenes/figures.*`, `_scenes/houses.*`, `css/scenes/figures.css`, `houses.css`, `js/scenes/figures.js`, `houses.js` | 8142 |
-| pool | `_scenes/pool.*`, `css/scenes/pool.css`, `js/scenes/pool.js` | 8143 |
-| land | `_scenes/table.*`, `_scenes/land.*`, `_scenes/getting.*` and their css and js | 8144 |
-| dusk | `_scenes/chiusure.*` and its css and js | 8145 |
-| finale | `_scenes/finale.*` (Reserve and accessibility), `_scenes/credits.*` (the footer) and their css and js | 8146 |
+| opening | `site/home-film/index.html` and `it.html` (head, concept bar, header, the hero section, elements appended to `body`), F1 to F3 of `css/film.css`, the core and the opening in `js/film.js` | 8141 |
+| houses | `_scenes/figures.*`, `_scenes/houses.*`, the figures and houses parts of `css/film.css` and `js/film.js` | 8142 |
+| pool | `_scenes/pool.*`, the pool parts of `css/film.css` and `js/film.js` | 8143 |
+| land | `_scenes/table.*`, `_scenes/land.*`, `_scenes/getting.*` and their parts of `css/film.css` and `js/film.js` | 8144 |
+| dusk | `_scenes/chiusure.*` and its parts of `css/film.css` and `js/film.js` | 8145 |
+| finale | `_scenes/finale.*` (Reserve and accessibility), `_scenes/credits.*` (the footer) and their parts of `css/film.css` and `js/film.js` | 8146 |
 
 - A scene fragment is the complete `<section>` (or `<footer>`) as it will stand in the page: `_scenes/<name>.en.html` and `_scenes/<name>.it.html`. Start from the section in `site/home-film/index.html` and `it.html`; do not edit those two files unless you are the opening.
-- Scene script: `Film.ready(() => { ... })`, and return at once if the section is missing or `!Film.on`.
-- Nobody but the opening edits `film.css`. If a scene needs a shared piece, keep it in the scene's file and report it.
+- Scene script: `Film.part('<name>', () => { ... })` in `js/film.js`, and return at once if the section is missing or `!Film.on`. Its hidden starting states wait for something the script does (a class such as `.is-set` or `.is-film`, or an element it adds), so a scene that fails stands as on the still page.
+- Nobody but the opening edits the shared parts of `film.css` (F1 to F3). If a scene needs a shared piece, keep it in the scene's own part and report it.
 - Serve the project root on your own port (`python3 -m http.server <port> --directory <root>`) and stop it when you finish.
 
 ## 8. Frames, and what to hand back

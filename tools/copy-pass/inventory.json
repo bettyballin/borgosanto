@@ -1,0 +1,1400 @@
+{
+ "blocks": [
+  {
+   "id": "T001",
+   "where": " > title",
+   "hidden": false,
+   "en": "Borgo Santo | Albergo diffuso in Chiusure, Crete Senesi (concept)",
+   "it": "Borgo Santo | Albergo diffuso a Chiusure, Crete Senesi (concept)",
+   "aligned": true
+  },
+  {
+   "id": "T002",
+   "where": "aside.concept > p",
+   "hidden": false,
+   "en": "Concept study for Borgo Santo by Bettina Ballin. Not the official website: that is borgosanto.com.",
+   "it": "Studio di concept per Borgo Santo, di Bettina Ballin. Non è il sito ufficiale: quello è borgosanto.com.",
+   "aligned": true
+  },
+  {
+   "id": "T003",
+   "where": "aside.concept > p.concept-notes",
+   "hidden": false,
+   "en": "Brand notes",
+   "it": "Note sul marchio",
+   "aligned": true
+  },
+  {
+   "id": "T004",
+   "where": "nav.site-nav > li",
+   "hidden": false,
+   "en": "The Houses",
+   "it": "Le Case",
+   "aligned": true
+  },
+  {
+   "id": "T005",
+   "where": "nav.site-nav > li",
+   "hidden": false,
+   "en": "The Table",
+   "it": "La Tavola",
+   "aligned": true
+  },
+  {
+   "id": "T006",
+   "where": "nav.site-nav > li",
+   "hidden": false,
+   "en": "Chiusure",
+   "it": "Chiusure",
+   "aligned": true
+  },
+  {
+   "id": "T007",
+   "where": "nav.site-nav > li",
+   "hidden": false,
+   "en": "The Land",
+   "it": "La Terra",
+   "aligned": true
+  },
+  {
+   "id": "T008",
+   "where": "nav.site-nav > li",
+   "hidden": false,
+   "en": "Getting here",
+   "it": "Come arrivare",
+   "aligned": true
+  },
+  {
+   "id": "T009",
+   "where": "nav.lang > li",
+   "hidden": false,
+   "en": "EN",
+   "it": "EN",
+   "aligned": true
+  },
+  {
+   "id": "T010",
+   "where": "nav.lang > li",
+   "hidden": false,
+   "en": "IT",
+   "it": "IT",
+   "aligned": true
+  },
+  {
+   "id": "T011",
+   "where": "header.site-header > summary",
+   "hidden": false,
+   "en": "Reserve",
+   "it": "Prenota",
+   "aligned": true
+  },
+  {
+   "id": "T012",
+   "where": "header.site-header > p.choice-note",
+   "hidden": false,
+   "en": "Choose your dates and a house online.",
+   "it": "Scegliete online le date e la casa.",
+   "aligned": true
+  },
+  {
+   "id": "T013",
+   "where": "header.site-header > li.choice",
+   "hidden": false,
+   "en": "Reserve A house",
+   "it": "Prenotate Una casa",
+   "aligned": true
+  },
+  {
+   "id": "T014",
+   "where": "header.site-header > p.choice-note",
+   "hidden": false,
+   "en": "At Osteria Il Pozzo, on the main square.",
+   "it": "All’Osteria Il Pozzo, sulla piazza principale.",
+   "aligned": true
+  },
+  {
+   "id": "T015",
+   "where": "header.site-header > li.choice",
+   "hidden": false,
+   "en": "Reserve A table",
+   "it": "Prenotate Un tavolo",
+   "aligned": true
+  },
+  {
+   "id": "T016",
+   "where": "header.site-header > p.choice-note",
+   "hidden": false,
+   "en": "info@borgosanto.com, or call +39 0577 134 1121",
+   "it": "info@borgosanto.com, oppure chiamate il +39 0577 134 1121",
+   "aligned": true
+  },
+  {
+   "id": "T017",
+   "where": "header.site-header > li.choice",
+   "hidden": false,
+   "en": "Write to us",
+   "it": "Scriveteci",
+   "aligned": true
+  },
+  {
+   "id": "T018",
+   "where": "header.site-header > div.wrap",
+   "hidden": false,
+   "en": "Chiusure · Crete Senesi",
+   "it": "Chiusure · Crete Senesi",
+   "aligned": true
+  },
+  {
+   "id": "T019",
+   "where": "section.hero > div.overture-in",
+   "hidden": true,
+   "en": "Chiusure · Crete Senesi",
+   "it": "Chiusure · Crete Senesi",
+   "aligned": true
+  },
+  {
+   "id": "T020",
+   "where": "section.hero > p.film-sub",
+   "hidden": true,
+   "en": "An albergo diffuso: twelve houses in the lanes of Chiusure.",
+   "it": "Un albergo diffuso: dodici case nei vicoli di Chiusure.",
+   "aligned": true
+  },
+  {
+   "id": "T021",
+   "where": "section.hero > p.film-cue",
+   "hidden": true,
+   "en": "Scroll",
+   "it": "Scorri",
+   "aligned": true
+  },
+  {
+   "id": "T022",
+   "where": "section.hero > button.film-play",
+   "hidden": true,
+   "en": "Pause",
+   "it": "Pausa",
+   "aligned": true
+  },
+  {
+   "id": "T023",
+   "where": "section.hero > button.film-toggle",
+   "hidden": true,
+   "en": "Pause",
+   "it": "Pausa",
+   "aligned": true
+  },
+  {
+   "id": "T024",
+   "where": "section.hero > figcaption.caption",
+   "hidden": false,
+   "en": "Crete Senesi. Clay eroded into badlands, the calanchi, below fields and woods in low sun. Photograph: Alessandro Coyle The pool. From the air: its terrace among olive trees and purple flowers, the houses of the village above. Photograph: Borgo Santo Chiusure. Two people walk along a stone-paved lane, the sun behind them. Photograph: Borgo Santo Dough. Two pairs of hands knead it on a marble table. Photograph: Borgo Santo Monte Oliveto Maggiore. The abbey among its cypresses, ridge after ridge behind it. Photograph: Alessandro Coyle Chiusure. One minute of film: the village from the air, its lanes, the pool and the hills at dusk. Film: Borgo Santo",
+   "it": "Crete Senesi. L’argilla erosa in calanchi sotto i campi e i boschi, con il sole basso. Fotografia: Alessandro Coyle La piscina. Dall’alto: il terrazzo tra ulivi e fiori viola e, sopra, le case del paese. Fotografia: Borgo Santo Chiusure. Due persone camminano in un vicolo lastricato, con il sole alle spalle. Fotografia: Borgo Santo L’impasto. Due paia di mani lo lavorano su un tavolo di marmo. Fotografia: Borgo Santo Monte Oliveto Maggiore. L’abbazia tra i cipressi; dietro, un crinale dopo l’altro. Fotografia: Alessandro Coyle Chiusure. Un minuto di film: il paese dall’alto, i vicoli, la piscina e le colline al crepuscolo. Film: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T025",
+   "where": "section.hero > h1",
+   "hidden": false,
+   "en": "A hamlet above the clay hills.",
+   "it": "Un borgo sopra le Crete.",
+   "aligned": true
+  },
+  {
+   "id": "T026",
+   "where": "section.hero > p.lede",
+   "hidden": false,
+   "en": "Borgo Santo is an albergo diffuso: a hotel of twelve houses in the lanes of Chiusure, a hamlet in the Crete Senesi, the clay hills south-east of Siena.",
+   "it": "Borgo Santo è un albergo diffuso: dodici case nei vicoli di Chiusure, un paese delle Crete Senesi, le colline d’argilla a sud-est di Siena.",
+   "aligned": true
+  },
+  {
+   "id": "T027",
+   "where": "section.hero > p.label",
+   "hidden": false,
+   "en": "Reserve",
+   "it": "Per prenotare",
+   "aligned": true
+  },
+  {
+   "id": "T028",
+   "where": "section.hero > li",
+   "hidden": false,
+   "en": "Reserve A house",
+   "it": "Prenotate Una casa",
+   "aligned": true
+  },
+  {
+   "id": "T029",
+   "where": "section.hero > li",
+   "hidden": false,
+   "en": "Reserve A table",
+   "it": "Prenotate Un tavolo",
+   "aligned": true
+  },
+  {
+   "id": "T030",
+   "where": "section.hero > li",
+   "hidden": false,
+   "en": "Write to us",
+   "it": "Scriveteci",
+   "aligned": true
+  },
+  {
+   "id": "T031",
+   "where": "section.figures > h2.label",
+   "hidden": false,
+   "en": "Borgo Santo in three figures",
+   "it": "Borgo Santo in tre numeri",
+   "aligned": true
+  },
+  {
+   "id": "T032",
+   "where": "section.figures > p.figure-head",
+   "hidden": false,
+   "en": "In the lanes of Chiusure 12 houses",
+   "it": "Nei vicoli di Chiusure 12 case",
+   "aligned": true
+  },
+  {
+   "id": "T033",
+   "where": "section.figures > p.figure-text",
+   "hidden": false,
+   "en": "Each has a name, from Beatrice to Patrizia, and a full kitchen; they measure from 30 to 120 m² and sleep two to five guests.",
+   "it": "Ognuna ha un nome, da Beatrice a Patrizia, e una cucina completa; misurano da 30 a 120 m² e ospitano da due a cinque persone.",
+   "aligned": true
+  },
+  {
+   "id": "T034",
+   "where": "section.figures > p.figure-head",
+   "hidden": false,
+   "en": "On the square 2 restaurants and a bar",
+   "it": "In piazza 2 ristoranti e un bar",
+   "aligned": true
+  },
+  {
+   "id": "T035",
+   "where": "section.figures > p.figure-text",
+   "hidden": false,
+   "en": "Osteria Il Pozzo is on the main square, La Bottega di Licia serves boards of local cured meats and cheeses, and the bar has an interior of wood, felt and marble.",
+   "it": "L’Osteria Il Pozzo è sulla piazza principale, La Bottega di Licia serve taglieri di salumi e formaggi del posto e il bar ha interni di legno, feltro e marmo.",
+   "aligned": true
+  },
+  {
+   "id": "T036",
+   "where": "section.figures > p.figure-head",
+   "hidden": false,
+   "en": "In the village, about 100 neighbours",
+   "it": "In paese, circa 100 vicini di casa",
+   "aligned": true
+  },
+  {
+   "id": "T037",
+   "where": "section.figures > p.figure-text",
+   "hidden": false,
+   "en": "Chiusure, on record since the eighth century, has about a hundred residents, and a guest is one more neighbour for a while.",
+   "it": "Chiusure, documentata dall’VIII secolo, ha circa cento abitanti, e chi arriva è per un po’ un vicino in più.",
+   "aligned": true
+  },
+  {
+   "id": "T038",
+   "where": "section#the-houses > p.label",
+   "hidden": false,
+   "en": "The houses",
+   "it": "Le case",
+   "aligned": true
+  },
+  {
+   "id": "T039",
+   "where": "section#the-houses > h2.title",
+   "hidden": false,
+   "en": "Twelve houses, each with a name.",
+   "it": "Dodici case, ognuna con il suo nome.",
+   "aligned": true
+  },
+  {
+   "id": "T040",
+   "where": "section#the-houses > p.intro",
+   "hidden": false,
+   "en": "They stand in the lanes of Chiusure, measure from 30 to 120 m² and sleep from two to five guests. Every house has a full kitchen, Wi-Fi and air conditioning.",
+   "it": "Sono nei vicoli di Chiusure, misurano da 30 a 120 m² e ospitano da due a cinque persone. Ognuna ha una cucina completa, il Wi-Fi e l’aria condizionata.",
+   "aligned": true
+  },
+  {
+   "id": "T041",
+   "where": "section#the-houses > figcaption.caption",
+   "hidden": false,
+   "en": "Patrizia. Dark beams, terracotta and decorative ceramics. Photograph: Borgo Santo",
+   "it": "Patrizia. Travi scure, cotto e ceramiche decorative. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T042",
+   "where": "section#the-houses > figcaption.caption",
+   "hidden": false,
+   "en": "Caterina. The fireplace of a house built against the old walls. Photograph: Borgo Santo",
+   "it": "Caterina. Il camino di una casa addossata alle vecchie mura. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T043",
+   "where": "section#the-houses > h3.label",
+   "hidden": false,
+   "en": "All twelve, by name",
+   "it": "Tutte e dodici, per nome",
+   "aligned": true
+  },
+  {
+   "id": "T044",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Beatrice sleeps 2",
+   "it": "Beatrice 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T045",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Caterina sleeps 4",
+   "it": "Caterina 4 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T046",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Diana sleeps 2",
+   "it": "Diana 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T047",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Eleonora sleeps 4",
+   "it": "Eleonora 4 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T048",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Franca sleeps 2",
+   "it": "Franca 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T049",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Gina sleeps 5",
+   "it": "Gina 5 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T050",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Isabella sleeps 2",
+   "it": "Isabella 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T051",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Jenner sleeps 2",
+   "it": "Jenner 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T052",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Luna sleeps 4",
+   "it": "Luna 4 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T053",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Maria sleeps 2",
+   "it": "Maria 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T054",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Ortensia sleeps 2",
+   "it": "Ortensia 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T055",
+   "where": "section#the-houses > li",
+   "hidden": false,
+   "en": "Patrizia sleeps 2",
+   "it": "Patrizia 2 ospiti",
+   "aligned": true
+  },
+  {
+   "id": "T056",
+   "where": "section#the-houses > p.more",
+   "hidden": false,
+   "en": "See the twelve houses",
+   "it": "Le dodici case, una per una",
+   "aligned": true
+  },
+  {
+   "id": "T057",
+   "where": "section#the-pool > p.label",
+   "hidden": false,
+   "en": "The pool",
+   "it": "La piscina",
+   "aligned": true
+  },
+  {
+   "id": "T058",
+   "where": "section#the-pool > h2.title",
+   "hidden": false,
+   "en": "An infinity pool among olive trees and lavender, facing the badlands, for guests only.",
+   "it": "Una piscina a sfioro tra gli ulivi e la lavanda, affacciata sui calanchi, riservata agli ospiti.",
+   "aligned": true
+  },
+  {
+   "id": "T059",
+   "where": "section#the-pool > p.intro",
+   "hidden": false,
+   "en": "Read about the pool",
+   "it": "Di più sulla piscina",
+   "aligned": true
+  },
+  {
+   "id": "T060",
+   "where": "section#the-pool > figcaption.caption",
+   "hidden": false,
+   "en": "The pool. Its still edge, olive trees against the sky, the hills in haze beyond. Photograph: Borgo Santo",
+   "it": "La piscina. L’acqua ferma sul bordo, gli ulivi contro il cielo; oltre, le colline nella foschia. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T061",
+   "where": "section#the-table > p.label",
+   "hidden": false,
+   "en": "The table",
+   "it": "La tavola",
+   "aligned": true
+  },
+  {
+   "id": "T062",
+   "where": "section#the-table > h2.title",
+   "hidden": false,
+   "en": "An osteria, a bottega and a bar.",
+   "it": "Un’osteria, una bottega e un bar.",
+   "aligned": true
+  },
+  {
+   "id": "T063",
+   "where": "section#the-table > figcaption.caption",
+   "hidden": false,
+   "en": "Osteria Il Pozzo. The terrace under a parasol on the square, a brick house with green shutters opposite. Photograph: Borgo Santo",
+   "it": "Osteria Il Pozzo. Il dehors sotto l’ombrellone, in piazza; di fronte, una casa di mattoni con le persiane verdi. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T064",
+   "where": "section#the-table > p.tbl-ghost",
+   "hidden": true,
+   "en": "a tavola",
+   "it": "a tavola",
+   "aligned": true
+  },
+  {
+   "id": "T065",
+   "where": "section#the-table > figcaption.caption",
+   "hidden": false,
+   "en": "The bar. A lit wall of wine bottles behind two tables of green marble. Photograph: Borgo Santo",
+   "it": "Il bar. Una parete di bottiglie illuminata, dietro due tavoli di marmo verde. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T066",
+   "where": "section#the-table > h3.ledger-name",
+   "hidden": false,
+   "en": "Osteria Il Pozzo",
+   "it": "Osteria Il Pozzo",
+   "aligned": true
+  },
+  {
+   "id": "T067",
+   "where": "section#the-table > p.ledger-text",
+   "hidden": false,
+   "en": "Osteria Il Pozzo is on the main square. Its own page is also where you reserve a table.",
+   "it": "L’Osteria Il Pozzo è sulla piazza principale. Dalla sua pagina si prenota anche un tavolo.",
+   "aligned": true
+  },
+  {
+   "id": "T068",
+   "where": "section#the-table > p.more",
+   "hidden": false,
+   "en": "Reserve a table",
+   "it": "Prenotate un tavolo",
+   "aligned": true
+  },
+  {
+   "id": "T069",
+   "where": "section#the-table > h3.ledger-name",
+   "hidden": false,
+   "en": "La Bottega di Licia",
+   "it": "La Bottega di Licia",
+   "aligned": true
+  },
+  {
+   "id": "T070",
+   "where": "section#the-table > p.ledger-text",
+   "hidden": false,
+   "en": "La Bottega di Licia is the village’s historic bar and grocery. It serves boards of local cured meats and cheeses.",
+   "it": "La Bottega di Licia è lo storico bar e alimentari del paese. Serve taglieri di salumi e formaggi del posto.",
+   "aligned": true
+  },
+  {
+   "id": "T071",
+   "where": "section#the-table > p.more",
+   "hidden": false,
+   "en": "Read about the Bottega",
+   "it": "Di più sulla Bottega",
+   "aligned": true
+  },
+  {
+   "id": "T072",
+   "where": "section#the-table > h3.ledger-name",
+   "hidden": false,
+   "en": "The bar",
+   "it": "Il bar",
+   "aligned": true
+  },
+  {
+   "id": "T073",
+   "where": "section#the-table > p.ledger-text",
+   "hidden": false,
+   "en": "The bar is on the square. It has an interior of wood, felt and marble.",
+   "it": "Il bar è sulla piazza. Ha interni di legno, feltro e marmo.",
+   "aligned": true
+  },
+  {
+   "id": "T074",
+   "where": "section#the-table > p.more",
+   "hidden": false,
+   "en": "Read about the bar",
+   "it": "Di più sul bar",
+   "aligned": true
+  },
+  {
+   "id": "T075",
+   "where": "section#the-table > h3.ledger-name",
+   "hidden": false,
+   "en": "Amant",
+   "it": "Amant",
+   "aligned": true
+  },
+  {
+   "id": "T076",
+   "where": "section#the-table > p.ledger-text",
+   "hidden": false,
+   "en": "The house label is Amant: organic extra-virgin olive oil, and wines that Amant selects and bottles (a Brunello di Montalcino, a Rosso di Montalcino and a white).",
+   "it": "Amant è l’etichetta della casa: olio extravergine d’oliva biologico e vini che Amant seleziona e imbottiglia (un Brunello di Montalcino, un Rosso di Montalcino e un bianco).",
+   "aligned": true
+  },
+  {
+   "id": "T077",
+   "where": "section#the-table > p.more",
+   "hidden": false,
+   "en": "Buy the oil and the wines",
+   "it": "Acquistate l’olio e i vini",
+   "aligned": true
+  },
+  {
+   "id": "T078",
+   "where": "section#chiusure > p.label",
+   "hidden": false,
+   "en": "Chiusure",
+   "it": "Chiusure",
+   "aligned": true
+  },
+  {
+   "id": "T079",
+   "where": "section#chiusure > h2.title",
+   "hidden": false,
+   "en": "A village of about a hundred people, and an abbey next door.",
+   "it": "Un paese di circa cento abitanti e, accanto, un’abbazia.",
+   "aligned": true
+  },
+  {
+   "id": "T080",
+   "where": "section#chiusure > figcaption.caption",
+   "hidden": false,
+   "en": "Chiusure. Looking down between two brick walls to the small square and its well, rooftops and haze beyond. Photograph: Borgo Santo",
+   "it": "Chiusure. Tra due muri di mattoni lo sguardo scende alla piazzetta con il pozzo; oltre, i tetti e la foschia. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T081",
+   "where": "section#chiusure > h3.subtitle",
+   "hidden": false,
+   "en": "The village",
+   "it": "Il paese",
+   "aligned": true
+  },
+  {
+   "id": "T082",
+   "where": "section#chiusure > p.leaf-text",
+   "hidden": false,
+   "en": "Chiusure is a hamlet of Asciano, at 401 m on a ridge of the Crete Senesi. It has been on record since the eighth century, and about a hundred people live here.",
+   "it": "Chiusure è una frazione di Asciano, a 401 metri su un crinale delle Crete Senesi. È documentata dall’VIII secolo e oggi vi abitano circa cento persone.",
+   "aligned": true
+  },
+  {
+   "id": "T083",
+   "where": "section#chiusure > p.more",
+   "hidden": false,
+   "en": "Read about Chiusure",
+   "it": "Di più su Chiusure",
+   "aligned": true
+  },
+  {
+   "id": "T084",
+   "where": "section#chiusure > figcaption.caption",
+   "hidden": false,
+   "en": "Monte Oliveto Maggiore. The abbey among its cypresses in a fold of the hills, ridge after ridge behind it. Photograph: Alessandro Coyle",
+   "it": "Monte Oliveto Maggiore. L’abbazia tra i cipressi, in una piega delle colline; dietro, un crinale dopo l’altro. Fotografia: Alessandro Coyle",
+   "aligned": true
+  },
+  {
+   "id": "T085",
+   "where": "section#chiusure > h3.subtitle",
+   "hidden": false,
+   "en": "The abbey",
+   "it": "L’abbazia",
+   "aligned": true
+  },
+  {
+   "id": "T086",
+   "where": "section#chiusure > p.leaf-text",
+   "hidden": false,
+   "en": "The Abbey of Monte Oliveto Maggiore is 2.7 km away by road. Begun in 1313, it is still a working monastery. In its Great Cloister, more than thirty frescoes by Luca Signorelli and Sodoma tell the life of St Benedict. The abbey is open to visitors every day, and the monks sing Vespers at 18:30. Please check the time on the abbey’s own website before you go.",
+   "it": "L’abbazia di Monte Oliveto Maggiore è a 2,7 km di strada. Costruita a partire dal 1313, è ancora oggi un monastero attivo. Nel Chiostro Grande, più di trenta affreschi di Luca Signorelli e del Sodoma raccontano la vita di San Benedetto. È aperta ai visitatori tutti i giorni, e alle 18:30 i monaci cantano i Vespri: prima di andare, verificate l’orario sul sito dell’abbazia.",
+   "aligned": true
+  },
+  {
+   "id": "T087",
+   "where": "section#the-land > p.label",
+   "hidden": false,
+   "en": "The land",
+   "it": "La terra",
+   "aligned": true
+  },
+  {
+   "id": "T088",
+   "where": "section#the-land > h2.title",
+   "hidden": false,
+   "en": "The Crete Senesi are the bed of an ancient sea.",
+   "it": "Le Crete Senesi sono il fondo di un mare antico.",
+   "aligned": true
+  },
+  {
+   "id": "T089",
+   "where": "section#the-land > p.intro",
+   "hidden": false,
+   "en": "Chiusure stands on the clay, just north of the Val d’Orcia. Below the village the clay is eroded into badlands, the calanchi: grey slopes that fall away beneath fields and woods. The landscape around the village and the abbey next door is protected.",
+   "it": "Chiusure sorge sull’argilla, appena a nord della Val d’Orcia. Sotto il paese l’argilla, erosa, forma i calanchi: pendii grigi che scendono sotto i campi e i boschi. Il paesaggio intorno a Chiusure e alla vicina abbazia è tutelato.",
+   "aligned": true
+  },
+  {
+   "id": "T090",
+   "where": "section#the-land > figcaption.caption",
+   "hidden": false,
+   "en": "Crete Senesi. Riders on a white road through yellow broom in flower, the abbey among the trees behind. Photograph: Borgo Santo",
+   "it": "Crete Senesi. Cavalieri su una strada bianca tra le ginestre in fiore; dietro, l’abbazia tra gli alberi. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T091",
+   "where": "section#the-land > p.lnd-ghost",
+   "hidden": true,
+   "en": "le crete",
+   "it": "le crete",
+   "aligned": true
+  },
+  {
+   "id": "T092",
+   "where": "section#the-land > p.spread-text",
+   "hidden": false,
+   "en": "The village has an artichoke of its own: the carciofo di Chiusure, a local variety, which it celebrates with a four-day festival at the end of April.",
+   "it": "Il paese ha un carciofo tutto suo, il carciofo di Chiusure: una varietà locale a cui, a fine aprile, dedica una festa di quattro giorni.",
+   "aligned": true
+  },
+  {
+   "id": "T093",
+   "where": "section#the-land > p.spread-text",
+   "hidden": false,
+   "en": "San Giovanni d’Asso, about 6 km away, holds a white-truffle fair in November and has a truffle museum.",
+   "it": "San Giovanni d’Asso, a circa 6 km, ospita a novembre la mostra mercato del tartufo bianco e ha un museo del tartufo.",
+   "aligned": true
+  },
+  {
+   "id": "T094",
+   "where": "section#the-land > figcaption.caption",
+   "hidden": false,
+   "en": "Artichokes. Dark purple, laid by hand in a wicker basket in long grass. Photograph: Borgo Santo",
+   "it": "Carciofi. Viola scuro, posati a mano in un cesto di vimini nell’erba alta. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T095",
+   "where": "section#the-land > h3.subtitle",
+   "hidden": false,
+   "en": "Out on the land",
+   "it": "Fuori porta",
+   "aligned": true
+  },
+  {
+   "id": "T096",
+   "where": "section#the-land > p.arranged-intro",
+   "hidden": false,
+   "en": "Borgo Santo arranges these for its guests.",
+   "it": "Per i suoi ospiti Borgo Santo organizza:",
+   "aligned": true
+  },
+  {
+   "id": "T097",
+   "where": "section#the-land > li",
+   "hidden": false,
+   "en": "01Truffle hunting with local hunters and their dogs",
+   "it": "01La ricerca del tartufo con i tartufai del posto e i loro cani",
+   "aligned": true
+  },
+  {
+   "id": "T098",
+   "where": "section#the-land > li",
+   "hidden": false,
+   "en": "02A cooking class on fresh pasta and ragù with the house cook",
+   "it": "02Un corso di cucina su pasta fresca e ragù, con il cuoco di casa",
+   "aligned": true
+  },
+  {
+   "id": "T099",
+   "where": "section#the-land > li",
+   "hidden": false,
+   "en": "03Riding on the white roads of the Crete Senesi and the Val d’Orcia, for beginners and experienced riders",
+   "it": "03Passeggiate a cavallo sulle strade bianche delle Crete Senesi e della Val d’Orcia, per principianti e cavalieri esperti",
+   "aligned": true
+  },
+  {
+   "id": "T100",
+   "where": "section#the-land > li",
+   "hidden": false,
+   "en": "04Outings on e-bikes, with a guide on request",
+   "it": "04Uscite in e-bike, con una guida su richiesta",
+   "aligned": true
+  },
+  {
+   "id": "T101",
+   "where": "section#the-land > li",
+   "hidden": false,
+   "en": "05Wine tastings, in the house or on visits to estates in Montalcino and Chianti Classico",
+   "it": "05Degustazioni di vino, in casa o in visita a tenute di Montalcino e del Chianti Classico",
+   "aligned": true
+  },
+  {
+   "id": "T102",
+   "where": "section#the-land > li",
+   "hidden": false,
+   "en": "06Picnic baskets and boxes for walkers and cyclists",
+   "it": "06Cestini e box da picnic per chi cammina e chi pedala",
+   "aligned": true
+  },
+  {
+   "id": "T103",
+   "where": "section#the-land > li",
+   "hidden": false,
+   "en": "07A hot-air balloon flight",
+   "it": "07Un volo in mongolfiera",
+   "aligned": true
+  },
+  {
+   "id": "T104",
+   "where": "section#the-land > p.more",
+   "hidden": false,
+   "en": "Ask us by e-mail Read about each activity",
+   "it": "Chiedeteci per e-mail Di più su ciascuna attività",
+   "aligned": true
+  },
+  {
+   "id": "T105",
+   "where": "section#the-land > figcaption.caption",
+   "hidden": false,
+   "en": "Chiusure. Two cyclists ride out through the village gate. Photograph: Borgo Santo",
+   "it": "Chiusure. Due ciclisti escono dalla porta del paese. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T106",
+   "where": "section#getting-here > p.label",
+   "hidden": false,
+   "en": "Getting here",
+   "it": "Come arrivare",
+   "aligned": true
+  },
+  {
+   "id": "T107",
+   "where": "section#getting-here > h2.title",
+   "hidden": false,
+   "en": "A little under an hour from Siena by car.",
+   "it": "Da Siena, poco meno di un’ora in auto.",
+   "aligned": true
+  },
+  {
+   "id": "T108",
+   "where": "section#getting-here > address",
+   "hidden": false,
+   "en": "Borgo SantoVia Porta Senese 1653041 Chiusure, Asciano (SI)",
+   "it": "Borgo SantoVia Porta Senese 1653041 Chiusure, Asciano (SI)",
+   "aligned": true
+  },
+  {
+   "id": "T109",
+   "where": "section#getting-here > p.more",
+   "hidden": false,
+   "en": "Open in a map Read about where we are",
+   "it": "Aprite la mappa Di più su dove siamo",
+   "aligned": true
+  },
+  {
+   "id": "T110",
+   "where": "section#getting-here > dt",
+   "hidden": false,
+   "en": "Abbey of Monte Oliveto Maggiore",
+   "it": "Abbazia di Monte Oliveto Maggiore",
+   "aligned": true
+  },
+  {
+   "id": "T111",
+   "where": "section#getting-here > dd",
+   "hidden": false,
+   "en": "2.7 km by road",
+   "it": "2,7 km di strada",
+   "aligned": true
+  },
+  {
+   "id": "T112",
+   "where": "section#getting-here > dt",
+   "hidden": false,
+   "en": "San Giovanni d’Asso",
+   "it": "San Giovanni d’Asso",
+   "aligned": true
+  },
+  {
+   "id": "T113",
+   "where": "section#getting-here > dd",
+   "hidden": false,
+   "en": "about 6 km",
+   "it": "circa 6 km",
+   "aligned": true
+  },
+  {
+   "id": "T114",
+   "where": "section#getting-here > dt",
+   "hidden": false,
+   "en": "Montalcino",
+   "it": "Montalcino",
+   "aligned": true
+  },
+  {
+   "id": "T115",
+   "where": "section#getting-here > dd",
+   "hidden": false,
+   "en": "about 35 minutes by car",
+   "it": "circa 35 minuti in auto",
+   "aligned": true
+  },
+  {
+   "id": "T116",
+   "where": "section#getting-here > dt",
+   "hidden": false,
+   "en": "Siena",
+   "it": "Siena",
+   "aligned": true
+  },
+  {
+   "id": "T117",
+   "where": "section#getting-here > dd",
+   "hidden": false,
+   "en": "36 to 38 km by road",
+   "it": "da 36 a 38 km di strada",
+   "aligned": true
+  },
+  {
+   "id": "T118",
+   "where": "section#getting-here > figcaption.caption",
+   "hidden": false,
+   "en": "Chiusure from above. Terracotta roofs along a curved ridge, lanes and fields around. Photograph: Borgo Santo",
+   "it": "Chiusure dall’alto. Tetti di cotto lungo un crinale curvo, vicoli e campi intorno. Fotografia: Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T119",
+   "where": "section#reserve > h2.label",
+   "hidden": false,
+   "en": "Reserve",
+   "it": "Per prenotare",
+   "aligned": true
+  },
+  {
+   "id": "T120",
+   "where": "section#reserve > p.booking-note",
+   "hidden": false,
+   "en": "Choose your dates and a house online.",
+   "it": "Scegliete online le date e la casa.",
+   "aligned": true
+  },
+  {
+   "id": "T121",
+   "where": "section#reserve > li.booking-choice",
+   "hidden": false,
+   "en": "Reserve A house",
+   "it": "Prenotate Una casa",
+   "aligned": true
+  },
+  {
+   "id": "T122",
+   "where": "section#reserve > p.booking-note",
+   "hidden": false,
+   "en": "At Osteria Il Pozzo, on the main square.",
+   "it": "All’Osteria Il Pozzo, sulla piazza principale.",
+   "aligned": true
+  },
+  {
+   "id": "T123",
+   "where": "section#reserve > li.booking-choice",
+   "hidden": false,
+   "en": "Reserve A table",
+   "it": "Prenotate Un tavolo",
+   "aligned": true
+  },
+  {
+   "id": "T124",
+   "where": "section#reserve > p.booking-note",
+   "hidden": false,
+   "en": "info@borgosanto.com +39 0577 134 1121",
+   "it": "info@borgosanto.com +39 0577 134 1121",
+   "aligned": true
+  },
+  {
+   "id": "T125",
+   "where": "section#reserve > li.booking-choice",
+   "hidden": false,
+   "en": "Write to us",
+   "it": "Scriveteci",
+   "aligned": true
+  },
+  {
+   "id": "T126",
+   "where": "section#accessibility > h2.label",
+   "hidden": false,
+   "en": "Accessibility",
+   "it": "Accessibilità",
+   "aligned": true
+  },
+  {
+   "id": "T127",
+   "where": "section#accessibility > p.access-text",
+   "hidden": false,
+   "en": "Before you book, ask us about steps, doorways and bathrooms in the house you have in mind: we will tell you exactly.",
+   "it": "Prima di prenotare, chiedeteci di gradini, porte e bagni nella casa che avete in mente: vi diremo esattamente come sono.",
+   "aligned": true
+  },
+  {
+   "id": "T128",
+   "where": "section#accessibility > p.more",
+   "hidden": false,
+   "en": "info@borgosanto.com +39 0577 134 1121",
+   "it": "info@borgosanto.com +39 0577 134 1121",
+   "aligned": true
+  },
+  {
+   "id": "T129",
+   "where": "footer.site-footer > dt.label",
+   "hidden": false,
+   "en": "Photographs",
+   "it": "Fotografie",
+   "aligned": true
+  },
+  {
+   "id": "T130",
+   "where": "footer.site-footer > dd",
+   "hidden": false,
+   "en": "Borgo Santo",
+   "it": "Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T131",
+   "where": "footer.site-footer > dd",
+   "hidden": false,
+   "en": "Alessandro Coyle",
+   "it": "Alessandro Coyle",
+   "aligned": true
+  },
+  {
+   "id": "T132",
+   "where": "footer.site-footer > dt.label",
+   "hidden": false,
+   "en": "Film",
+   "it": "Film",
+   "aligned": true
+  },
+  {
+   "id": "T133",
+   "where": "footer.site-footer > dd",
+   "hidden": false,
+   "en": "Borgo Santo",
+   "it": "Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T134",
+   "where": "footer.site-footer > dt.label",
+   "hidden": false,
+   "en": "Typefaces",
+   "it": "Caratteri",
+   "aligned": true
+  },
+  {
+   "id": "T135",
+   "where": "footer.site-footer > dd",
+   "hidden": false,
+   "en": "Hanken Grotesk",
+   "it": "Hanken Grotesk",
+   "aligned": true
+  },
+  {
+   "id": "T136",
+   "where": "footer.site-footer > dd",
+   "hidden": false,
+   "en": "Instrument Serif",
+   "it": "Instrument Serif",
+   "aligned": true
+  },
+  {
+   "id": "T137",
+   "where": "footer.site-footer > dt.label",
+   "hidden": false,
+   "en": "Concept",
+   "it": "Concept",
+   "aligned": true
+  },
+  {
+   "id": "T138",
+   "where": "footer.site-footer > dd",
+   "hidden": false,
+   "en": "Bettina Ballin",
+   "it": "Bettina Ballin",
+   "aligned": true
+  },
+  {
+   "id": "T139",
+   "where": "footer.site-footer > dt.label",
+   "hidden": false,
+   "en": "Address",
+   "it": "Indirizzo",
+   "aligned": true
+  },
+  {
+   "id": "T140",
+   "where": "footer.site-footer > address",
+   "hidden": false,
+   "en": "Borgo SantoVia Porta Senese 1653041 Chiusure, Asciano (SI)",
+   "it": "Borgo SantoVia Porta Senese 1653041 Chiusure, Asciano (SI)",
+   "aligned": true
+  },
+  {
+   "id": "T141",
+   "where": "footer.site-footer > dt.label",
+   "hidden": false,
+   "en": "Contact",
+   "it": "Contatti",
+   "aligned": true
+  },
+  {
+   "id": "T142",
+   "where": "footer.site-footer > li",
+   "hidden": false,
+   "en": "+39 0577 134 1121",
+   "it": "+39 0577 134 1121",
+   "aligned": true
+  },
+  {
+   "id": "T143",
+   "where": "footer.site-footer > li",
+   "hidden": false,
+   "en": "info@borgosanto.com",
+   "it": "info@borgosanto.com",
+   "aligned": true
+  },
+  {
+   "id": "T144",
+   "where": "footer.site-footer > dt.label",
+   "hidden": false,
+   "en": "Company",
+   "it": "Società",
+   "aligned": true
+  },
+  {
+   "id": "T145",
+   "where": "footer.site-footer > dd",
+   "hidden": false,
+   "en": "ELLE OPERATIONS S.R.L.P.IVA 02431660972CIN: to be supplied by Borgo Santo",
+   "it": "ELLE OPERATIONS S.R.L.P.IVA 02431660972CIN: da indicare a cura di Borgo Santo",
+   "aligned": true
+  },
+  {
+   "id": "T146",
+   "where": "footer.site-footer > p",
+   "hidden": false,
+   "en": "Accessibility",
+   "it": "Accessibilità",
+   "aligned": true
+  },
+  {
+   "id": "T147",
+   "where": "footer.site-footer > p",
+   "hidden": false,
+   "en": "Photographs: Borgo Santo, from the current website, shown here for a private concept study.",
+   "it": "Fotografie: Borgo Santo, dal sito attuale, mostrate qui per uno studio di concept privato.",
+   "aligned": true
+  },
+  {
+   "id": "T148",
+   "where": " > body",
+   "hidden": false,
+   "en": "Skip to the main content",
+   "it": "Vai al contenuto principale",
+   "aligned": true
+  }
+ ],
+ "attributes": [
+  {
+   "id": "A001",
+   "kind": "meta description",
+   "where": "head",
+   "en": "Borgo Santo is an albergo diffuso in Chiusure, in the Crete Senesi south-east of Siena: twelve houses in a Tuscan hamlet, two restaurants and a bar.",
+   "it": "Borgo Santo è un albergo diffuso a Chiusure, nelle Crete Senesi a sud-est di Siena: dodici case in un paese toscano, due ristoranti e un bar."
+  },
+  {
+   "id": "A002",
+   "kind": "aria-label",
+   "where": " > body",
+   "en": "About this page",
+   "it": "Informazioni su questa pagina"
+  },
+  {
+   "id": "A003",
+   "kind": "alt",
+   "where": "header.site-header > a.brand",
+   "en": "Borgo Santo",
+   "it": "Borgo Santo"
+  },
+  {
+   "id": "A004",
+   "kind": "aria-label",
+   "where": "header.site-header > div.wrap",
+   "en": "Main",
+   "it": "Navigazione principale"
+  },
+  {
+   "id": "A005",
+   "kind": "aria-label",
+   "where": "header.site-header > div.wrap",
+   "en": "Language",
+   "it": "Lingua"
+  },
+  {
+   "id": "A006",
+   "kind": "aria-label",
+   "where": "nav.lang > li",
+   "en": "English",
+   "it": "English"
+  },
+  {
+   "id": "A007",
+   "kind": "title",
+   "where": "nav.lang > a",
+   "en": "English",
+   "it": "English"
+  },
+  {
+   "id": "A008",
+   "kind": "aria-label",
+   "where": "nav.lang > li",
+   "en": "Italiano",
+   "it": "Italiano"
+  },
+  {
+   "id": "A009",
+   "kind": "title",
+   "where": "nav.lang > a",
+   "en": "Italiano",
+   "it": "Italiano"
+  },
+  {
+   "id": "A010",
+   "kind": "aria-label",
+   "where": "section.hero > div.film-controls",
+   "en": "Pause the film",
+   "it": "Metti in pausa il film"
+  },
+  {
+   "id": "A011",
+   "kind": "alt",
+   "where": "section.hero > div.film-stage",
+   "en": "Grey clay badlands fall away below green fields and woods in low sun.",
+   "it": "Calanchi di argilla grigia scendono sotto campi verdi e boschi, con il sole basso."
+  },
+  {
+   "id": "A012",
+   "kind": "alt",
+   "where": "template.film-reel > template.film-reel",
+   "en": "Seen from the air, the pool lies on its terrace among olive trees, with purple flowers along the wall above it and the brick houses and church of the village higher up.",
+   "it": "Vista dall’alto, la piscina sul suo terrazzo tra gli ulivi, con fiori viola lungo il muro sopra e, più in alto, le case di mattoni e la chiesa del paese."
+  },
+  {
+   "id": "A013",
+   "kind": "alt",
+   "where": "template.film-reel > template.film-reel",
+   "en": "Two people walk along a stone-paved lane with the sun behind them, one in a white lace dress carrying a black bag and a striped hat.",
+   "it": "Due persone camminano in un vicolo lastricato con il sole alle spalle; una, in abito bianco di pizzo, porta una borsa nera e un cappello a righe."
+  },
+  {
+   "id": "A014",
+   "kind": "alt",
+   "where": "template.film-reel > template.film-reel",
+   "en": "Two pairs of hands knead balls of dough on a marble table, with eggs, flour and peppers in front.",
+   "it": "Due paia di mani lavorano due panetti d’impasto su un tavolo di marmo; davanti, uova, farina e peperoni."
+  },
+  {
+   "id": "A015",
+   "kind": "alt",
+   "where": "template.film-reel > template.film-reel",
+   "en": "The red-brick abbey and its tower stand among cypresses, with ridge after ridge of hills behind them.",
+   "it": "L’abbazia di mattoni rossi e la sua torre tra i cipressi; dietro, un crinale dopo l’altro."
+  },
+  {
+   "id": "A016",
+   "kind": "aria-label",
+   "where": "section.hero > figcaption.caption",
+   "en": "Pause the photographs",
+   "it": "Metti in pausa la sequenza di fotografie"
+  },
+  {
+   "id": "A017",
+   "kind": "aria-label",
+   "where": "section.hero > section.hero",
+   "en": "Pause the film",
+   "it": "Metti in pausa il film"
+  },
+  {
+   "id": "A018",
+   "kind": "alt",
+   "where": "section#the-houses > div.plate-frame",
+   "en": "In Patrizia, dark beams run above a patterned tile floor, teal armchairs and arched windows, with the kitchen beyond.",
+   "it": "Nella casa Patrizia le travi scure sovrastano un pavimento di piastrelle decorate, poltrone color petrolio e finestre ad arco; oltre, la cucina."
+  },
+  {
+   "id": "A019",
+   "kind": "alt",
+   "where": "section#the-houses > div.plate-frame",
+   "en": "In Caterina, a fire burns in the fireplace beside two pale armchairs, with a white kitchen and a dining table beyond.",
+   "it": "Nella casa Caterina il fuoco arde nel camino, accanto a due poltrone chiare; oltre, una cucina bianca e il tavolo da pranzo."
+  },
+  {
+   "id": "A020",
+   "kind": "alt",
+   "where": "section#the-pool > div.plate-frame",
+   "en": "At the edge of the pool the water lies still among olive trees, with a cypress and hills in haze beyond.",
+   "it": "Sul bordo della piscina l’acqua è ferma tra gli ulivi; oltre, un cipresso e le colline che sfumano nella foschia."
+  },
+  {
+   "id": "A021",
+   "kind": "alt",
+   "where": "section#the-table > div.plate-frame",
+   "en": "At midday the terrace of Osteria Il Pozzo sits under a parasol on the square, opposite a brick house with green shutters.",
+   "it": "A mezzogiorno il dehors dell’Osteria Il Pozzo è sotto un ombrellone, in piazza, davanti a una casa di mattoni con le persiane verdi."
+  },
+  {
+   "id": "A022",
+   "kind": "alt",
+   "where": "section#the-table > div.plate-frame",
+   "en": "In the bar, a lit wall of wine bottles stands behind two green marble tables.",
+   "it": "Nel bar, una parete illuminata di bottiglie di vino fa da sfondo a due tavoli di marmo verde."
+  },
+  {
+   "id": "A023",
+   "kind": "alt",
+   "where": "section#chiusure > div.dusk-drift",
+   "en": "Between two brick walls the view runs down to the small square and its well, with rooftops and haze beyond.",
+   "it": "Tra due muri di mattoni la vista scende alla piazzetta con il pozzo; più in là, i tetti e la foschia."
+  },
+  {
+   "id": "A024",
+   "kind": "alt",
+   "where": "section#chiusure > div.plate-frame",
+   "en": "The red-brick Abbey of Monte Oliveto Maggiore stands among cypresses in a fold of the hills, with ridge after ridge behind it in evening light.",
+   "it": "L’abbazia di Monte Oliveto Maggiore, in mattoni rossi, sorge tra i cipressi in una piega delle colline; dietro, un crinale dopo l’altro nella luce della sera."
+  },
+  {
+   "id": "A025",
+   "kind": "alt",
+   "where": "section#the-land > div.plate-frame",
+   "en": "Riders on horseback follow a white road through yellow broom in flower, with the abbey among trees behind them.",
+   "it": "Cavalieri percorrono una strada bianca tra le ginestre gialle in fiore, con l’abbazia tra gli alberi alle loro spalle."
+  },
+  {
+   "id": "A026",
+   "kind": "alt",
+   "where": "section#the-land > div.plate-frame",
+   "en": "A hand lays dark purple artichokes in a wicker basket that stands in long grass.",
+   "it": "Una mano posa carciofi viola scuro in un cesto di vimini, nell’erba alta."
+  },
+  {
+   "id": "A027",
+   "kind": "alt",
+   "where": "section#the-land > div.plate-frame",
+   "en": "Two cyclists ride out of the village through its gate.",
+   "it": "Due ciclisti escono pedalando dalla porta del paese."
+  },
+  {
+   "id": "A028",
+   "kind": "alt",
+   "where": "section#getting-here > div.plate-frame",
+   "en": "Seen straight from above, the terracotta roofs of the hamlet follow a curved ridge, with lanes between them and fields all around.",
+   "it": "Visti dall’alto, i tetti di cotto del paese seguono un crinale curvo, con i vicoli tra le case e i campi tutto intorno."
+  },
+  {
+   "id": "A029",
+   "kind": "aria-label",
+   "where": "footer.site-footer > div.wrap",
+   "en": "Credits",
+   "it": "Titoli di coda"
+  },
+  {
+   "id": "A030",
+   "kind": "title",
+   "where": "footer.site-footer > dd",
+   "en": "Partita IVA, the Italian VAT number",
+   "it": "Partita IVA"
+  }
+ ]
+}
