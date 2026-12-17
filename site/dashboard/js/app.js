@@ -1,9 +1,12 @@
 /**
  * @file Browser glue: loads the data, calls buildView, renders, and wires the building detail,
- * the evidence and the chart tooltips. All markup comes from render.js; this file prints no figure.
+ * the evidence, the chart tooltips, and (through disclose.js) the info boxes, the key to the symbols
+ * and the dropdowns. All markup comes from render.js; this file prints no figure.
  */
 import { buildView } from "./model.js";
 import { createScreen } from "./render.js";
+import { glyph } from "./icons.js";
+import { initDisclosure } from "./disclose.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const main = $("#main");
@@ -47,6 +50,16 @@ const redraw = () => {
 
 const openers = new Map();
 
+/** Whether a popover is showing (with or without native popover support). */
+const boxShown = (box) => {
+  if (box.hidden) return false;
+  try {
+    return box.matches(":popover-open");
+  } catch {
+    return true;
+  }
+};
+
 function open(dialog, html, opener) {
   hideTip();
   const body = $(".dlg__body", dialog);
@@ -64,8 +77,12 @@ function open(dialog, html, opener) {
 for (const dialog of [detail, evidence]) {
   dialog.addEventListener("close", () => {
     hideTip();
-    const back = openers.get(dialog);
+    let back = openers.get(dialog);
     openers.delete(dialog);
+    // Opened from a figure inside an info box: the box closed when the dialog opened, so the
+    // focus goes back to the button of that box.
+    const box = back && back.closest && back.closest("[popover]");
+    if (box && !boxShown(box)) back = document.querySelector(`[popovertarget="${box.id}"]`) || back;
     if (back && back.isConnected) back.focus();
   });
   // A press on the backdrop (outside the body) closes the dialog.
@@ -95,6 +112,12 @@ document.addEventListener("click", (e) => {
     openBuilding(b.dataset.building, b);
     return;
   }
+  // A link to a dropdown on the page opens it (the header's alerts line).
+  const jump = e.target.closest('a[href^="#"]');
+  if (jump) {
+    const target = document.getElementById(jump.getAttribute("href").slice(1));
+    if (target && target.tagName === "DETAILS") target.open = true;
+  }
   const close = e.target.closest("[data-close]");
   if (close) {
     close.closest("dialog").close();
@@ -103,7 +126,7 @@ document.addEventListener("click", (e) => {
   // A press anywhere else on a row that stands for a building opens it too (mouse convenience;
   // the keyboard uses the name button of the row).
   const row = e.target.closest("[data-row-building]");
-  if (row && !e.target.closest("button, a, summary, details")) openBuilding(row.dataset.rowBuilding, $("[data-building]", row));
+  if (row && !e.target.closest("button, a, summary, details, .ib, [popover]")) openBuilding(row.dataset.rowBuilding, $("[data-building]", row));
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -170,6 +193,12 @@ async function start() {
     $("[data-slot=asof]").textContent = top.asof;
     main.innerHTML = screen.page();
     foot.innerHTML = screen.footer();
+    document.body.insertAdjacentHTML("beforeend", screen.key());
+    const keyOpen = $("[data-slot=key]");
+    if (keyOpen) {
+      keyOpen.insertAdjacentHTML("afterbegin", glyph("key"));
+      keyOpen.hidden = false;
+    }
   } catch (err) {
     fail("The portfolio data was loaded but could not be read, so the dashboard cannot be drawn.");
     return;
@@ -179,4 +208,5 @@ async function start() {
   new ResizeObserver(redraw).observe(document.documentElement);
 }
 
+initDisclosure();
 start();

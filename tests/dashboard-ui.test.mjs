@@ -2,8 +2,9 @@
  * The dashboard screen prints only what the model computes.
  *
  * 1. index.html carries no figure: its text holds no digit at all (everything is drawn by JavaScript).
- * 2. The screen's JavaScript carries no figure: no string or template literal of app.js, render.js
- *    or charts.js holds a digit outside markup, or in an attribute that is shown or read out.
+ * 2. The screen's JavaScript carries no figure: no string or template literal of app.js, render.js,
+ *    charts.js, icons.js or disclose.js holds a digit outside markup, or in an attribute that is
+ *    shown or read out.
  * 3. Every number the screen prints traces to the model: the whole screen is rendered in node (page,
  *    footer, every building detail, every evidence, every chart at two widths) and each digit of the
  *    visible text, tooltips and accessible names must sit inside a value of the view or of a source
@@ -17,6 +18,13 @@
  * 6. Every figure of a building is printed for that building, under a readable name, in the format
  *    of its kind; every figure of a decision under the name of its building.
  * 7. Every table carries a caption and header cells, so that a screen reader can name and read it.
+ * 8. Type that can be read at arm's length: no font size under 13 px in the style sheet, and 13 px
+ *    only for labels in capitals; the screen's JavaScript sets no font size of its own.
+ * 9. Every symbol the screen prints has an accessible name: the word it replaces, next to it as
+ *    visually hidden text (a status symbol's word is a status the model produces), or the name of
+ *    the button it sits in. The key to the symbols lists every symbol the screen uses.
+ * 10. Every info button has a name and opens a box with text in the same part of the screen;
+ *    every dropdown has a summary with words.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -24,13 +32,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildView, format, classify, addDays } from "../site/dashboard/js/model.js";
-import { createScreen, indexRecords, STATUS_WORDS } from "../site/dashboard/js/render.js";
+import { createScreen, indexRecords, STATUS_WORDS, esc } from "../site/dashboard/js/render.js";
+import { ICONS, STATUS_ICONS, iconName } from "../site/dashboard/js/icons.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DASH = path.join(ROOT, "site", "dashboard");
 const read = (p) => fs.readFileSync(path.join(DASH, p), "utf8");
 const DATA = JSON.parse(read("data/portfolio.json"));
-const SCREEN_JS = ["js/app.js", "js/render.js", "js/charts.js"];
+const SCREEN_JS = ["js/app.js", "js/render.js", "js/charts.js", "js/icons.js", "js/disclose.js"];
 const DIGIT = /[0-9]/;
 
 const decode = (s) => s.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
@@ -95,7 +104,9 @@ function renderAll(data) {
   for (const b of view.buildings) parts.push(screen.building(b.id));
   for (let i = 0; i < screen.figures.length; i++) parts.push(screen.evidence(i));
   for (let i = 0; i < screen.chartCount; i++) parts.push(screen.chart(i, 720), screen.chart(i, 320));
-  return { view, screen, html: parts.join("\n") };
+  const key = screen.key();
+  parts.push(key);
+  return { view, screen, html: parts.join("\n"), parts, key };
 }
 
 /**
@@ -341,5 +352,164 @@ test("every table carries a caption and header cells", () => {
   for (const t of tables) {
     assert.match(t, /^\s*<caption\b[^>]*>[^<]*[A-Za-z][^<]*<\/caption>/, `table without a caption: ${t.slice(0, 80)}`);
     assert.match(t, /<th\b/, `table without header cells: ${t.slice(0, 80)}`);
+  }
+});
+
+/** Every status string the view carries (gates, commercial items, permits, orders). */
+function viewStatuses(view) {
+  const statuses = new Set();
+  const walk = (x) => {
+    if (Array.isArray(x)) x.forEach(walk);
+    else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) (k === "status" && typeof v === "string" ? statuses.add(v) : walk(v));
+  };
+  walk(view);
+  return statuses;
+}
+
+test("no text is set under 13 px, and 13 px only for labels in capitals", () => {
+  const css = read("css/style.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const vars = {};
+  for (const m of css.matchAll(/(--fs-[a-z-]+)\s*:\s*([0-9.]+)px/g)) vars[m[1]] = Math.min(vars[m[1]] ?? Infinity, Number(m[2]));
+  assert.ok(Object.keys(vars).length >= 8, "the type scale is set as custom properties");
+  const size = (v) => {
+    const m = v.match(/var\((--fs-[a-z-]+)\)/);
+    if (m) return vars[m[1]];
+    const p = v.match(/([0-9.]+)px/);
+    if (p) return Number(p[1]);
+    // A relative size would escape this check: the type scale is set in px only.
+    assert.ok(!/\d(?:em|rem|%|vw|vh)\b|\d(?:em|rem|%)|\b(?:smaller|larger|x-small|small|medium)\b/.test(v), `a font size outside the px type scale: ${v}`);
+    return null;
+  };
+  let checked = 0;
+  for (const [, sel, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    for (const d of body.matchAll(/(?:^|;)\s*font(?:-size)?\s*:\s*([^;]+)/g)) {
+      const px = size(d[1]);
+      if (px === null || px === undefined) continue;
+      checked += 1;
+      assert.ok(px >= 13, `${sel.trim()}: ${px} px`);
+      if (px < 14) assert.match(body, /text-transform:\s*uppercase/, `${sel.trim()}: ${px} px is allowed only for labels in capitals`);
+    }
+  }
+  assert.ok(checked > 60, `only ${checked} font sizes found`);
+  for (const file of SCREEN_JS) assert.ok(!/font-size|style="font/.test(read(file)), `${file} sets a font size`);
+  assert.ok(!/font-size/.test(read("index.html")), "index.html sets a font size");
+});
+
+test("every symbol has an accessible name, and a status symbol's name is a status word of the model", () => {
+  const { view, html } = renderAll(DATA);
+  const statuses = viewStatuses(view);
+  const svgs = html.match(/<svg class="ic [^"]*"[^>]*>/g) || [];
+  assert.ok(svgs.length > 60, `only ${svgs.length} symbols`);
+  for (const t of svgs) {
+    assert.match(t, /aria-hidden="true"/, t);
+    assert.match(t, /focusable="false"/, t);
+    assert.ok(ICONS[t.match(/ic--([a-z-]+)/)[1]], t);
+  }
+  const SVG = '<svg class="ic ic--([a-z-]+)[^"]*"[^>]*>[\\s\\S]*?<\\/svg>';
+  let signs = 0;
+  // A sign: the drawing and the word it replaces, visually hidden, inside one span.
+  let rest = html.replace(new RegExp(`<span class="sg sg--([a-z-]+)[^"]*" data-sign="([a-z-]+)">${SVG}<span class="([^"]*)"[^>]*>([^<]*)</span></span>`, "g"), (m, cls, data, drawn, wordCls, word) => {
+    signs += 1;
+    assert.equal(cls, data, m);
+    assert.equal(drawn, data, m);
+    assert.ok(word.trim().length > 0, `a symbol without its word: ${m.slice(0, 120)}`);
+    if (ICONS[data].group === "alerts") {
+      assert.match(wordCls, /^status status--/, m.slice(0, 120));
+      assert.equal(word, STATUS_WORDS[data]);
+    } else if (ICONS[data].group === "states") {
+      assert.ok(statuses.has(word), `"${word}" is not a status of the view`);
+      assert.equal(iconName(word), data);
+    }
+    return "";
+  });
+  assert.ok(signs > 50, `only ${signs} signs`);
+  // A drawing inside a button that has a name of its own.
+  rest = rest.replace(/<button\b[^>]*aria-label="[^"]*[A-Za-z][^"]*"[^>]*>\s*<svg class="ic [\s\S]*?<\/svg>\s*<\/button>/g, "");
+  // A drawing beside a visible word (legends, the key, the key buttons): a span that hides its
+  // word (sr-only, the hidden word of a sign, aria-hidden) does not count as visible.
+  rest = rest.replace(new RegExp(`${SVG}(?=\\s*(?:<span(?![^>]*(?:sr-only|sg__w|aria-hidden))[^>]*>)?\\s*[A-Za-z])`, "g"), "");
+  // The chevron of a dropdown: its summary names it (checked below).
+  rest = rest.replace(/<svg class="ic ic--chevron dd__chev"[^>]*>[\s\S]*?<\/svg>(?=<\/summary>)/g, "");
+  const left = rest.match(/<svg class="ic [^>]*>/g) || [];
+  assert.deepEqual(left, [], "symbols without an accessible name");
+  // Only the status symbols stand for a status word.
+  for (const n of STATUS_ICONS) assert.ok(["alerts", "states"].includes(ICONS[n].group));
+  for (const [k, w] of Object.entries(STATUS_WORDS)) assert.equal(ICONS[k].word, w, `the key names ${k} as the screen does`);
+});
+
+test("the key lists every symbol the screen uses, and the top bar opens it", () => {
+  const { parts, key } = renderAll(DATA);
+  const listed = new Set([...key.matchAll(/data-key="([a-z-]+)"/g)].map((m) => m[1]));
+  const used = new Set(parts.filter((p) => p !== key).flatMap((p) => [...p.matchAll(/class="ic ic--([a-z-]+)/g)].map((m) => m[1])));
+  assert.ok(used.size >= 3);
+  for (const n of used) assert.ok(listed.has(n), `the key does not explain the symbol ${n}`);
+  for (const [n, ic] of Object.entries(ICONS)) {
+    assert.ok(ic.word && ic.explain && ic.group, n);
+    assert.ok(listed.has(n), `the key does not list ${n}`);
+  }
+  assert.match(key, /id="key" popover/);
+  assert.match(read("index.html"), /<button[^>]*popovertarget="key"[^>]*>[\s\S]*?Key to the symbols/);
+});
+
+test("every info button has a name and opens a box with text in the same part of the screen; every dropdown has words", () => {
+  const { parts, key, html } = renderAll(DATA);
+  // The ids of the boxes are unique across everything the screen draws (dialog titles repeat, one dialog at a time).
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).filter((id) => id.startsWith("ib-") || id.startsWith("key"));
+  assert.equal(new Set(ids).size, ids.length, "box ids are unique across the screen");
+  let infos = 0;
+  for (const part of parts) {
+    const labels = [];
+    for (const [tag, target] of part.matchAll(/<button\b[^>]*popovertarget="([^"]+)"[^>]*>/g)) {
+      if (target === "key") {
+        assert.match(key, /id="key"/);
+        continue;
+      }
+      infos += 1;
+      assert.match(tag, /class="ib__btn"/, tag);
+      // A plain info button is "About: <topic>"; a code head (G1) is "<code>, what it means".
+      const name = (tag.match(/aria-label="([^"]*)"/) || [])[1] || "";
+      assert.match(name, /^About: [A-Za-z]|^[A-Z][A-Za-z0-9]*, what it means$/, tag);
+      assert.ok(!/^About: (this|info|more|here)$/i.test(name), `an info button without a topic: ${name}`);
+      labels.push(name);
+      const box = part.match(new RegExp(`<span class="ib__box" id="${target}" popover role="note">([\\s\\S]*?)</span></span>`));
+      assert.ok(box, `the box ${target} is not in the same part`);
+      assert.ok(/[A-Za-z]/.test(decode(box[1].replace(/<[^>]*>/g, " "))), `the box ${target} is empty`);
+    }
+    assert.equal(new Set(labels).size, labels.length, `two info buttons share a name: ${labels.filter((l, i) => labels.indexOf(l) !== i).join(", ")}`);
+    for (const [, inner] of part.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/g)) assert.ok(/[A-Za-z]/.test(inner.replace(/<[^>]*>/g, " ")), `a dropdown without words: ${inner.slice(0, 80)}`);
+  }
+  assert.ok(infos > 0, "the screen has info boxes");
+});
+
+test("the reference material sits behind plain names, and the readiness matrix speaks in state symbols", () => {
+  const { view, screen } = renderAll(DATA);
+  const foot = screen.footer();
+  // The foot: what the data is stays open; the reference material is five closed dropdowns.
+  assert.ok(foot.includes("Made-up data") && foot.includes(view.frame.disclaimer));
+  const titles = [...foot.matchAll(/<details class="dd"( open)?><summary class="dd__sum"><span class="dd__t">([^<]*)<\/span>/g)];
+  assert.deepEqual(titles.map((m) => m[2]), ["Not evaluated", "Glossary", "Rules and their basis", "Thresholds", "Assumptions"]);
+  assert.ok(titles.every((m) => !m[1]), "the reference dropdowns start closed");
+  // Nothing of the reference is lost behind them.
+  for (const r of view.rules) assert.ok(foot.includes(esc(r.basis)), r.id);
+  for (const a of view.assumptions) assert.ok(foot.includes(esc(a.text)), a.id);
+  // Every cell of the matrix carries the state symbol with the model's word; the code heads open their meaning.
+  const page = screen.page();
+  const m = page.slice(page.indexOf('class="block matrix"'), page.indexOf('class="block opp"') > 0 ? page.indexOf('class="block opp"') : undefined);
+  const cells = view.readinessMatrix.reduce((n, r) => n + r.gates.length + r.commercialItems.length, 0);
+  assert.equal((m.match(/<td class="cell cell--[a-z-]+" data-tip="[^"]*"><span class="sg sg--/g) || []).length, cells);
+  assert.ok(!/class="sym"/.test(page), "the old CSS squares are gone");
+  for (const d of [...(DATA.meta.gateDefinitions || []), ...(DATA.meta.commercialItemDefinitions || [])]) assert.ok(m.includes(`aria-label="${d.code}, what it means"`), d.code);
+});
+
+test("a building's detail keeps the statutory term of each of its permits, with its unit, also before the clock runs", () => {
+  const { view, screen } = renderAll(DATA);
+  const withTerm = view.permits.filter((p) => typeof p.statutoryDays === "number");
+  assert.ok(withTerm.length > 0);
+  for (const p of withTerm) {
+    const d = screen.building(p.buildingId);
+    const li = d.split("<li>").find((x) => x.includes(`<span class="pid">${esc(p.id)}</span>`));
+    assert.ok(li, `${p.id} is not in the detail of ${p.buildingId}`);
+    const text = decode(li.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
+    assert.match(text, new RegExp(`statutory term ${format.count(p.statutoryDays)} days`), `${p.id}: ${text}`);
   }
 });

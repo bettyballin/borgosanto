@@ -722,6 +722,20 @@ test("English and Italian have the same ids, data attributes, pictures and link 
   assert.deepEqual(larger(IT), larger(EN), "larger sources for the film layer");
 });
 
+test("each of the twelve house names carries its own photograph for the print beside the pointer", () => {
+  for (const p of [EN, IT]) {
+    const rows = [...p.source.matchAll(/<li\b([^>]*)>\s*<a\b[^>]*href="https:\/\/www\.borgosanto\.com\/[^"]*\/([a-z]+)"/g)]
+      .filter((m) => /^(beatrice|caterina|diana|eleonora|franca|gina|isabella|jenner|luna|maria|ortensia|patrizia)$/.test(m[2]));
+    assert.equal(rows.length, 12, `${p.file}: twelve house rows`);
+    const prints = rows.map((m) => (/\sdata-print="([^"]+)"/.exec(m[1]) || [])[1]);
+    for (const [i, path] of prints.entries()) {
+      assert.match(path || "", /^\/storage\/1447\/(top|gallery)\/[\w.-]+\.jpg$/, `${p.file}: ${rows[i][2]} names a photograph on the hotel's server`);
+      assert.match(rows[i][1], /\sdata-print-at="\d+% \d+%"/, `${p.file}: ${rows[i][2]} says which part the mat shows`);
+    }
+    assert.equal(new Set(prints).size, 12, `${p.file}: twelve different photographs`);
+  }
+});
+
 test("every data attribute of the markup is read by the page's scripts or style sheets", () => {
   const code = [CSS, FILM_CSS, MAIN_JS, FILM_JS].join("\n");
   const names = new Set(HOME.flatMap((p) => [...p.source.matchAll(/\s(data-[a-z-]+)(?=[\s=>])/g)].map((m) => m[1])));
@@ -756,5 +770,24 @@ test("the page names no host except the hotel's own (and the map a visitor may o
     const named = [...src.replace(/xmlns='http:\/\/www\.w3\.org\/2000\/svg'/g, "").matchAll(/(?:https?:)?\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)].map((m) => m[1].toLowerCase());
     for (const h of named) assert.ok(LOADED_FROM.includes(h), `${file}: names ${h}`);
     assert.doesNotMatch(src, /@import|\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource/, `${file}: asks no server`);
+  }
+});
+
+test("the larger sources of the film layer continue the picture's own srcset and never ask past the original", () => {
+  for (const p of HOME) {
+    for (const img of tags(p.source, "img").filter((t) => attr(t, "data-panel-srcset"))) {
+      const widths = (s) => s.trim().split(/,\s+/).map((c) => c.trim().split(/\s+/)).map(([url, w]) => ({ url, w: parseInt(w, 10) }));
+      const own = widths(attr(img, "srcset"));
+      const more = widths(attr(img, "data-panel-srcset"));
+      const file = (u) => u.replace(/^.*\/storage\//, "");
+      const max = Math.max(...own.map((c) => c.w));
+      for (const c of more) {
+        assert.equal(file(c.url), file(own[0].url), `${p.file}: the same photograph`);
+        assert.equal(Number((/w=(\d+)/.exec(c.url) || [])[1]), c.w, `${p.file}: asks the width it names`);
+        assert.ok(c.w > max, `${p.file}: ${c.w}w is larger than the srcset's ${max}w`);
+        const orig = Number((/\/(\d{3,4})-?[^/]*$/.exec(c.url) || [])[1] || Infinity);
+        assert.ok(c.w <= orig, `${p.file}: ${file(c.url)} not asked wider than its ${orig} px original`);
+      }
+    }
   }
 });

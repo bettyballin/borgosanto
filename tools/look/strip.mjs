@@ -1,6 +1,6 @@
 // Targeted strip: node strip.mjs <size> <path> <outdir>  — calm scroll, frames at chosen places
 import { launch, sleep } from './cdp.mjs';
-const [size = 'desktop', path = '/site/home-film/', out = 'strip'] = process.argv.slice(2);
+const [size = 'desktop', path = '/site/home/', out = 'strip'] = process.argv.slice(2);
 const b = await launch();
 const p = await b.page({ size });
 await p.goto(path);

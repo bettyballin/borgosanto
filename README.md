@@ -3,8 +3,10 @@
 Work sample for the **Digital Marketing, Technology & AI Specialist** application at Borgo Santo,
 an albergo diffuso in Chiusure (Asciano, Siena). Current site: <https://www.borgosanto.com>
 
-**Status:** the home page (direction A, English and Italian) and the brand notes are built in `site/home/`
-and checked. The dashboard is built in `site/dashboard/` and checked; the 90-day page is in `print/90-days/` (HTML and a one-page PDF) and checked. Nothing is published.
+**Status:** the home page (direction A, English and Italian) exists in two versions: as a slow film in `site/home/`
+and standing still in `site/home-still/`. The brand notes are `site/home/brand.html`. The dashboard is in `site/dashboard/`,
+the 90-day page in `print/90-days/` (HTML and a one-page PDF). All are checked. The front page `index.html` links to these five.
+Published with GitHub Pages; only the front page, `site/` and `print/90-days/` are served (see `_config.yml`).
 
 ## The brief
 
@@ -35,18 +37,24 @@ developing over time a second hotel, villas and new restaurants. On one page, te
 
 | Path | What it is |
 |---|---|
-| `site/` | The only folder that goes online: home page, brand notes, dashboard. |
-| `site/home/` | The concept home page: `index.html` (English), `it.html` (Italian), `brand.html` (brand notes), `css/style.css`, `js/main.js` (the reservation chooser: Escape and a click outside close it) and `js/motion.js` (the opening film, the panels and the entrances; the page is complete without it), fonts hosted with the site (SIL Open Font License, licences in `fonts/`). |
-| `site/dashboard/` | The dashboard: `index.html`, `about.html` (how it was made), `css/style.css`, `js/app.js` (loads and draws), `js/render.js` and `js/charts.js` (pure, tested in node). |
+| `index.html` | The front page of the work sample: five links (the home page as a film and standing still, the brand notes, the dashboard, the 90-day page). |
+| `site/` | The pages that go online: home page (two versions), brand notes, dashboard. |
+| `site/home/` | The concept home page: `index.html` (English), `it.html` (Italian), `brand.html` (brand notes, half a page), `css/style.css` and `js/main.js` (the page as it stands still; the reservation chooser), `css/film.css` and `js/film.js` (the page as a slow film: the opening, the scenes, the prints beside the house names, the cursor ring; the page is complete without them), fonts hosted with the site (SIL Open Font License, licences in `fonts/`). The hotel's film and photographs are linked from the hotel's own server, never copied. |
+| `site/home-still/` | The home page standing still: the calm version from before the film (`js/motion.js` holds its light entrances). Its brand link leads to `site/home/brand.html`. |
+| `site/dashboard/` | The dashboard: `index.html`, `about.html` (how it was made), `css/style.css`, `js/app.js` (loads and draws), `js/render.js` and `js/charts.js` (pure, tested in node), `js/icons.js` (the symbols and their key) and `js/disclose.js` (info boxes and dropdowns). |
 | `site/dashboard/data/portfolio.json` | The made-up portfolio the dashboard shows. It holds only what a project team records; nothing derived. |
 | `site/dashboard/js/model.js` | Pure functions that derive every figure on the dashboard from the dataset. |
 | `tests/` | `npm test`: proves that the dataset is coherent, that the model computes what it claims, that the dashboard prints only figures from the model, that the 90-day page keeps its copy rules and fits one A4 page, and that the home page keeps its copy rules, its alt texts, captions and credits, and the limits on its motion (`tests/home.test.mjs`). |
-| `print/` | Delivered as files, never online: the 90-day page (`print/90-days/`, HTML source and its PDF). It names plans Borgo Santo has not made public. |
+| `print/` | The 90-day page (`print/90-days/`, HTML source and its one-page PDF). Linked from the front page. |
 | `briefs/` | Specifications for each build and the notes that come back from it (home page, dashboard, 90-day page). Never published. |
 | `shots/` | Screenshots and check reports written by `tools/shot.mjs`. Never published. |
 | `mockups/` | Three alternative first screens for the home page (`a-crete`, `b-case`, `c-libro`) and the brief they were built from (`BRIEF.md`). Working material, never published. |
 | `tools/shot.mjs` | Opens a page in the installed Chrome at phone and desktop size, saves screenshots and reports faults (overflow, contrast, images, bytes). `--reduced-motion` opens it as a visitor who has asked for reduced motion; `--full` scrolls through the page and waits up to 3 s for the entrances to finish before the full-page screenshot. No dependencies. |
 | `research/` | Background dossiers: audit of the current site, the project and the place, benchmarks, domain notes, fact-check. Working material, never published. |
+| `cuts/` | Frozen states for comparison, never published: `1` and `2` (first and second cut of the film page), `dashboard-0` (the dashboard before the readability round). |
+| `tools/look/` | Capture and measuring helpers that drive the installed Chrome: health check (`quick.mjs`), walks and strips, text sizes (`text-sizes.mjs`), the hover test of the house names (`houses-hover.mjs`), first-load weight (`first-load.mjs`). No dependencies. |
+| `_config.yml` | Tells GitHub Pages which folders to leave out: everything except the front page, `site/` and `print/90-days/`. |
+| `tools/publish/` | `check.mjs` lists what may be read online and checks it (every page `noindex`, no link that leaves the published part, the front page's five links); `build.sh` copies exactly that part into `_site/` for a host that must not see the working material. |
 
 ## Running it
 
@@ -55,7 +63,7 @@ npm start
 ```
 
 serves the project folder at <http://localhost:8130>. The home page is at `/site/home/`, the dashboard at `/site/dashboard/`, the three
-mock-ups are under `/mockups/`.
+mock-ups are under `/mockups/`, the frozen states under `/cuts/`.
 
 ```bash
 npm test

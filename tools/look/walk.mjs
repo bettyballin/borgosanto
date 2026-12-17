@@ -1,6 +1,6 @@
 // Walk down a page in even steps and capture each stop: node walk.mjs <size> <path> <outdir> <frames>
 import { launch, sleep } from './cdp.mjs';
-const [size = 'desktop', path = '/site/home-film/index.html', out = 'walk', n = '25'] = process.argv.slice(2);
+const [size = 'desktop', path = '/site/home/index.html', out = 'walk', n = '25'] = process.argv.slice(2);
 const b = await launch();
 const p = await b.page({ size });
 await p.goto(path);

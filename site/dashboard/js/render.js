@@ -12,6 +12,7 @@
  */
 import { format as F, weekdayOf } from "./model.js";
 import * as C from "./charts.js";
+import { glyph, sign, keyHtml, iconName, ICONS } from "./icons.js";
 
 /** Words printed for the alert levels the model produces: "red", "amber", or none (null). */
 export const STATUS_WORDS = Object.freeze({ red: "Red", amber: "Amber", none: "No alert" });
@@ -44,14 +45,40 @@ const euros = (k) => `EUR ${Math.round(k * 1000).toLocaleString("en-GB")}`;
 /** A date that never breaks across lines. */
 const nwDate = (iso) => `<span class="nw">${esc(F.date(iso))}</span>`;
 
-/** Alert level chip: a coloured mark and the word. */
+/**
+ * Alert level: its symbol (octagon, triangle, ring) and the word as visually hidden text inside the
+ * status span, so a screen reader hears the word and the word is still the model's level.
+ */
 export function chip(level) {
   const k = level === "red" || level === "amber" ? level : "none";
-  return `<span class="status status--${k}" data-status="${k}">${STATUS_WORDS[k]}</span>`;
+  return `<span class="sg sg--${k}" data-sign="${k}">${glyph(k)}<span class="status status--${k}" data-status="${k}">${STATUS_WORDS[k]}</span></span>`;
 }
 
 /** A status carried by the view (gate, item, permit, order), printed as the model gives it. */
 const stateWord = (s, cls = "") => (s ? `<span class="state state--${esc(slug(s))} ${cls}" data-state="${esc(s)}">${esc(s)}</span>` : "");
+
+/**
+ * The state of a gate or a commercial item as its symbol, the model's word visually hidden inside
+ * the state span. A status without a symbol stays a visible word.
+ */
+export function stateSign(s, { show = false } = {}) {
+  const n = iconName(s);
+  if (!s || !ICONS[n] || ICONS[n].group !== "states") return stateWord(s);
+  return `<span class="sg sg--${n}${show ? " sg--show" : ""}" data-sign="${n}">${glyph(n)}${stateWord(s)}</span>`;
+}
+
+/**
+ * A dropdown: the native details element. `title` and `peek` are markup (escape before); the peek
+ * stays visible in the closed state (for example who decides, or a row of alert symbols).
+ */
+export function dropdown(title, body, { peek = "", cls = "", open = false, id = "" } = {}) {
+  return `<details class="dd${cls ? ` ${cls}` : ""}"${id ? ` id="${esc(id)}"` : ""}${open ? " open" : ""}><summary class="dd__sum"><span class="dd__t">${title}</span>${peek ? `<span class="dd__peek">${peek}</span>` : ""}${glyph("chevron", "dd__chev")}</summary><div class="dd__body">${body}</div></details>`;
+}
+
+/** The small control that opens the key to the symbols, for the head of a block that uses symbols. */
+export const keyButton = () => `<button type="button" class="keybtn" popovertarget="key" aria-expanded="false">${glyph("key")}<span>Symbols</span></button>`;
+
+export { sign, glyph };
 
 const worst = (alerts) => (alerts.some((a) => a.level === "red") ? "red" : alerts.some((a) => a.level === "amber") ? "amber" : null);
 /** The worse of two levels of the model ("red", "amber" or null). */
@@ -192,6 +219,19 @@ export function createScreen(view, data) {
     return `<button type="button" class="fig ${cls}" data-evidence="${figs.length - 1}" aria-haspopup="dialog" title="${esc(label)}: where this number comes from">${esc(text)}</button>`;
   }
 
+  /**
+   * An info box: a small "i" button and a short box beside it (a popover, placed by disclose.js).
+   * `topic` names the button ("About: topic"); `html` is phrasing markup (it may hold figure
+   * buttons). The box is rendered next to its button, so it works inside the dialogs too.
+   */
+  let infoCount = 0;
+  function info(topic, html, { label = "" } = {}) {
+    infoCount += 1;
+    const id = `ib-${infoCount}`;
+    // With a label (a code such as G1) the button shows that label instead of the "i".
+    return `<span class="ib${label ? " ib--label" : ""}"><button type="button" class="ib__btn" popovertarget="${id}" aria-controls="${id}" aria-expanded="false" aria-label="${label ? `${esc(topic)}, what it means` : `About: ${esc(topic)}`}">${label ? `<span aria-hidden="true">${esc(label)}</span>` : glyph("info")}</button><span class="ib__box" id="${id}" popover role="note">${html}</span></span>`;
+  }
+
   /** A placeholder that app.js fills with an SVG drawn at the width it measures. */
   function slot(draw, cls = "", tip = "") {
     charts.push(draw);
@@ -234,17 +274,17 @@ export function createScreen(view, data) {
     const under = p.eacVsBudget.value;
     const need = at.needLateReception && at.needLateReception.value > 0;
     const dependency = need
-      ? `${recAlert ? chip(recAlert.level) + " " : ""}${fig(at.needLateReception, F.count(at.needLateReception.value), "Keys that need a late reception")} of them need the reception in ${rec ? bname(rec.id) : esc(o.newReceptionBuildingId)}, forecast ready only on ${fig(at.receptionReady, F.date(at.receptionReady.value), "Reception ready")}.`
+      ? `${recAlert ? chip(recAlert.level) + " " : ""}${fig(at.needLateReception, F.count(at.needLateReception.value), "Keys that need a late reception")} of them need the reception in ${rec ? bname(rec.id) : esc(o.newReceptionBuildingId)}, forecast ready ${fig(at.receptionReady, F.date(at.receptionReady.value), "Reception ready")}.`
       : `No key at the opening depends on a reception forecast late.`;
     const overText = overruns.map((a) => {
       const b = byId.get(a.buildingId);
-      return `<p class="tile__dep">${chip(a.level)} ${bname(b.id)} is ${fig(b.figures.eacVsBudget, F.money(b.figures.eacVsBudget.value), named(b, "eacVsBudget"))} over its budget.</p>`;
+      return `<p class="tile__dep">${chip(a.level)} ${bname(b.id)} ${fig(b.figures.eacVsBudget, F.money(b.figures.eacVsBudget.value), named(b, "eacVsBudget"))} over its budget</p>`;
     });
     return `<section class="strip" aria-label="Headline figures">
   <div class="tile">
     <p class="label">Days to the opening</p>
     <p class="tile__value">${fig(h.daysToOpening, F.count(h.daysToOpening.value), "Days to the opening")}<span class="tile__unit">days</span></p>
-    <p class="tile__sub">${esc(cap(o.label || "opening"))}, ${esc(day(o.date))}</p>
+    <p class="tile__sub">${esc(cap(o.label || "opening"))}, <span class="nw">${esc(day(o.date))}</span></p>
   </div>
   <div class="tile">
     <p class="label">Sellable keys at the opening</p>
@@ -261,8 +301,8 @@ export function createScreen(view, data) {
   <div class="tile">
     <p class="label">Decisions waiting</p>
     <p class="tile__value">${fig(h.decisionsWaiting, F.count(h.decisionsWaiting.value), "Decisions waiting")}</p>
-    <p class="tile__sub">${chip("red")} ${fig(A.red, F.count(A.red.value), "Red alerts")} <span class="sep">·</span> ${chip("amber")} ${fig(A.amber, F.count(A.amber.value), "Amber alerts")} alerts</p>
-    <p class="tile__dep">${fig(A.withoutDecision, F.count(A.withoutDecision.value), "Alerts without a decision request")} of them on buildings with no decision request yet</p>
+    <p class="tile__sub tile__alerts">${chip("red")}&nbsp;${fig(A.red, F.count(A.red.value), "Red alerts")} <span class="sep">·</span> ${chip("amber")}&nbsp;${fig(A.amber, F.count(A.amber.value), "Amber alerts")} alerts</p>
+    <p class="tile__dep">${fig(A.withoutDecision, F.count(A.withoutDecision.value), "Alerts without a decision request")} <a class="jump" href="#alerts-open">alerts on buildings with no decision request yet</a> ${info("Alerts without a decision request", "Alerts on buildings that have no decision request yet. They are listed under the decisions, in “Alerts without a decision request”.")}</p>
   </div>
 </section>`;
   }
@@ -293,10 +333,13 @@ export function createScreen(view, data) {
       }
       return `<li>${out}${esc(s.slice(cur))}</li>`;
     });
+    // The first three sentences open (the third is the exception the averages hide), the rest one tap away.
+    const OPEN = 3;
+    const more = items.slice(OPEN);
     return `<section class="brief" aria-labelledby="brief-h">
-  <h2 class="h" id="brief-h">Brief of the week</h2>
-  <ul class="brief__list">${items.join("")}</ul>
-  <p class="note">${esc(view.brief.note)}</p>
+  <div class="block-head"><h2 class="h" id="brief-h">Brief of the week</h2>${info("Brief of the week", esc(view.brief.note))}</div>
+  <ul class="brief__list">${items.slice(0, OPEN).join("")}</ul>
+  ${more.length ? dropdown("The rest of the brief", `<ul class="brief__list">${more.join("")}</ul>`, { cls: "brief__more" }) : ""}
 </section>`;
   }
 
@@ -304,29 +347,35 @@ export function createScreen(view, data) {
   // Needs a decision this week
   // -------------------------------------------------------------------------------------------
 
+  /** An effect on time: an arrow for later or earlier before the days (the arrow carries the sign), nothing on no change. */
+  const timeEffect = (days) => `${isNum(days) && days > 0 ? sign("later") + " " : isNum(days) && days < 0 ? sign("earlier") + " " : ""}${isNum(days) ? `${esc(F.count(Math.abs(days)))} d` : esc(F.days(days))}`;
+
   function options(d) {
     return `<table class="opts">${caption(`Options for ${d.buildingName}`)}
-      <thead><tr><th scope="col">Options</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Time</th></tr></thead>
-      <tbody>${d.options.map((o) => `<tr><td>${esc(o.label)}</td><td class="num">${o.costK === 0 ? `<span class="quiet">none</span>` : esc(F.money(o.costK))}</td><td class="num">${esc(F.days(o.days))}</td></tr>`).join("")}</tbody>
+      <thead><tr><th scope="col">Options</th><th scope="col" class="num">${glyph("cost")} Cost</th><th scope="col" class="num">${glyph("time")} Time</th></tr></thead>
+      <tbody>${d.options.map((o) => `<tr><td>${esc(o.label)}</td><td class="num">${o.costK === 0 ? `<span class="quiet">none</span>` : esc(F.money(o.costK))}</td><td class="num">${timeEffect(o.days)}</td></tr>`).join("")}</tbody>
     </table>`;
   }
 
+  /**
+   * One decision. Open: alert sign and building, the question, the deadline with the days left,
+   * what waiting costs a week. Behind the dropdown: the options, who decides, and what happens if
+   * nobody decides (who decides stays visible as the peek of the closed dropdown).
+   */
   function decisionItem(d, inDetail = false) {
-    const b = byId.get(d.buildingId);
     const linked = d.alerts.map((id) => view.alerts.find((a) => a.id === id)).filter(Boolean);
+    const b = byId.get(d.buildingId);
     const who = d.deciderRoles.join(" with ");
+    const body = `${options(d)}
+      <p class="dec__default"><span class="label">If nobody decides</span> ${esc(d.defaultIfNoDecision)}</p>`;
     return `<${inDetail ? "div" : "li"} class="dec">
-    <div class="dec__head">
-      <p class="dec__name">${chip(worst(linked))} ${inDetail ? esc(b ? b.name : d.buildingName) : bname(d.buildingId, d.buildingName)}</p>
-      <p class="dec__by"><span class="label">Decide by</span> <strong>${esc(day(d.deadline))}</strong> <span class="quiet">· ${fig(d.daysToDeadline, F.count(d.daysToDeadline.value), `Days left to decide · ${d.buildingName}`)} days left</span>${dueThisWeek(d) ? ` <span class="due">this week</span>` : ""}</p>
-    </div>
+    <p class="dec__name">${chip(worst(linked))} ${inDetail ? esc(b ? b.name : d.buildingName) : bname(d.buildingId, d.buildingName)}</p>
     <p class="dec__q">${esc(d.question)}</p>
-    ${options(d)}
-    <dl class="dec__facts">
-      <div><dt class="label">Who decides</dt><dd>${esc(who)}</dd></div>
-      <div><dt class="label">Waiting costs</dt><dd>about ${fig(d.costOfWaiting, F.money(d.costOfWaiting.value), `Cost of waiting · ${d.buildingName}`)} a week</dd></div>
-      <div class="dec__default"><dt class="label">If nobody decides</dt><dd>${esc(d.defaultIfNoDecision)}</dd></div>
-    </dl>
+    <p class="dec__line">
+      <span class="dec__by">${sign("deadline")} <strong>${esc(day(d.deadline))}</strong> <span class="quiet">· ${fig(d.daysToDeadline, F.count(d.daysToDeadline.value), `Days left to decide · ${d.buildingName}`)} days left</span>${dueThisWeek(d) ? ` <span class="due">this week</span>` : ""}</span>
+      <span class="dec__wait">${sign("waiting")} <span class="quiet">about</span> <strong>${fig(d.costOfWaiting, F.money(d.costOfWaiting.value), `Cost of waiting · ${d.buildingName}`)}</strong> <span class="quiet">a week</span></span>
+    </p>
+    ${dropdown("Options, and if nobody decides", body, { peek: `${sign("who")} ${esc(who)}`, cls: "dec__more" })}
   </${inDetail ? "div" : "li"}>`;
   }
 
@@ -337,15 +386,16 @@ export function createScreen(view, data) {
   function decisions() {
     const D = view.decisions;
     const rest = D.alertsWithoutDecision;
+    const peek = rest.map((a) => chip(a.level)).join("");
     return `<section class="decisions" id="decisions" aria-labelledby="dec-h">
   <div class="block-head">
     <h2 class="h h--lead" id="dec-h">Needs a decision this week</h2>
-    <p class="sub">${fig(D.waiting, F.count(D.waiting.value), "Decisions waiting")} open requests, the costliest to delay first. Time: + later, − earlier.</p>
+    ${keyButton()}
+    <p class="sub">${fig(D.waiting, F.count(D.waiting.value), "Decisions waiting")} open requests, the costliest to delay first.</p>
   </div>
   <ol class="dec-list">${D.items.map((d) => decisionItem(d)).join("")}</ol>
   ${D.notShown && D.notShown.length ? `<p class="sub">Not shown here: ${esc(D.notShown.join(", "))}.</p>` : ""}
-  <h3 class="h h--small">Alerts without a decision request</h3>
-  ${rest.length ? `<ul class="alerts">${rest.map((a) => alertLine(a)).join("")}</ul>` : `<p class="sub">Every alert sits on a building with a decision request.</p>`}
+  ${rest.length ? dropdown("Alerts without a decision request", `<ul class="alerts">${rest.map((a) => alertLine(a)).join("")}</ul>`, { peek: `<span class="dd__signs" aria-hidden="true">${peek}</span>`, cls: "dd--alerts", id: "alerts-open" }) : `<h3 class="h h--small">Alerts without a decision request</h3><p class="sub">Every alert sits on a building with a decision request.</p>`}
 </section>`;
   }
 
@@ -386,23 +436,21 @@ export function createScreen(view, data) {
     });
     return `<section class="road" id="road" aria-labelledby="road-h">
   <div class="block-head">
-    <h2 class="h" id="road-h">Road to first sellable night</h2>
-    <p class="sub">Sorted by the slip of the first sellable night; the word rates the worse slip, works or first night. Press a name for the building.</p>
+    <h2 class="h" id="road-h">Road to first sellable night</h2>${info("Road to first sellable night", "Sorted by the slip of the first sellable night; the sign rates the worse slip, works or first night. Press a name for the building.")}
+    ${keyButton()}
   </div>
   <ul class="legend" aria-label="Legend">
     <li><span class="key key--plan"></span>Baseline works</li>
     <li><span class="key key--fc"></span>Forecast works</li>
     <li><span class="key key--later"></span>Works not started</li>
-    <li>First sellable night <span class="key key--dia-c"></span>committed <span class="key key--dia-f"></span>forecast</li>
-    <li><span class="key key--open"></span>Opening</li>
+    <li>First sellable night ${glyph("committed")}committed ${glyph("forecast")}forecast</li>
+    <li>${glyph("opening")}Opening</li>
   </ul>
   <div class="road__chart">
     <div class="road__axis" aria-hidden="true"><span></span>${slot((w, room) => C.roadAxis(range, marks, w, undefined, room), "road__track")}<span class="road__slip label">Slip</span></div>
     <ul class="road__rows">${rows.join("")}</ul>
   </div>
-  <details class="tableview"><summary>Dates as a table</summary>
-    <div class="scroll"><table class="t">${caption("Road to first sellable night: dates and slips")}<thead><tr><th scope="col">Building</th><th scope="col">Baseline end</th><th scope="col">Forecast end</th><th scope="col" class="num">Finish slip</th><th scope="col">First night committed</th><th scope="col">First night forecast</th><th scope="col" class="num">Slip</th></tr></thead><tbody>${table.join("")}</tbody></table></div>
-  </details>
+  ${dropdown("Dates as a table", `<div class="scroll"><table class="t">${caption("Road to first sellable night: dates and slips")}<thead><tr><th scope="col">Building</th><th scope="col">Baseline end</th><th scope="col">Forecast end</th><th scope="col" class="num">Finish slip</th><th scope="col">First night committed</th><th scope="col">First night forecast</th><th scope="col" class="num">Slip</th></tr></thead><tbody>${table.join("")}</tbody></table></div>`, { cls: "tableview" })}
 </section>`;
   }
 
@@ -418,12 +466,17 @@ export function createScreen(view, data) {
         const e = p.figures.elapsed.value;
         const clocked = p.status === "open" && isNum(e) && isNum(p.statutoryDays);
         const head = `<span class="pid">${esc(p.id)}</span> `;
-        if (clocked) return `<span class="pline">${head}${fig(p.figures.elapsed, `${F.count(e)} d`, `Days elapsed · ${p.id}`)} <span class="quiet">of ${esc(F.count(p.statutoryDays))}</span>${p.level ? " " + chip(p.level) : ""}${compact ? "" : ` ${stateWord(p.status)}`}</span>`;
+        if (clocked) return `<span class="pline">${head}${fig(p.figures.elapsed, `${F.count(e)} d`, `Days elapsed · ${p.id}`)} <span class="quiet">of ${sign("term")} ${esc(F.count(p.statutoryDays))} d</span>${p.level ? " " + chip(p.level) : ""}${compact ? "" : ` ${stateWord(p.status)}`}</span>`;
         return `<span class="pline">${head}${stateWord(p.status)}</span>`;
       })
       .join("");
   }
 
+  /**
+   * The buildings table: one line per building. What a row used to say below its figures (use and
+   * keys, waiting on, the share of contingency left) is one tap away in the building's detail; what
+   * a column means is in the info box of its head, in the model's own definition.
+   */
   function buildingsTable() {
     const rows = view.buildingOrder.map((id) => {
       const b = byId.get(id);
@@ -434,35 +487,48 @@ export function createScreen(view, data) {
       // "Left" looks like a cushion; when pending variations and claims eat it, say so in the same cell.
       const short = al.find((a) => a.rule === "contingency-short");
       return `<tr data-row-building="${esc(id)}">
-      <th scope="row"><span class="cellname">${bname(id)}</span><span class="cellsub">${esc(b.use)} · ${esc(keysText(b))}</span></th>
-      <td><span class="cellmain">${esc(b.stageLabel || "")}</span>${b.waitingOn ? `<span class="cellsub">waiting on ${esc(b.waitingOn)}</span>` : ""}</td>
-      <td><span class="tipwrap" data-tip="${esc(`${F.pct(f.progress.value)} certified, ${F.pct(f.plannedProgress.value)} planned at ${b.latestCertificate || "no certificate"}`)}">${C.bullet(f.progress.value, f.plannedProgress.value)}</span><span class="cellsub">${fig(f.progress, F.pct(f.progress.value), named(b, "progress"))} of ${fig(f.plannedProgress, F.pct(f.plannedProgress.value), named(b, "plannedProgress"))}</span></td>
-      <td class="idx"><span class="idx__v">${fig(f.spi, F.ratio(f.spi.value), named(b, "spi"))}${b.bands.spi ? chip(b.bands.spi) : ""}</span><span class="tipwrap" data-tip="${esc(pts.map((x) => `${F.date(x.date)} ${F.ratio(x.spi)}`).join(" · "))}">${C.spark(pts.map((x) => x.spi))}</span></td>
-      <td class="idx"><span class="idx__v">${fig(f.cpi, F.ratio(f.cpi.value), named(b, "cpi"))}${b.bands.cpi ? chip(b.bands.cpi) : ""}</span><span class="tipwrap" data-tip="${esc(pts.map((x) => `${F.date(x.date)} ${F.ratio(x.cpi)}`).join(" · "))}">${C.spark(pts.map((x) => x.cpi))}</span></td>
-      <td class="num"><span class="cellmain">${fig(f.finishSlip, F.days(f.finishSlip.value), named(b, "finishSlip"))}</span>${b.bands.finishSlip ? chip(b.bands.finishSlip) : ""}</td>
-      <td>${C.costBullet(f.actualCost.value, f.eac.value, f.budget.value, 88, 16, `Certified ${F.money(f.actualCost.value)}, estimate ${F.money(f.eac.value)}, budget ${F.money(f.budget.value)}`)}<span class="cellsub">${fig(f.eac, F.money(f.eac.value), named(b, "eac"))} of ${fig(f.budget, F.money(f.budget.value), named(b, "budget"))}</span></td>
-      <td class="num"><span class="cellmain">${fig(f.contingencyLeft, F.money(f.contingencyLeft.value), named(b, "contingencyLeft"))}</span><span class="cellsub">${fig(f.contingencyLeftShare, F.pct(f.contingencyLeftShare.value), named(b, "contingencyLeftShare"))} left</span>${short ? `<span class="cellsub neg">free ${fig(f.contingencyFree, F.money(f.contingencyFree.value), named(b, "contingencyFree"))} ${chip(short.level)}</span>` : ""}</td>
+      <th scope="row">${bname(id)}</th>
+      <td class="st">${chip(lv)}${al.length ? ` <span class="st__n">${esc(F.count(al.length))}</span>` : ""}</td>
+      <td>${esc(b.stageLabel || "")}</td>
+      <td class="line"><span class="tipwrap" data-tip="${esc(`${F.pct(f.progress.value)} certified, ${F.pct(f.plannedProgress.value)} planned at ${b.latestCertificate || "no certificate"}`)}">${C.bullet(f.progress.value, f.plannedProgress.value, 56)}</span> ${fig(f.progress, F.pct(f.progress.value), named(b, "progress"))} <span class="quiet">of</span> ${fig(f.plannedProgress, F.pct(f.plannedProgress.value), named(b, "plannedProgress"))}</td>
+      <td class="line">${fig(f.spi, F.ratio(f.spi.value), named(b, "spi"))}${b.bands.spi ? " " + chip(b.bands.spi) : ""} <span class="tipwrap" data-tip="${esc(pts.map((x) => `${F.date(x.date)} ${F.ratio(x.spi)}`).join(" · "))}">${C.spark(pts.map((x) => x.spi), 40)}</span></td>
+      <td class="line">${fig(f.cpi, F.ratio(f.cpi.value), named(b, "cpi"))}${b.bands.cpi ? " " + chip(b.bands.cpi) : ""} <span class="tipwrap" data-tip="${esc(pts.map((x) => `${F.date(x.date)} ${F.ratio(x.cpi)}`).join(" · "))}">${C.spark(pts.map((x) => x.cpi), 40)}</span></td>
+      <td class="num line">${fig(f.finishSlip, F.days(f.finishSlip.value), named(b, "finishSlip"))}${b.bands.finishSlip ? " " + chip(b.bands.finishSlip) : ""}</td>
+      <td class="line">${C.costBullet(f.actualCost.value, f.eac.value, f.budget.value, 48, 16, `Certified ${F.money(f.actualCost.value)}, estimate ${F.money(f.eac.value)}, budget ${F.money(f.budget.value)}`)} ${fig(f.eac, F.money(f.eac.value), named(b, "eac"))} <span class="quiet">of</span> ${fig(f.budget, F.money(f.budget.value), named(b, "budget"))}</td>
+      <td class="num line">${fig(f.contingencyLeft, F.money(f.contingencyLeft.value), named(b, "contingencyLeft"))}${short ? `<span class="cellsub neg">free ${fig(f.contingencyFree, F.money(f.contingencyFree.value), named(b, "contingencyFree"))} ${chip(short.level)}</span>` : ""}</td>
       <td class="permits">${permitCell(b)}</td>
-      <td class="ready"><span class="ready__row">${C.meter(f.constructionReadiness.value, "bar-actual")}${fig(f.constructionReadiness, F.pct(f.constructionReadiness.value), named(b, "constructionReadiness"))}</span><span class="ready__row">${C.meter(f.commercialReadiness.value, "bar-fc")}${fig(f.commercialReadiness, F.pct(f.commercialReadiness.value), named(b, "commercialReadiness"))}</span></td>
-      <td class="st">${chip(lv)}${al.length ? `<span class="cellsub">${esc(F.count(al.length))} ${al.length === 1 ? "alert" : "alerts"}</span>` : ""}</td>
+      <td class="ready line"><span class="ready__row">${sign("construction")}${C.meter(f.constructionReadiness.value, "bar-actual", 44)}${fig(f.constructionReadiness, F.pct(f.constructionReadiness.value), named(b, "constructionReadiness"))}</span><span class="ready__row">${sign("commercial")}${C.meter(f.commercialReadiness.value, "bar-fc", 44)}${fig(f.commercialReadiness, F.pct(f.commercialReadiness.value), named(b, "commercialReadiness"))}</span></td>
     </tr>`;
     });
+    // The info box of a column head prints the model's definition of its figure (no text of the screen's own).
+    const first = view.buildings[0];
+    const def = (k) => (first && first.figures[k] ? esc(first.figures[k].definition) : "");
+    const clockDef = (view.permits.find((p) => p.figures.elapsed && p.figures.elapsed.definition) || { figures: { elapsed: {} } }).figures.elapsed.definition;
+    const head = (label, topic, html, cls = "", below = "") => `<th scope="col"${cls ? ` class="${cls}"` : ""}>${label}${html ? info(topic, html) : ""}${below}</th>`;
     return `<section class="block" id="buildings" aria-labelledby="bt-h">
   <div class="block-head">
-    <h2 class="h" id="bt-h">Buildings</h2>
-    <p class="sub">Most red alerts first. Press a name for the building's detail; press any figure to see where it comes from.</p>
+    <h2 class="h" id="bt-h">Buildings</h2>${info("Buildings", "Most red alerts first. Press a name for the building’s detail; press any figure to see where it comes from.")}
+    ${keyButton()}
   </div>
   <ul class="legend" aria-label="Legend">
     <li><span class="key key--actual"></span>Certified</li>
     <li><span class="key key--fc"></span>Forecast to complete</li>
     <li><span class="key key--mark"></span>Plan or budget</li>
-    <li><span class="key key--meter-c"></span>Construction readiness</li>
-    <li><span class="key key--meter-s"></span>Commercial readiness</li>
   </ul>
   <div class="scroll" role="region" aria-labelledby="bt-h" tabindex="0">
   <table class="t btable">${caption("Buildings, most red alerts first")}
     <thead><tr>
-      <th scope="col">Building</th><th scope="col">Stage</th><th scope="col">Progress against plan</th><th scope="col">SPI</th><th scope="col">CPI</th><th scope="col" class="num">Finish slip</th><th scope="col">Forecast cost against budget</th><th scope="col" class="num">Contingency left</th><th scope="col">Permit clock</th><th scope="col">Readiness</th><th scope="col">Status</th>
+      <th scope="col">Building</th>
+      <th scope="col">Alerts</th>
+      <th scope="col">Stage</th>
+      ${head("Progress", "Progress", `${def("progress")} The mark is the plan.`)}
+      ${head("SPI", "SPI", def("spi"))}
+      ${head("CPI", "CPI", def("cpi"))}
+      ${head("Finish slip", "Finish slip", def("finishSlip"), "num")}
+      ${head("Cost", "Cost", def("eac"))}
+      ${head("Contingency left", "Contingency left", def("contingencyLeft"), "num")}
+      ${head("Permit clock", "Permit clock", esc(clockDef || ""))}
+      ${head("Readiness", "Readiness", `Construction readiness: ${def("constructionReadiness")} Commercial readiness: ${def("commercialReadiness")}`, "", `<span class="th__rd"><span class="nw">${glyph("construction")} Works</span> <span class="nw">${glyph("commercial")} Sales</span></span>`)}
     </tr></thead>
     <tbody>${rows.join("")}</tbody>
   </table>
@@ -497,15 +563,14 @@ export function createScreen(view, data) {
         },
         w,
       );
+    const about = `New keys of the programme sellable on each date, ${fig(sk, "committed against forecast", "Sellable keys")}. Each key counts from its own first sellable night. The series leaves out that the houses need the reception in ${esc(byId.get(o.newReceptionBuildingId)?.name || "the reception building")}; the header states that dependency in words. ${esc(o.receptionNote || "")}`;
+    const table = `<div class="scroll"><table class="t">${caption("Sellable keys from each date, committed and forecast")}<thead><tr><th scope="col">From</th><th scope="col" class="num">Committed</th><th scope="col" class="num">Forecast</th></tr></thead>
+    <tbody>${steps.map((s) => `<tr><td>${esc(F.date(s.date))}</td><td class="num">${esc(F.count(s.committed))}</td><td class="num">${esc(F.count(s.forecast))}</td></tr>`).join("")}</tbody></table></div>`;
     return `<section class="block keys" aria-labelledby="keys-h">
-  <div class="block-head"><h2 class="h" id="keys-h">Sellable keys</h2><p class="sub">New keys of the programme sellable on each date, ${fig(sk, "committed against forecast", "Sellable keys")}.</p></div>
-  <ul class="legend" aria-label="Legend"><li><span class="key key--line-plan"></span>Committed</li><li><span class="key key--line-fc"></span>Forecast</li><li><span class="key key--open"></span>Opening</li></ul>
+  <div class="block-head"><h2 class="h" id="keys-h">Sellable keys</h2>${info("Sellable keys", about)}${keyButton()}</div>
+  <ul class="legend" aria-label="Legend"><li><span class="key key--line-plan"></span>Committed</li><li><span class="key key--line-fc"></span>Forecast</li><li>${glyph("opening")}Opening</li></ul>
   ${slot(draw, "chart--keys")}
-  <p class="note">Each key counts from its own first sellable night. The series leaves out that the houses need the reception in ${esc(byId.get(o.newReceptionBuildingId)?.name || "the reception building")}; the header states that dependency in words. ${esc(o.receptionNote || "")}</p>
-  <details class="tableview"><summary>Keys as a table</summary>
-    <div class="scroll"><table class="t">${caption("Sellable keys from each date, committed and forecast")}<thead><tr><th scope="col">From</th><th scope="col" class="num">Committed</th><th scope="col" class="num">Forecast</th></tr></thead>
-    <tbody>${steps.map((s) => `<tr><td>${esc(F.date(s.date))}</td><td class="num">${esc(F.count(s.committed))}</td><td class="num">${esc(F.count(s.forecast))}</td></tr>`).join("")}</tbody></table></div>
-  </details>
+  ${dropdown("Keys as a table", table, { cls: "tableview" })}
 </section>`;
   }
 
@@ -543,15 +608,14 @@ export function createScreen(view, data) {
       return `<tr><th scope="row">${esc(byId.get(id).name)}</th>${[f.actualCost.value, toComplete, f.eac.value, f.budget.value, f.contingency.value, f.contingencyUsed.value, f.contingencyPending.value, f.contingencyClaims.value, f.contingencyFree.value].map((v) => `<td class="num">${esc(F.money(v))}</td>`).join("")}</tr>`;
     });
     return `<section class="block money" aria-labelledby="money-h">
-  <div class="block-head"><h2 class="h" id="money-h">Money</h2><p class="sub">Each building against its own budget and contingency, which sit on the line: ${fig(view.portfolio.eac, F.money(view.portfolio.eac.value), "Estimate at completion, programme")} forecast of ${fig(view.portfolio.budget, F.money(view.portfolio.budget.value), "Budget, programme")}, ${fig(view.portfolio.contingencyFree, F.money(view.portfolio.contingencyFree.value), "Free contingency, programme")} of contingency free.</p></div>
+  <div class="block-head"><h2 class="h" id="money-h">Money</h2>${info("Money", "Each building against its own budget and contingency, which sit on the line.")}${keyButton()}</div>
+  <p class="money__total">${fig(view.portfolio.eac, F.money(view.portfolio.eac.value), "Estimate at completion, programme")} <span class="quiet">forecast of</span> ${fig(view.portfolio.budget, F.money(view.portfolio.budget.value), "Budget, programme")} <span class="sep">·</span> ${fig(view.portfolio.contingencyFree, F.money(view.portfolio.contingencyFree.value), "Free contingency, programme")} <span class="quiet">of contingency free</span></p>
   <ul class="legend" aria-label="Legend">
     <li><span class="key key--actual"></span>Certified</li><li><span class="key key--fc"></span>Forecast to complete</li><li><span class="key key--mark"></span>Budget</li>
     <li class="legend__gap"><span class="key key--actual"></span>Contingency used</li><li><span class="key key--fc"></span>Pending variations</li><li><span class="key key--claim"></span>Claims</li><li><span class="key key--track"></span>Free</li>
   </ul>
   <ul class="money__rows">${rows.join("")}</ul>
-  <details class="tableview"><summary>Money as a table</summary>
-    <div class="scroll"><table class="t">${caption("Money per building")}<thead><tr><th scope="col">Building</th><th scope="col" class="num">Certified</th><th scope="col" class="num">To complete</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Budget</th><th scope="col" class="num">Contingency</th><th scope="col" class="num">Used</th><th scope="col" class="num">Pending</th><th scope="col" class="num">Claims</th><th scope="col" class="num">Free</th></tr></thead><tbody>${table.join("")}</tbody></table></div>
-  </details>
+  ${dropdown("Money as a table", `<div class="scroll"><table class="t">${caption("Money per building")}<thead><tr><th scope="col">Building</th><th scope="col" class="num">Certified</th><th scope="col" class="num">To complete</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Budget</th><th scope="col" class="num">Contingency</th><th scope="col" class="num">Used</th><th scope="col" class="num">Pending</th><th scope="col" class="num">Claims</th><th scope="col" class="num">Free</th></tr></thead><tbody>${table.join("")}</tbody></table></div>`, { cls: "tableview" })}
 </section>`;
   }
 
@@ -567,10 +631,9 @@ export function createScreen(view, data) {
       const g = p.figures;
       const tips = { authority: `With the authority ${F.count(g.withAuthority.value)} days`, us: `With us ${F.count(g.withUs.value)} days` };
       return `<li class="permit">
-      <p class="permit__head"><span class="pid">${esc(p.id)}</span> ${bname(p.buildingId, p.buildingName)} ${p.level ? chip(p.level) : ""}</p>
-      <p class="permit__proc">${esc(p.procedure)}</p>
+      <p class="permit__head"><span class="pid">${esc(p.id)}</span>${info(`${p.id}, the procedure`, esc(p.procedure))} ${bname(p.buildingId, p.buildingName)} ${p.level ? chip(p.level) : ""}</p>
       ${slot((w) => C.permitBar(g.withAuthority.value, g.withUs.value, p.statutoryDays, maxDays, w, 14, tips), "permit__bar", `${tips.authority}; ${tips.us}; statutory term ${F.count(p.statutoryDays)} days`)}
-      <p class="permit__fig">${fig(g.elapsed, `${F.count(g.elapsed.value)} days`, `Days elapsed · ${p.id}`)} of a statutory ${esc(F.count(p.statutoryDays))}: ${fig(g.withAuthority, F.count(g.withAuthority.value), `Days with the authority · ${p.id}`)} with the authority, ${fig(g.withUs, F.count(g.withUs.value), `Days with us · ${p.id}`)} with us${isNum(g.opinionWait.value) ? `; opinion awaited for ${fig(g.opinionWait, `${F.count(g.opinionWait.value)} days`, `Opinion wait · ${p.id}`)}` : ""}</p>
+      <p class="permit__fig"><span class="nw">${fig(g.elapsed, `${F.count(g.elapsed.value)} days`, `Days elapsed · ${p.id}`)} <span class="quiet">of</span> ${sign("term")} ${esc(F.count(p.statutoryDays))} days</span> <span class="sep">·</span> <span class="nw">${sign("authority")} ${fig(g.withAuthority, `${F.count(g.withAuthority.value)} d`, `Days with the authority · ${p.id}`)}</span> <span class="sep">·</span> <span class="nw">${sign("us")} ${fig(g.withUs, `${F.count(g.withUs.value)} d`, `Days with us · ${p.id}`)}</span>${isNum(g.opinionWait.value) ? ` <span class="sep">·</span> <span class="nw"><span class="quiet">opinion awaited</span> ${fig(g.opinionWait, `${F.count(g.opinionWait.value)} days`, `Opinion wait · ${p.id}`)}</span>` : ""}</p>
     </li>`;
     });
     const rest = others.map((p) => {
@@ -583,11 +646,10 @@ export function createScreen(view, data) {
       return `<li><span class="pid">${esc(p.id)}</span> ${bname(p.buildingId, p.buildingName)} <span class="quiet">${esc(p.procedure)}</span> ${stateWord(p.status)}${extra ? ` <span class="quiet">${extra}</span>` : ""}</li>`;
     });
     return `<section class="block permits-block" aria-labelledby="permits-h">
-  <div class="block-head"><h2 class="h" id="permits-h">Permit clocks</h2><p class="sub">Days elapsed against the statutory term, with the authority and with us.</p></div>
-  <ul class="legend" aria-label="Legend"><li><span class="key key--actual"></span>With the authority</li><li><span class="key key--fc"></span>With us</li><li><span class="key key--term"></span>Statutory term</li></ul>
+  <div class="block-head"><h2 class="h" id="permits-h">Permit clocks</h2>${info("Permit clocks", "Days elapsed against the statutory term, with the authority and with us.")}${keyButton()}</div>
+  <ul class="legend" aria-label="Legend"><li><span class="key key--actual"></span>${glyph("authority")}With the authority</li><li><span class="key key--fc"></span>${glyph("us")}With us</li><li><span class="key key--term"></span>${glyph("term")}Statutory term</li></ul>
   <ul class="permit-list">${rows.join("")}</ul>
-  <h3 class="h h--small">Other procedures</h3>
-  <ul class="permit-rest">${rest.join("")}</ul>
+  ${rest.length ? dropdown("Other procedures", `<ul class="permit-rest">${rest.join("")}</ul>`, { peek: `<span class="pid">${others.map((p) => esc(p.id)).join(" ")}</span>`, cls: "permit__more" }) : ""}
 </section>`;
   }
 
@@ -598,14 +660,15 @@ export function createScreen(view, data) {
   function cell(x, b, kind) {
     if (!x) return `<td class="cell"></td>`;
     const tip = `${b.name}, ${x.code} ${codeLabel.get(x.code) || ""}: ${x.status}; ${x.ownerRole || "no owner"}; ${x.date ? F.date(x.date) : "no date"}`;
-    return `<td class="cell cell--${esc(slug(x.status))}" data-tip="${esc(tip)}"><span class="sym" aria-hidden="true"></span>${stateWord(x.status, "sr-only")}</td>`;
+    return `<td class="cell cell--${esc(slug(x.status))}" data-tip="${esc(tip)}">${stateSign(x.status)}</td>`;
   }
 
   function matrix() {
     const rows = view.readinessMatrix;
     const gates = gateDefs.map((d) => d.code);
     const items = itemDefs.map((d) => d.code);
-    const head = (codes, kind) => codes.map((c) => `<th scope="col" class="code" title="${esc(codeLabel.get(c) || c)}"><abbr title="${esc(codeLabel.get(c) || c)}">${esc(c)}</abbr></th>`).join("");
+    // A code head is a button showing the code; its box says what the code means.
+    const head = (codes, kind) => codes.map((c) => `<th scope="col" class="code" abbr="${esc(c)}">${info(c, `<strong>${esc(c)}</strong> ${esc(codeLabel.get(c) || c)}`, { label: c })}</th>`).join("");
     const body = rows.map((r) => {
       const b = byId.get(r.buildingId);
       const g = new Map(r.gates.map((x) => [x.code, x]));
@@ -614,20 +677,18 @@ export function createScreen(view, data) {
     });
     const states = ["done", "in progress", "blocked", "not started", "not applicable"].filter((s) => rows.some((r) => [...r.gates, ...r.commercialItems].some((x) => x.status === s)));
     return `<section class="block matrix" aria-labelledby="matrix-h">
-  <div class="block-head"><h2 class="h" id="matrix-h">Readiness matrix</h2><p class="sub">Buildings with a first sellable night in the next ${esc(F.count(T.READINESS_HORIZON_DAYS))} days: construction gates, then commercial items. Hover a cell for owner and date.</p></div>
-  <ul class="legend" aria-label="Legend">${states.map((s) => `<li><span class="cell cell--${esc(slug(s))} cell--key"><span class="sym" aria-hidden="true"></span></span>${stateWord(s)}</li>`).join("")}</ul>
+  <div class="block-head"><h2 class="h" id="matrix-h">Readiness matrix</h2>${info("Readiness matrix", `Buildings with a first sellable night in the next ${esc(F.count(T.READINESS_HORIZON_DAYS))} days: construction gates, then commercial items. Press a code for what it means, a row for owners and dates.`)}${keyButton()}</div>
+  <ul class="legend" aria-label="Legend">${states.map((s) => `<li>${stateSign(s, { show: true })}</li>`).join("")}</ul>
   <div class="scroll" role="region" aria-labelledby="matrix-h" tabindex="0">
   <table class="t mtable">${caption("Readiness matrix: construction gates and commercial items")}
     <thead>
       <tr><th scope="col" rowspan="2">Building</th><th scope="colgroup" colspan="${gates.length}" class="grp">Construction gates</th><th class="gapcol"></th><th scope="colgroup" colspan="${items.length}" class="grp">Commercial items</th><th scope="colgroup" colspan="2" class="grp num">Readiness</th></tr>
-      <tr>${head(gates, "gate")}<th class="gapcol"></th>${head(items, "item")}<th scope="col" class="num code">Constr.</th><th scope="col" class="num code">Comm.</th></tr>
+      <tr>${head(gates, "gate")}<th class="gapcol"></th>${head(items, "item")}<th scope="col" class="num code">${sign("construction")}</th><th scope="col" class="num code">${sign("commercial")}</th></tr>
     </thead>
     <tbody>${body.join("")}</tbody>
   </table>
   </div>
-  <details class="tableview"><summary>What the codes mean</summary>
-    <dl class="codes">${[...gateDefs, ...itemDefs].map((d) => `<div><dt>${esc(d.code)}</dt><dd>${esc(d.label)}</dd></div>`).join("")}</dl>
-  </details>
+  ${dropdown("What the codes mean", `<dl class="codes">${[...gateDefs, ...itemDefs].map((d) => `<div><dt>${esc(d.code)}</dt><dd>${esc(d.label)}</dd></div>`).join("")}</dl>`, { cls: "codes-dd" })}
 </section>`;
   }
 
@@ -645,31 +706,34 @@ export function createScreen(view, data) {
 
   function risk() {
     const R = view.revenueAtRisk;
+    // One line per building; how the revenue was estimated sits in the info box beside the figure.
     const rows = R.rows.map((r) => {
-      const b = byId.get(r.buildingId);
-      return `<tr><th scope="row">${bname(r.buildingId, r.buildingName)}</th><td>${nwDate(r.from)} to ${nwDate(r.to)}</td><td class="num">${fig(r.nights, `${F.count(r.nights.value)} ${r.nights.unit}`, `Nights at risk · ${r.buildingName}`)}</td><td class="assume">${assumptionText(r)}</td><td class="num">${r.modelled ? fig(r.value, F.money(r.value.value), `Revenue at risk · ${r.buildingName}`) : `<span class="quiet">not modelled</span>`}</td></tr>`;
+      const about = info(`assumptions, ${r.buildingName}`, assumptionText(r));
+      return `<tr><th scope="row">${bname(r.buildingId, r.buildingName)}</th><td><span class="nw">${esc(F.date(r.from))} to</span> ${nwDate(r.to)}</td><td class="num">${fig(r.nights, `${F.count(r.nights.value)} ${r.nights.unit}`, `Nights at risk · ${r.buildingName}`)}</td><td class="num">${r.modelled ? fig(r.value, F.money(r.value.value), `Revenue at risk · ${r.buildingName}`) : `<span class="quiet">not modelled</span>`}${about}</td></tr>`;
     });
     const closures = view.closures.map((cl) => {
       const b = byId.get(cl.buildingId);
       const booked = view.alerts.find((a) => a.rule === "booked-in-closure" && a.buildingId === cl.buildingId);
-      return `<div class="closure">
-      <p>${booked ? chip(booked.level) + " " : ""}${bname(cl.buildingId)} <span class="quiet">closed ${esc(F.date(cl.from))} to ${esc(F.date(cl.to))}, ${esc(cl.reason || "")}; planned on ${esc(F.date(cl.plannedOn))}</span></p>
-      <div class="scroll"><table class="t">${caption(`Reservations inside the closure of ${b ? b.name : cl.buildingId}`)}<thead><tr><th scope="col">Reservation</th><th scope="col">Stay</th><th scope="col" class="num">Nights inside</th><th scope="col">Channel</th><th scope="col" class="num">Value</th></tr></thead>
+      const table = `<div class="scroll"><table class="t">${caption(`Reservations inside the closure of ${b ? b.name : cl.buildingId}`)}<thead><tr><th scope="col">Reservation</th><th scope="col">Stay</th><th scope="col" class="num">Nights inside</th><th scope="col">Channel</th><th scope="col" class="num">Value</th></tr></thead>
       <tbody>${cl.reservations.map((r) => `<tr><td>${esc(r.id)}</td><td>${nwDate(r.arrival)} to ${nwDate(r.departure)}</td><td class="num">${esc(F.count(r.nightsInside))}</td><td>${esc(r.channel || "")}</td><td class="num">${esc(F.money(r.valueK))}</td></tr>`).join("")}
-      <tr class="total"><th scope="row" colspan="2">Room nights inside the closure</th><td class="num">${fig(cl.nightsInside, F.count(cl.nightsInside.value), `Room nights inside ${cl.id}`)}</td><td colspan="2"></td></tr></tbody></table></div>
+      <tr class="total"><th scope="row" colspan="2">Room nights inside the closure</th><td class="num">${fig(cl.nightsInside, F.count(cl.nightsInside.value), `Room nights inside ${cl.id}`)}</td><td colspan="2"></td></tr></tbody></table></div>`;
+      return `<div class="closure">
+      <p>${booked ? chip(booked.level) + " " : ""}${bname(cl.buildingId)} <span class="quiet">closed</span> <span class="nw">${esc(F.date(cl.from))}</span> <span class="quiet">to</span> <span class="nw">${esc(F.date(cl.to))}</span> <span class="sep">·</span> <span class="nw">${fig(cl.nightsInside, F.count(cl.nightsInside.value), `Room nights inside ${cl.id}`)} <span class="quiet">booked room nights inside</span></span>${info(`the closure of ${b ? b.name : cl.buildingId}`, `${esc(cap(cl.reason || ""))}; planned on ${esc(F.date(cl.plannedOn))}.`)}</p>
+      ${dropdown("Reservations inside the closure", table, { cls: "tableview" })}
     </div>`;
     });
     const orders = view.orders.map((o) => {
       const al = view.alerts.find((a) => a.rule === "long-lead" && a.numbers && a.numbers.order === o.id);
-      return `<tr><th scope="row">${esc(o.item)}<span class="cellsub">${bname(o.buildingId)}</span></th><td>${stateWord(o.status)}${o.orderedOn ? `<span class="cellsub">on ${esc(F.date(o.orderedOn))}</span>` : ""}</td><td class="num nw">${esc(F.count(o.leadWeeks))} weeks</td><td>${fig(o.delivery, F.date(o.delivery.value), `Delivery · ${o.item}`)}${o.neededForGate ? `<span class="cellsub">needed for ${esc(o.neededForGate)}</span>` : ""}</td><td>${fig(o.latestOrderDate, F.date(o.latestOrderDate.value), `Latest order date · ${o.item}`)}</td><td>${al ? chip(al.level) : chip(null)}${o.note ? `<span class="cellsub">${esc(o.note)}</span>` : ""}</td></tr>`;
+      const more = [o.orderedOn ? `${cap(o.status)} on ${esc(F.date(o.orderedOn))}` : "", o.neededForGate ? `needed for ${esc(o.neededForGate)}` : ""].filter(Boolean).join("; ");
+      const about = more || o.note ? info(`order, ${o.item}`, `${cap(more)}${more ? "." : ""}${o.note ? ` ${esc(o.note)}` : ""}`) : "";
+      return `<tr><th scope="row">${esc(o.item)}<span class="cellsub">${bname(o.buildingId)}</span></th><td>${stateWord(o.status)}</td><td class="num nw">${esc(F.count(o.leadWeeks))} weeks</td><td class="nw">${fig(o.delivery, F.date(o.delivery.value), `Delivery · ${o.item}`)}</td><td class="nw">${fig(o.latestOrderDate, F.date(o.latestOrderDate.value), `Latest order date · ${o.item}`)}</td><td class="nw">${al ? chip(al.level) : chip(null)}${about}</td></tr>`;
     });
     return `<section class="block risk" aria-labelledby="risk-h">
-  <div class="block-head"><h2 class="h" id="risk-h">Revenue at risk, closures and long-lead orders</h2></div>
+  <div class="block-head"><h2 class="h" id="risk-h">Revenue at risk, closures and long-lead orders</h2>${keyButton()}</div>
   <div class="risk__grid"><div class="risk__rev">
-  <h3 class="h h--small">Revenue at risk</h3>
-  <p class="sub">Between the committed and the forecast first sellable night. ${esc(R.note || "")}</p>
-  <div class="scroll"><table class="t rtable">${caption("Revenue at risk")}<thead><tr><th scope="col">Building</th><th scope="col">Committed to forecast</th><th scope="col" class="num">At risk</th><th scope="col">Assumptions</th><th scope="col" class="num">Revenue</th></tr></thead>
-  <tbody>${rows.join("")}<tr class="total"><th scope="row" colspan="4">Total of the buildings with an assumption</th><td class="num">${fig(R.total, F.money(R.total.value), "Revenue at risk, total")}</td></tr></tbody></table></div>
+  <h3 class="h h--small">Revenue at risk ${info("Revenue at risk", `Between the committed and the forecast first sellable night. ${esc(R.note || "")}`)}</h3>
+  <div class="scroll"><table class="t rtable">${caption("Revenue at risk")}<thead><tr><th scope="col">Building</th><th scope="col">Committed to forecast</th><th scope="col" class="num">At risk</th><th scope="col" class="num">Revenue</th></tr></thead>
+  <tbody>${rows.join("")}<tr class="total"><th scope="row" colspan="3">Total of the buildings with an assumption</th><td class="num">${fig(R.total, F.money(R.total.value), "Revenue at risk, total")}</td></tr></tbody></table></div>
   </div><div class="risk__side">
   <h3 class="h h--small">Bookings inside closures</h3>
   ${closures.join("") || `<p class="sub">No closure is planned.</p>`}
@@ -687,7 +751,8 @@ export function createScreen(view, data) {
     .map((o) => {
       const b = byId.get(o.buildingId);
       const n = o.numbers || {};
-      return `<div class="opp__item"><p class="opp__text">${esc(o.sentence)}</p><p class="sub">${bname(o.buildingId)}: earliest first sellable night under the gate rule ${b ? fig(b.figures.earliestFirstSellable, F.date(b.figures.earliestFirstSellable.value), named(b, "earliestFirstSellable")) : ""}, ${b ? fig(b.figures.daysEarlierPossible, `${F.count(b.figures.daysEarlierPossible.value)} days`, named(b, "daysEarlierPossible")) : esc(F.count(n.daysEarlier))} before the committed date, if hand-over comes on ${esc(F.date(n.handOverDue))}.</p></div>`;
+      const rule = `${bname(o.buildingId)}: earliest first sellable night under the gate rule ${b ? fig(b.figures.earliestFirstSellable, F.date(b.figures.earliestFirstSellable.value), named(b, "earliestFirstSellable")) : ""}, ${b ? fig(b.figures.daysEarlierPossible, `${F.count(b.figures.daysEarlierPossible.value)} days`, named(b, "daysEarlierPossible")) : esc(F.count(n.daysEarlier))} before the committed date, if hand-over comes on ${esc(F.date(n.handOverDue))}.`;
+      return `<div class="opp__item"><p class="opp__text">${esc(o.sentence)} ${info(`the gate rule, ${b ? b.name : o.buildingId}`, rule)}</p></div>`;
     })
     .join("")}
 </section>`;
@@ -738,30 +803,31 @@ export function createScreen(view, data) {
   };
   const thresholdName = (name) => THRESHOLD_NAMES[name] || cap(name.split("_").map((w) => (["SPI", "CPI", "SUAP"].includes(w) ? w : w.toLowerCase())).join(" "));
 
+  /**
+   * The foot: what the data is stays open; the reference material sits in closed dropdowns with
+   * plain names, readable once opened.
+   */
   function footer() {
     const f = view.frame;
+    const ref = [
+      dropdown("Not evaluated", `<ul class="plain">${view.notEvaluated.map((n) => `<li><span class="pid">${esc(n.id)}</span> ${esc(n.reason)}</li>`).join("")}</ul>`),
+      dropdown("Glossary", `<dl class="gloss">${view.glossary.map((g) => `<div><dt>${esc(g.term)}</dt><dd>${esc(g.gloss)}${g.basis ? ` <span class="quiet">${esc(g.basis)}</span>` : ""}</dd></div>`).join("")}</dl>`),
+      dropdown("Rules and their basis", `<p class="foot__note">PROPOSAL marks a rule this dashboard chose itself: neither a published convention nor a legal marker.</p>
+    <table class="t">${caption("Rules and their basis")}<thead><tr><th scope="col">Rule</th><th scope="col">Basis</th></tr></thead><tbody>${view.rules.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td class="quiet">${esc(r.basis)}</td></tr>`).join("")}</tbody></table>`),
+      dropdown("Thresholds", `<table class="t">${caption("Thresholds")}<thead><tr><th scope="col">Threshold</th><th scope="col" class="num">Value</th></tr></thead><tbody>${Object.entries(T).map(([k, v]) => `<tr><th scope="row">${esc(thresholdName(k))}</th><td class="num">${esc(THRESHOLD_FORMAT(k, v))}</td></tr>`).join("")}</tbody></table>`),
+      dropdown("Assumptions", `<dl class="assume-list">${view.assumptions.map((a) => `<div><dt><span class="pid">${esc(a.id)}</span> ${esc(a.topic)} <span class="quiet">${esc(a.basis)}</span></dt><dd>${esc(a.text)}</dd></div>`).join("")}</dl>`),
+    ];
     return `<div class="foot__grid">
-  <section class="foot__col">
-    <h2 class="h h--small">About this data</h2>
+  <section class="foot__col" aria-labelledby="foot-about">
+    <h2 class="h h--small" id="foot-about">About this data</h2>
     <p><span class="madeup">Made-up data</span></p>
     <p>${esc(f.disclaimer)}</p>
     <p>${esc(f.money && f.money.note)}</p>
     <p><a href="about.html">How this was made</a></p>
-    <h2 class="h h--small">Not evaluated</h2>
-    <ul class="plain">${view.notEvaluated.map((n) => `<li><span class="pid">${esc(n.id)}</span> ${esc(n.reason)}</li>`).join("")}</ul>
-    <h2 class="h h--small">Glossary</h2>
-    <dl class="gloss">${view.glossary.map((g) => `<div><dt>${esc(g.term)}</dt><dd>${esc(g.gloss)}${g.basis ? ` <span class="quiet">${esc(g.basis)}</span>` : ""}</dd></div>`).join("")}</dl>
   </section>
-  <section class="foot__col">
-    <h2 class="h h--small">Rules and their basis</h2>
-    <table class="t small">${caption("Rules and their basis")}<thead><tr><th scope="col">Rule</th><th scope="col">Basis</th></tr></thead><tbody>${view.rules.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td class="quiet">${esc(r.basis)}</td></tr>`).join("")}</tbody></table>
-    <p class="sub foot__note">PROPOSAL marks a rule this dashboard chose itself: neither a published convention nor a legal marker.</p>
-    <h2 class="h h--small">Thresholds</h2>
-    <table class="t small">${caption("Thresholds")}<thead><tr><th scope="col">Threshold</th><th scope="col" class="num">Value</th></tr></thead><tbody>${Object.entries(T).map(([k, v]) => `<tr><th scope="row">${esc(thresholdName(k))}</th><td class="num">${esc(THRESHOLD_FORMAT(k, v))}</td></tr>`).join("")}</tbody></table>
-  </section>
-  <section class="foot__col">
-    <h2 class="h h--small">Assumptions</h2>
-    <dl class="assume-list">${view.assumptions.map((a) => `<div><dt><span class="pid">${esc(a.id)}</span> ${esc(a.topic)} <span class="quiet">${esc(a.basis)}</span></dt><dd>${esc(a.text)}</dd></div>`).join("")}</dl>
+  <section class="foot__col foot__ref" aria-labelledby="foot-ref">
+    <h2 class="h h--small" id="foot-ref">Reference</h2>
+    ${ref.join("\n    ")}
   </section>
 </div>`;
   }
@@ -809,19 +875,23 @@ ${buildingsTable()}
     const dec = view.decisions.items.filter((d) => d.buildingId === id);
     const opp = view.opportunities.filter((o) => o.buildingId === id);
     const rec = b.receptionBuildingId && b.receptionBuildingId !== id ? byId.get(b.receptionBuildingId) : null;
-    const constraints = (b.constraints || []).map((c) => `${c}: ${(meta.constraintCodes || {})[c] || c}`);
+    const constraints = (b.constraints || []).map((c) => `<span class="nw">${esc(c)}${info(`constraint ${c}`, esc((meta.constraintCodes || {})[c] || c))}</span>`);
     const row = (label, value) => `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
-    const list = (items) => items.map((x) => `<tr><th scope="row">${esc(x.code)}</th><td>${esc(codeLabel.get(x.code) || "")}</td><td>${stateWord(x.status)}</td><td>${x.ownerRole ? esc(x.ownerRole) : `<span class="neg">no owner</span>`}</td><td class="num">${x.date ? esc(F.date(x.date)) : `<span class="quiet">no date</span>`}</td></tr>`).join("");
+    const list = (items) => items.map((x) => `<tr><th scope="row">${esc(x.code)}</th><td>${esc(codeLabel.get(x.code) || "")}</td><td>${stateSign(x.status)}</td><td>${x.ownerRole ? esc(x.ownerRole) : `<span class="neg">no owner</span>`}</td><td class="num">${x.date ? esc(F.date(x.date)) : `<span class="quiet">no date</span>`}</td></tr>`).join("");
     const moneyRows = [
       ["budget", F.money], ["budgetAtCompletion", F.money], ["contingency", F.money], ["actualCost", F.money], ["earnedValue", F.money], ["plannedValue", F.money], ["eac", F.money], ["eacVsBudget", F.money],
-      ["contingencyUsed", F.money], ["contingencyPending", F.money], ["contingencyClaims", F.money], ["contingencyLeft", F.money], ["contingencyFree", F.money], ["burnRatio", F.ratio],
+      ["contingencyUsed", F.money], ["contingencyPending", F.money], ["contingencyClaims", F.money], ["contingencyLeft", F.money], ["contingencyLeftShare", F.pct], ["contingencyFree", F.money], ["burnRatio", F.ratio],
       ["variationsApproved", F.money], ["variationsPending", F.money], ["variationsShare", (v) => F.pct(v, 1)], ["oneSixthHeadroom", F.money], ["costPerM2", F.money], ["costPerKey", F.money], ["eacPerKey", F.money], ["budgetShare", F.pct],
     ].filter(([k]) => f[k] && f[k].value !== null);
+    // Open in the detail: the money a manager asks for first; the rest one tap away.
+    const SHORT_MONEY = ["budget", "eac", "eacVsBudget", "contingencyLeft", "contingencyLeftShare", "contingencyFree"];
+    const moneyRow = ([k, fmt]) => row(NAMES[k] || k, fig(f[k], fmt(f[k].value), named(b, k)));
     return `<header class="dlg__head">
   <div>
     <p class="label">${esc(b.id)} · ${esc(b.use)} · ${esc(keysText(b))}</p>
     <h2 class="dlg__title" id="detail-title">${esc(b.name)} <span class="quiet">${esc(b.nameEn || "")}</span></h2>
   </div>
+  ${keyButton()}
   <p class="dlg__status">${chip(worst(al))}${al.length ? ` <span class="quiet">${esc(F.count(al.length))} ${al.length === 1 ? "alert" : "alerts"}</span>` : ""}</p>
   <button type="button" class="dlg__close" data-close>Close</button>
 </header>
@@ -832,7 +902,7 @@ ${buildingsTable()}
       ${row("Stage", `${esc(b.stageLabel || "")}${b.stageNote ? `<span class="cellsub">${esc(b.stageNote)}</span>` : ""}`)}
       ${b.waitingOn ? row("Waiting on", esc(b.waitingOn)) : ""}
       ${row("Building title", esc(b.buildingTitle || ""))}
-      ${constraints.length ? row("Constraints", constraints.map(esc).join("<br>")) : ""}
+      ${constraints.length ? row("Constraints", constraints.join(" ")) : ""}
       ${row("Gross floor area", `${esc(F.count(b.grossM2))} m²`)}
       ${rec ? row("Reception", `${esc(rec.name)}, ${esc(F.metres(b.walkToReceptionM))} on foot`) : ""}
       ${row("Operating today", b.operatingToday ? "yes" : "no")}
@@ -843,7 +913,7 @@ ${buildingsTable()}
       ${row(b.dates.started ? "Works started" : "Works forecast to start", esc(F.date(b.dates.start)))}
       ${row("End of works", `${fig(f.forecastFinish, F.date(f.forecastFinish.value), named(b, "forecastFinish"))} <span class="quiet">slip</span> ${fig(f.finishSlip, F.days(f.finishSlip.value), named(b, "finishSlip"))}${b.bands.finishSlip ? " " + chip(b.bands.finishSlip) : ""}`)}
       ${b.dates.handOver ? row("Hand-over", `${esc(F.date(b.dates.handOver))} · ${fig(f.daysSinceHandOver, `${F.count(f.daysSinceHandOver.value)} days ago`, named(b, "daysSinceHandOver"))}`) : ""}
-      ${row("First sellable night", `committed ${esc(F.date(b.dates.committedFirstSellable))}, forecast ${esc(F.date(b.dates.forecastFirstSellable))} <span class="quiet">slip</span> ${fig(f.firstSellableSlip, F.days(f.firstSellableSlip.value), named(b, "firstSellableSlip"))}${b.bands.firstSellableSlip ? " " + chip(b.bands.firstSellableSlip) : ""}`)}
+      ${row("First sellable night", `<span class="nw">${sign("committed")} ${esc(F.date(b.dates.committedFirstSellable))}</span> <span class="nw">${sign("forecast")} ${esc(F.date(b.dates.forecastFirstSellable))}</span> <span class="quiet">slip</span> ${fig(f.firstSellableSlip, F.days(f.firstSellableSlip.value), named(b, "firstSellableSlip"))}${b.bands.firstSellableSlip ? " " + chip(b.bands.firstSellableSlip) : ""}`)}
       ${isNum(f.finishToFirstSellable.value) ? row("End of works to first night", fig(f.finishToFirstSellable, `${F.count(f.finishToFirstSellable.value)} days`, named(b, "finishToFirstSellable"))) : ""}
       ${f.earliestFirstSellable.value ? row("Earliest under the gate rule", `${fig(f.earliestFirstSellable, F.date(f.earliestFirstSellable.value), named(b, "earliestFirstSellable"))}`) : ""}
     </dl>
@@ -854,22 +924,27 @@ ${buildingsTable()}
     ${certs.length ? slot((w) => C.lineChart({ series: curve, yMin: 0, yMax: yMax || 1, refs: isNum(bac) ? [{ v: bac, label: `Budget at completion ${F.money(bac)}`, cls: "ref--term", at: "start" }] : [], tips: curveTips, xLabels: { first: F.date(certs[0].date), last: F.date(certs[certs.length - 1].date) } }, w), "chart--detail") : `<p class="sub">No certificate yet.</p>`}
     <h3 class="h h--small">SPI and CPI at each certificate</h3>
     <ul class="legend" aria-label="Legend"><li><span class="key key--line-fc"></span>SPI ${fig(f.spi, F.ratio(f.spi.value), named(b, "spi"))}${b.bands.spi ? " " + chip(b.bands.spi) : ""}</li><li><span class="key key--line-actual"></span>CPI ${fig(f.cpi, F.ratio(f.cpi.value), named(b, "cpi"))}${b.bands.cpi ? " " + chip(b.bands.cpi) : ""}</li><li><span class="key key--term"></span>${T.SPI_AMBER_BELOW === T.CPI_AMBER_BELOW && T.SPI_RED_BELOW === T.CPI_RED_BELOW ? "Thresholds, the same for SPI and CPI" : "Thresholds of the SPI"}</li></ul>
-    ${pts.length ? slot((w) => C.lineChart({ series: [{ cls: "line--fc", points: pts.map((p) => ({ iso: p.date, v: p.spi })) }, { cls: "line--actual", points: pts.map((p) => ({ iso: p.date, v: p.cpi })) }], yMin: tLo, yMax: tHi, gutter: 112, refs: [{ v: T.SPI_AMBER_BELOW, label: `Amber below ${F.ratio(T.SPI_AMBER_BELOW)}`, cls: "ref--term" }, { v: T.SPI_RED_BELOW, label: `Red below ${F.ratio(T.SPI_RED_BELOW)}`, cls: "ref--term" }], tips: trendTips, xLabels: { first: F.date(pts[0].date), last: F.date(pts[pts.length - 1].date) } }, w, 150), "chart--detail") : ""}
-    <details class="tableview"><summary>Certificates as a table</summary>
-      <div class="scroll"><table class="t">${caption(`Certificates of ${b.name}`)}<thead><tr><th scope="col">Certificate</th><th scope="col">Date</th><th scope="col" class="num">Planned</th><th scope="col" class="num">Certified</th><th scope="col" class="num">Cost</th><th scope="col" class="num">SPI</th><th scope="col" class="num">CPI</th></tr></thead>
-      <tbody>${certs.map((c) => { const p = pts.find((x) => x.certificate === c.id) || {}; return `<tr><td>${esc(c.id)}</td><td>${esc(F.date(c.date))}</td><td class="num">${esc(c.plannedPct)}%</td><td class="num">${esc(c.progressPct)}%</td><td class="num">${esc(F.money(c.certifiedCostK))}</td><td class="num">${esc(F.ratio(p.spi))}</td><td class="num">${esc(F.ratio(p.cpi))}</td></tr>`; }).join("")}</tbody></table></div>
-    </details>
+    ${pts.length ? slot((w) => C.lineChart({ series: [{ cls: "line--fc", points: pts.map((p) => ({ iso: p.date, v: p.spi })) }, { cls: "line--actual", points: pts.map((p) => ({ iso: p.date, v: p.cpi })) }], yMin: tLo, yMax: tHi, gutter: 136, refs: [{ v: T.SPI_AMBER_BELOW, label: `Amber below ${F.ratio(T.SPI_AMBER_BELOW)}`, cls: "ref--term" }, { v: T.SPI_RED_BELOW, label: `Red below ${F.ratio(T.SPI_RED_BELOW)}`, cls: "ref--term" }], tips: trendTips, xLabels: { first: F.date(pts[0].date), last: F.date(pts[pts.length - 1].date) } }, w, 150), "chart--detail") : ""}
+    ${dropdown("Certificates as a table", `<div class="scroll"><table class="t">${caption(`Certificates of ${b.name}`)}<thead><tr><th scope="col">Certificate</th><th scope="col">Date</th><th scope="col" class="num">Planned</th><th scope="col" class="num">Certified</th><th scope="col" class="num">Cost</th><th scope="col" class="num">SPI</th><th scope="col" class="num">CPI</th></tr></thead>
+      <tbody>${certs.map((c) => { const p = pts.find((x) => x.certificate === c.id) || {}; return `<tr><td>${esc(c.id)}</td><td>${esc(F.date(c.date))}</td><td class="num">${esc(c.plannedPct)}%</td><td class="num">${esc(c.progressPct)}%</td><td class="num">${esc(F.money(c.certifiedCostK))}</td><td class="num">${esc(F.ratio(p.spi))}</td><td class="num">${esc(F.ratio(p.cpi))}</td></tr>`; }).join("")}</tbody></table></div>`, { cls: "tableview" })}
   </section>
   <section class="d-sec">
     <h3 class="h h--small">Money</h3>
-    <dl class="kv kv--money">${moneyRows.map(([k, fmt]) => row(NAMES[k] || k, fig(f[k], fmt(f[k].value), named(b, k)))).join("")}</dl>
-    <h3 class="h h--small">Variations and claims</h3>
-    ${vars.length || claims.length ? `<div class="scroll"><table class="t">${caption(`Variations and claims of ${b.name}`)}<thead><tr><th scope="col">Record</th><th scope="col">What</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Time</th><th scope="col">Status</th></tr></thead><tbody>
+    <dl class="kv kv--money">${moneyRows.filter(([k]) => SHORT_MONEY.includes(k)).map(moneyRow).join("")}</dl>
+    ${dropdown("All money figures", `<dl class="kv kv--money">${moneyRows.filter(([k]) => !SHORT_MONEY.includes(k)).map(moneyRow).join("")}</dl>`)}
+    ${vars.length || claims.length ? dropdown("Variations and claims", `<div class="scroll"><table class="t">${caption(`Variations and claims of ${b.name}`)}<thead><tr><th scope="col">Record</th><th scope="col">What</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Time</th><th scope="col">Status</th></tr></thead><tbody>
       ${vars.map((v) => `<tr><td>${esc(v.id)}</td><td>${esc(v.description)}<span class="cellsub">${esc(v.reason || "")}${v.chargedToContingency ? ", charged to contingency" : ""}</span></td><td class="num">${esc(F.money(v.amountK))}</td><td class="num">${esc(F.days(v.days))}</td><td>${esc(v.status)}${v.pricedOn ? `<span class="cellsub">priced ${esc(F.date(v.pricedOn))}</span>` : ""}</td></tr>`).join("")}
       ${claims.map((c) => `<tr><td>${esc(c.id)}</td><td>${esc(c.description)}<span class="cellsub">contractor claim</span></td><td class="num">${esc(F.money(c.amountK))}</td><td></td><td>${esc(c.status)}<span class="cellsub">raised ${esc(F.date(c.raisedOn))}</span></td></tr>`).join("")}
-    </tbody></table></div>` : `<p class="sub">None recorded.</p>`}
+    </tbody></table></div>`) : `<h3 class="h h--small">Variations and claims</h3><p class="sub">None recorded.</p>`}
     <h3 class="h h--small">Permits</h3>
-    ${perms.length ? `<ul class="plain">${perms.map((p) => `<li><span class="pid">${esc(p.id)}</span> ${esc(p.procedure)} ${stateWord(p.status)}${p.level ? " " + chip(p.level) : ""}<span class="cellsub">${esc(p.authority)}${isNum(p.figures.elapsed.value) ? ` · ${F.count(p.figures.elapsed.value)} days elapsed` : ""}${isNum(p.statutoryDays) ? ` of a statutory ${F.count(p.statutoryDays)}` : ""}${isNum(p.figures.withUs.value) ? `, ${F.count(p.figures.withUs.value)} of them with us` : ""}. ${esc(p.statutoryBasis || "")}</span></li>`).join("")}</ul>` : `<p class="sub">No permit recorded.</p>`}
+    ${perms.length ? `<ul class="plain">${perms.map((p) => {
+      const e = p.figures.elapsed.value;
+      const clock = [
+        isNum(e) || isNum(p.statutoryDays) ? `<span class="nw">${isNum(e) ? `${esc(F.count(e))} days elapsed` : ""}${isNum(e) && isNum(p.statutoryDays) ? ` <span class="quiet">of</span> ` : ""}${isNum(p.statutoryDays) ? `${sign("term")} ${esc(F.count(p.statutoryDays))} days` : ""}</span>` : "",
+        isNum(p.figures.withUs.value) ? `<span class="nw">${sign("us")} ${esc(F.count(p.figures.withUs.value))} d</span>` : "",
+      ].filter(Boolean).join(` <span class="sep">·</span> `);
+      return `<li><span class="pid">${esc(p.id)}</span> ${esc(p.procedure)} ${stateWord(p.status)}${p.level ? " " + chip(p.level) : ""}<span class="cellsub">${esc(p.authority)}${clock ? ` <span class="sep">·</span> ${clock}` : ""}${p.statutoryBasis ? info(`statutory basis, ${p.id}`, esc(p.statutoryBasis)) : ""}</span></li>`;
+    }).join("")}</ul>` : `<p class="sub">No permit recorded.</p>`}
   </section>
   <section class="d-sec">
     <h3 class="h h--small">Alerts</h3>
@@ -926,6 +1001,8 @@ ${buildingsTable()}
 
   return {
     top,
+    /** The key to the symbols: one popover, put at the end of the body by app.js. */
+    key: () => keyHtml(),
     page,
     footer,
     building,

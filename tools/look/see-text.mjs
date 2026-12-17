@@ -2,7 +2,7 @@
 //   node see-text.mjs <size> <path> <outdir> <prefix> "snippet" "snippet" ...
 // For each snippet: the box of the element, whether it is cut off or outside the screen, its font size and line count.
 import { launch, sleep } from './cdp.mjs';
-const [size = 'desktop', path = '/site/home-film/index.html', out = 'see', prefix = 'en', ...snips] = process.argv.slice(2);
+const [size = 'desktop', path = '/site/home/index.html', out = 'see', prefix = 'en', ...snips] = process.argv.slice(2);
 const b = await launch();
 const p = await b.page({ size });
 await p.goto(path);

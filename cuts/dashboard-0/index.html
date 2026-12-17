@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>From building site to first sellable night · Made-up data</title>
+  <meta name="description" content="Work sample: a dashboard for the buildings of a portfolio under construction, with made-up data.">
+  <link rel="preload" href="../../site/home/fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.loading { display: none; }</style></noscript>
+  <!-- If the module cannot load (the page opened as a file, or a script missing), say so instead of "Loading". -->
+  <script type="module" src="js/app.js" onerror="document.documentElement.classList.add('no-app');document.getElementById('main').removeAttribute('aria-busy')"></script>
+</head>
+<body>
+  <a class="skip" href="#decisions">Skip to the decisions</a>
+  <header class="top">
+    <div class="top__id">
+      <p class="label" data-slot="place">Portfolio under construction</p>
+      <h1 data-slot="title">From building site to first sellable night</h1>
+    </div>
+    <div class="top__meta">
+      <p data-slot="asof"></p>
+      <p class="madeup">Made-up data</p>
+      <a class="top__link" href="about.html">How this was made</a>
+    </div>
+  </header>
+
+  <main id="main" aria-busy="true">
+    <p class="loading">Loading the portfolio.</p>
+    <p class="failed failed--start" role="alert">The dashboard could not start: open this page through a web server, not as a file.</p>
+    <noscript><p class="failed">This dashboard is drawn by JavaScript, which is switched off in this browser.</p></noscript>
+  </main>
+
+  <footer id="foot" class="foot"></footer>
+
+  <dialog id="detail" class="dlg dlg--detail" aria-labelledby="detail-title">
+    <div class="dlg__body"></div>
+  </dialog>
+  <dialog id="evidence" class="dlg dlg--evidence" aria-labelledby="evidence-title">
+    <div class="dlg__body"></div>
+  </dialog>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</body>
+</html>

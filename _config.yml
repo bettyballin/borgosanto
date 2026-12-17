@@ -1,0 +1,14 @@
+# GitHub Pages builds this repository with Jekyll. Only three things are meant to be read online:
+# the front page (index.html), site/ and print/90-days/. Everything listed here is working material
+# and is kept out of the published site. tests/publish.test.mjs fails when a top-level entry is
+# neither public nor listed here, so that nothing new goes online by accident.
+exclude:
+  - README.md
+  - package.json
+  - briefs
+  - cuts
+  - mockups
+  - research
+  - shots
+  - tests
+  - tools

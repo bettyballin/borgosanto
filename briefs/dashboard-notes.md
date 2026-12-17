@@ -26,3 +26,18 @@
 - La Rimessa is back of house: the model gives no commercial readiness, shown as n/a.
 - On a wide screen the decision column runs longer than the brief and road beside it.
 - The sellable-keys series does not model the reception dependency; the header states it in words.
+
+## Readability (December 2026, briefs/dashboard-readability.md)
+- Type scale as custom properties (--fs-cap 13 for capitals only, 14 secondary, 15 tables, 16 sentences, 18 decision line, 44 header figures); a test keeps every size at 13 or more and 13 for capitals only.
+- Symbols from one module (js/icons.js): inline SVG in currentColor, one stroke weight, each with its word as visually hidden text; alert chips keep the model's word inside the status span, so the status tests still read it. One "Key to the symbols" popover, opened from the top bar and from each block that uses symbols, moved into a dialog when called from there.
+- Explanations move behind a tap: info boxes (button with popovertarget, a popover placed by js/disclose.js, fallback without popover) and dropdowns (details). Printed, everything is open.
+- Upper half (build-upper): each decision shows building, question, deadline with days left and the weekly cost of waiting; options, who decides (as the peek) and the default sit in one dropdown. Brief: three sentences open, two in a dropdown, the note in an info box. Buildings: one row per building, column meanings in info boxes from the model's definitions.
+- Lower half and dialogs (build-lower): chart notes and method lines in info boxes, tables behind dropdowns; permit days as term, authority and us signs; the readiness matrix in state symbols with each code head opening its meaning (no hover); revenue assumptions in an info per row; the foot's reference material (not evaluated, glossary, rules, thresholds, assumptions) in five closed dropdowns. Result at 1440: 6,897 visible characters (25,523 before), 4,328 px tall (7,339); phone 9,243 px (17,302). Every old sentence and figure was checked to be one tap away (tools/dashboard-readability/after.md).
+
+## Readability round
+- Why: the applicant found the screen full of tiny text. Direction: read at arm's length, words that recur become symbols, explanations move behind a tap, nothing lost.
+- What changed: type scale (16 px sentences, 13 px only for capitals), one symbol module with a key, 50 info boxes, 18 dropdowns; the header, each decision's question, deadline and cost of waiting stay open.
+- Two checks (a cold reader, a breaker) then a repair: the statutory term restored in the detail, units printed after every term, the crane became a hard hat with "Works" and "Sales" in the table head, "Cost" and "Time" beside their signs, info boxes close when their button leaves the screen, the Buildings table fits 1280 to 1440, print in landscape without clipping.
+- Targets: visible characters at 1440 at most half of 25,523; nothing under 13 px, under 14 only capitals; page at 1440 not taller than 7,339 px; phone clearly shorter than 17,302 px.
+- Measured: 6,949 characters (27 per cent); 506 characters under 14 px, all 13 px capitals; 4,334 px at 1440; 9,204 px on the phone. 52 tests pass.
+- Open: Long-lead orders and two tables inside dropdowns still scroll sideways at 1280; the detail's alert list stays fully open; small figure pairs such as "38% of 39%" rely on a taller, not wider, touch area.

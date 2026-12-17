@@ -82,14 +82,17 @@ export function roadAxis(range, marks, w, h = 34, room = Infinity) {
       if (roomy) labels += `<text class="axis axis--quiet halo" x="${px(xt + 3)}" y="${h - 3}">${esc(monthName(t.iso))}</text>`;
     }
   }
-  // A generous estimate of the width of a label at 11.5 px, so that a label is never cut by the screen edge.
-  const fitsLeft = (xm, s) => xm - 4 - s.length * 6.4 >= -room;
+  // A generous estimate of the width of a label at 14 px, so that a label is never cut by the screen edge.
+  const fitsLeft = (xm, s) => xm - 4 - s.length * 7.8 >= -room;
   for (const m of marks) {
     const xm = x(m.iso);
     const right = m.kind !== "today";
     const text = right || fitsLeft(xm, m.label) ? m.label : m.short && fitsLeft(xm, m.short) ? m.short : "";
-    if (text) labels += `<text class="axis axis--${esc(m.kind)}" x="${px(right ? xm + 4 : xm - 4)}" y="${11}" text-anchor="${right ? "start" : "end"}">${esc(text)}</text>`;
-    lines += vline(xm, 15, h, `ref ref--${m.kind}`);
+    // The opening carries the flag of the key to the symbols at the top of its line.
+    const flag = m.kind === "opening";
+    if (flag) lines += `<path class="flag" d="M${px(xm)} ${15}V${2}H${px(xm + 9)}L${px(xm + 6.5)} ${5}L${px(xm + 9)} ${8}H${px(xm)}"/>`;
+    if (text) labels += `<text class="axis axis--${esc(m.kind)}" x="${px(right ? xm + (flag ? 13 : 4) : xm - 4)}" y="${12}" text-anchor="${right ? "start" : "end"}">${esc(text)}</text>`;
+    lines += vline(xm, flag ? 2 : 15, h, `ref ref--${m.kind}`);
   }
   return svg(w, h, lines + labels);
 }
@@ -163,8 +166,11 @@ export function stepChart(o, w, h = 210) {
     s += `<text class="axis" x="${px(xt + 3)}" y="${h - 6}">${esc(yearOf(t.iso))}</text>`;
   }
   const xo = x(o.opening.iso);
-  s += vline(xo, padT - 8, y(0), "ref ref--opening");
-  s += `<text class="axis axis--opening" x="${px(xo + 4)}" y="${padT - 12}">${esc(o.opening.label)}</text>`;
+  // The opening carries the flag of the key to the symbols at the top of its line (as on the road).
+  const ft = padT - 22;
+  s += `<path class="flag" d="M${px(xo)} ${ft + 12}V${ft}H${px(xo + 9)}L${px(xo + 6.5)} ${ft + 3}L${px(xo + 9)} ${ft + 6}H${px(xo)}"/>`;
+  s += vline(xo, ft, y(0), "ref ref--opening");
+  s += `<text class="axis axis--opening" x="${px(xo + 13)}" y="${padT - 12}">${esc(o.opening.label)}</text>`;
   // Hit areas for the readout, one per step interval (under the lines, so the lines stay crisp)
   const edges = [o.from, ...o.steps.map((st) => st.date), o.to];
   o.steps.forEach((st, i) => {
@@ -179,9 +185,9 @@ export function stepChart(o, w, h = 210) {
   if (at) {
     const yc = y(at.committed);
     const yf = y(at.forecast);
-    const apart = Math.abs(yc - yf) >= 13;
+    const apart = Math.abs(yc - yf) >= 16;
     s += `<text class="lab" x="${px(xo + 5)}" y="${px(yc - 5)}">${esc(o.labels.committed)}</text>`;
-    s += `<text class="lab lab--fc" x="${px(xo + 5)}" y="${px(apart ? yf + 13 : yc + 9)}">${esc(o.labels.forecast)}</text>`;
+    s += `<text class="lab lab--fc" x="${px(xo + 5)}" y="${px(apart ? yf + 16 : yc + 12)}">${esc(o.labels.forecast)}</text>`;
   }
   const last = o.steps[o.steps.length - 1];
   if (last) s += `<text class="lab" x="${px(w - padR + 6)}" y="${px(y(last.committed) + 4)}">${esc(o.labels.end)}</text>`;
@@ -310,7 +316,7 @@ export function lineChart(o, w, h = 190) {
     const yr = y(r.v);
     s += `<line class="ref ${r.cls}" x1="${padL}" x2="${w - padR}" y1="${px(yr)}" y2="${px(yr)}"/>`;
     if (o.gutter) {
-      lastLabel = Math.max(yr + 4, lastLabel + 13);
+      lastLabel = Math.max(yr + 5, lastLabel + 16);
       s += `<text class="axis" x="${w - padR + 8}" y="${px(lastLabel)}">${esc(r.label)}</text>`;
     } else if (r.at === "start") s += `<text class="axis halo" x="${padL}" y="${px(yr - 5)}">${esc(r.label)}</text>`;
     else s += `<text class="axis" x="${w - padR}" y="${px(yr - 4)}" text-anchor="end">${esc(r.label)}</text>`;
