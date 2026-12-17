@@ -53,13 +53,25 @@
     s.h = r.height;
   };
 
+  // A function a scene handed over (measure, progress, near, a frame) that throws once the
+  // page runs is logged once and taken out; the loop goes on for everything else.
+  // (Film.part contains a fault during the scene's set-up.)
+  let part = '';               // the scene being set up, by name
+  const owner = new Map();     // frame function: its scene's name
+  const fault = (what, name, err) => {
+    console.error(`Film: a ${what} function${name ? ` of the ${name} scene` : ''} failed and is taken out.`, err);
+  };
+
   const measure = () => {
     state.vh = innerHeight;
     state.vw = root.clientWidth;
     root.style.setProperty('--vh', state.vh + 'px');
     scenes.forEach(place);
     themes.forEach(place);
-    for (const s of scenes) if (s.measure) s.measure(s.el, state);
+    for (const s of scenes) {
+      if (!s.measure) continue;
+      try { s.measure(s.el, state); } catch (err) { s.measure = null; fault('measure', s.part, err); }
+    }
   };
   Film.measure = () => { dirty = true; };
 
@@ -90,12 +102,16 @@
       if (near !== s.near) {
         s.near = near;
         s.el.classList.toggle('is-near', near);
-        if (s.onNear) s.onNear(near, s.el);
+        if (s.onNear) {
+          try { s.onNear(near, s.el); } catch (err) { s.onNear = null; fault('near', s.part, err); }
+        }
       }
       if (s.p !== s.sent) {
         s.sent = s.p;
         s.el.style.setProperty('--p', s.p.toFixed(4));
-        if (s.progress) s.progress(s.p, s.el, state);
+        if (s.progress) {
+          try { s.progress(s.p, s.el, state); } catch (err) { s.progress = null; fault('progress', s.part, err); }
+        }
       }
     }
 
@@ -107,7 +123,9 @@
       if (name) root.dataset.theme = name; else delete root.dataset.theme;
     }
 
-    for (const f of subs) f(state);
+    for (const f of subs) {
+      try { f(state); } catch (err) { subs.delete(f); fault('frame', owner.get(f), err); owner.delete(f); }
+    }
     requestAnimationFrame(step);
   };
 
@@ -116,14 +134,18 @@
      a quarter screen of the view. Put transforms on children, never on el itself. */
   Film.scene = (el, opts = {}) => {
     if (!el) return null;
-    const s = { el, pin: !!opts.pin, progress: opts.progress, onNear: opts.near, measure: opts.measure, damp: opts.damp, p: null, sent: null, near: null, top: 0, h: 0 };
+    const s = { el, pin: !!opts.pin, progress: opts.progress, onNear: opts.near, measure: opts.measure, damp: opts.damp, p: null, sent: null, near: null, top: 0, h: 0, part };
     scenes.push(s);
     dirty = true;
     return s;
   };
 
   /* Film.frame(fn): fn(state) on every frame; returns a function that stops it */
-  Film.frame = (fn) => { subs.add(fn); return () => subs.delete(fn); };
+  Film.frame = (fn) => {
+    subs.add(fn);
+    if (part) owner.set(fn, part);
+    return () => { owner.delete(fn); return subs.delete(fn); };
+  };
 
   /* Film.theme(el, name, { lead, trail }): html[data-theme=name] while the middle of the
      screen lies on el, or within lead (above it) or trail (below it) screen heights of it */
@@ -260,6 +282,7 @@
     const had = { scenes: scenes.length, themes: themes.length, subs: new Set(subs), splits: new Set(splits) };
     const watch = new MutationObserver(noop);
     watch.observe(root, { subtree: true, childList: true, characterData: true, characterDataOldValue: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'style', 'data-split'] });
+    part = name;
     try {
       fn();
     } catch (err) {
@@ -275,11 +298,12 @@
       }
       scenes.splice(had.scenes);
       themes.splice(had.themes);
-      for (const f of subs) if (!had.subs.has(f)) subs.delete(f);
+      for (const f of subs) if (!had.subs.has(f)) { subs.delete(f); owner.delete(f); }
       for (const el of splits) if (!had.splits.has(el)) splits.delete(el);
       dirty = true;
       console.error(`Film: the ${name} scene failed and stands still.`, err);
     } finally {
+      part = '';
       watch.disconnect();
     }
   });
@@ -859,6 +883,22 @@
         const lazy = $$('img[loading="lazy"]', sec);
         if (lazy.length) Film.inView(sec, (seen) => { if (seen) for (const img of lazy) img.loading = 'eager'; }, '0px 0px 150% 0px');
       }
+      // and once the page has loaded and is idle, the rest are fetched one at a time in
+      // the order of the page, so that on a slow line they are there before the visitor
+      // is (not with Save-Data or on 2g). The scenes have set their sizes by then.
+      if (!saveData && !/(^|-)2g$/.test(conn.effectiveType || '')) {
+        loaded.then(idle).then(async () => {
+          for (const img of $$('main img[loading="lazy"]')) {
+            if (img.complete) continue;
+            img.loading = 'eager';
+            await new Promise((r) => {
+              img.addEventListener('load', r, { once: true });
+              img.addEventListener('error', r, { once: true });
+              setTimeout(r, 8000);
+            });
+          }
+        });
+      }
 
       /* cursor ring and magnetic Reserve: fine pointers only */
       if (!Film.fine) return;
@@ -881,8 +921,13 @@
           summaryWord.style.transform = k ? `translate(${((dx / (d || 1)) * pull).toFixed(2)}px, ${((dy / (d || 1)) * pull).toFixed(2)}px)` : '';
         }
       }, { passive: true });
-      // it leaves with the pointer, and over the film's own controls it gives way to them
-      const gone = () => { if (ring) ring.classList.remove('is-on'); mouse.seen = false; };
+      // it leaves with the pointer (and Reserve lets go of it), and over the film's own
+      // controls it gives way to them
+      const gone = () => {
+        if (ring) ring.classList.remove('is-on');
+        if (summaryWord) summaryWord.style.transform = '';
+        mouse.seen = false;
+      };
       document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) gone(); });
       document.documentElement.addEventListener('mouseleave', gone);
       addEventListener('blur', gone);

@@ -113,11 +113,11 @@ paths.
 ## 5. The brand notes (`brand.html`)
 
 Half a page for the people at Borgo Santo who set the task, in English, in the first person singular (Bettina
-writes it; she will adjust the voice), plain and confident, about 400 words and never more than 480, set in the same
+writes it; she will adjust the voice), plain and confident, never more than 300 words in `<main>` (swatches and table counted), set in the same
 design so that the page itself is the specimen. Title: "Brand notes". It answers the brief's four points, then
 says what changed:
 
-- **Positioning in one line:** a hotel of twelve houses in a living village, shown through exactness and quiet;
+- **Positioning in the opening sentence, no section of its own:** a hotel of twelve houses in a living village, shown through exactness and quiet;
   nothing claims stars (an albergo diffuso has no star class in Tuscany, so the level has to show in the details).
 - **Tone:** quiet, exact, host-like; concrete nouns and numbers instead of adjectives; the houses by their names;
   English and Italian written for each language, not translated.
@@ -126,16 +126,17 @@ says what changed:
 - **Typefaces:** one family for reading and display (Hanken Grotesk, light at display size), Instrument Serif
   Italic only for Italian words and place names; both open-licensed and hosted with the site.
 - **Imagery:** the land first, then the houses and the table; one picture at a time, mounted on paper like a print,
-  with a caption and the photographer's name; never text on a photograph; no AI images of the place.
-- **What stays:** the wordmark (set in ink instead of pale sage), the names of the houses, the photographs.
+  with a caption and the photographer's name; no text on a photograph except the film's subtitle on the opening; no AI images of the place.
+- **Imagery and motion:** the page cut like a slow film, in one sentence under Imagery.
+- **What stays:** no section; only the wordmark, now in ink, in a table cell.
 - **What changed**, as a short two-column table, before and after. Only these figures may be used for "before":
   the first screen is a 43.2 MB, 60-second video whose poster frame is plain black; titles in The Seasons and all
   other text in IvyPresto Display (two serifs from an Adobe Fonts kit), body text at 15 px in a light weight; a sage
   and stone palette (#657063 for titles, buttons and the footer, #B3BDB6 for the wordmark); text set over
   photographs; the first screen does not say what an albergo diffuso is; the houses appear only on an inner page.
   "After" comes from the new page as built (measure the first load with the tool and state it).
-- **What Borgo Santo would need to supply:** photographs of every house, the CIN, which two places count as the two
-  restaurants, and confirmation of the house count.
+- **What Borgo Santo would need to supply:** not in the notes (not asked for); kept under open points in
+  `briefs/home-page-notes.md`.
 
 Do not mention trackers, consent, e-mail security, the platform vendor, review scores or the owners.
 

@@ -8,8 +8,8 @@
  *  3. no dash between clauses, no exclamation mark, no ellipsis, no straight apostrophe; British spelling;
  *  4. every photograph's credit reads "Photograph: …" (English) or "Fotografia: …" (Italian), and the hotel's
  *     film has one credit, "Film: Borgo Santo", in both languages;
- *  5. brand.html: at most 550 words in <main>, and a Motion note of at most 60 words; it loads no script
- *     and not the film sheet.
+ *  5. brand.html: at most 300 words in <main>; the five parts the task asks for (tone, colours, typefaces,
+ *     imagery, what changed); written in the first person; it loads no script and not the film sheet.
  * On the opening film (index.html and it.html):
  *  6. five photographs, each with alt text, a caption and a credit, in the same order in both languages;
  *     1920 x 1080 originals from the CDN path the page already uses, with the hero's srcset; at most one of them
@@ -266,14 +266,26 @@ test('every photograph\'s credit reads "Photograph: …" or "Fotografia: …", a
   }
 });
 
-test("brand notes: at most 550 words in <main>, and a Motion note of at most 60 words", () => {
+test("brand notes: at most 300 words in <main>, the five parts the task asks for, in the first person", () => {
   const main = textOf((/<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(BRAND.source) || [])[1] || "");
-  assert.ok(words(main).length <= 550, `${words(main).length} words in <main>`);
-  const note = /<section\b[^>]*aria-labelledby="n-motion"[^>]*>([\s\S]*?)<\/section>/i.exec(BRAND.source);
-  assert.ok(note, "a Motion note");
-  const body = textOf(note[1].replace(/<h2\b[\s\S]*?<\/h2>/i, ""));
-  assert.ok(words(body).length > 0 && words(body).length <= 60, `${words(body).length} words in the Motion note`);
-  assert.match(body, /\bI\b/, "written in the first person");
+  assert.ok(words(main).length <= 300, `${words(main).length} words in <main>`);
+  // the task's order: tone, colours, typefaces, imagery, then what changed
+  let last = -1;
+  for (const id of ["n-tone", "n-colours", "n-type", "n-images", "n-changed"]) {
+    const at = BRAND.source.search(new RegExp(`<h2\\b[^>]*\\sid="${id}"`));
+    assert.ok(at > last, `a heading with id ${id}, after the one before it`);
+    last = at;
+  }
+  assert.match(main, /\bI\b/, "written in the first person");
+  // the specimen: six colours with their values, two type specimens, and the before-and-after table
+  assert.equal((BRAND.source.match(/<li class="swatch\b/g) || []).length, 6, "six swatches");
+  assert.equal((BRAND.source.match(/<p class="hex">#[0-9A-F]{6}<\/p>/g) || []).length, 6, "six hex values");
+  assert.equal((BRAND.source.match(/<div class="specimen">/g) || []).length, 2, "two type specimens");
+  const table = (/<table class="changes">([\s\S]*?)<\/table>/.exec(BRAND.source) || [])[1] || "";
+  assert.match(table, /<caption\b/, "the table has a caption");
+  assert.equal((table.match(/<th scope="col"/g) || []).length, 2, "Before and After as column headings");
+  assert.ok((table.match(/<tr>/g) || []).length >= 5, "a heading row and at least four rows");
+  assert.match(table, /First load without the film: about \d+&nbsp;KB at 1440&nbsp;px, \d+&nbsp;KB on a phone\./, "the first load, as measured");
 });
 
 test("brand.html loads no script and not the film sheet", () => {

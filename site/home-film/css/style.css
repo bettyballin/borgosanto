@@ -2102,6 +2102,111 @@ main > .section:last-child {
   .odo {
     display: none;
   }
+
+  /* Brand notes: the half page of text, with its swatches, specimens and
+     table, on one sheet of A4. A narrow label column, small type, flat chips. */
+  body:has(.notes) .skip-link,
+  body:has(.notes) .site-nav,
+  body:has(.notes) .site-footer {
+    display: none;
+  }
+
+  body:has(.notes) .site-header {
+    padding-block: 0.75rem;
+  }
+
+  .notes {
+    padding-block: 0.5rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .notes-title {
+    font-size: 2rem;
+  }
+
+  .notes-lede {
+    max-width: none;
+    margin-top: 0.375rem;
+    font-size: 1.0625rem;
+  }
+
+  .note {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    break-inside: avoid;
+  }
+
+  .note-label {
+    grid-column: 1;
+  }
+
+  .note-body {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .note-body > p {
+    max-width: none;
+  }
+
+  .note .swatches {
+    grid-column: 2;
+  }
+
+  .swatches {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .swatch {
+    grid-column: auto;
+  }
+
+  /* the colours are the content here, so they print as they are */
+  .swatch-chip {
+    aspect-ratio: 5 / 2;
+    margin-bottom: 0.25rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .swatch-name {
+    font-size: 0.8125rem;
+  }
+
+  .hex {
+    font-size: 0.6875rem;
+  }
+
+  .specimen {
+    margin-top: 0.5rem;
+    padding-top: 0.375rem;
+  }
+
+  .specimen-line {
+    margin-top: 0.125rem;
+    font-size: 1.5rem;
+  }
+
+  .specimen-line.voce {
+    font-size: 1.68rem;
+  }
+
+  .changes {
+    margin-top: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .changes th,
+  .changes td {
+    padding-block: 0.3125rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

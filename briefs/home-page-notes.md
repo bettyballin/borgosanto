@@ -14,7 +14,7 @@ Files: site/home/index.html, it.html, brand.html, css/style.css, js/main.js, js/
   Every alt is a full sentence; the houses are named as houses ("In Patrizia", "Nella casa Patrizia").
 - Stoppia is #A28148, not #B8975A: 3.2:1 on Biancana, used only for the three large figures.
 - Italian: "voi" throughout, "Fuori porta" for "Out on the land", capacity as "N ospiti".
-- Brand notes (about 470 words, hex values and labels counted): "not graded like a hotel" because BRIEF §4 bans
+- Brand notes (cut on 17 December to the half page the task asks for: at most 300 words with hex values and labels counted, in the task's order, with print rules for one sheet of A4; what follows describes the longer first version): "not graded like a hotel" because BRIEF §4 bans
   "stars"; pictures "stand alone" with "a credit", as prints are paired and ten of twelve credits read Borgo Santo.
 
 ## Motion (briefs/home-motion.md; the reasons in its section 8)
@@ -35,6 +35,5 @@ Files: site/home/index.html, it.html, brand.html, css/style.css, js/main.js, js/
 - The page counts Osteria Il Pozzo and La Bottega di Licia as the two restaurants, as the mock-up did.
 - The figures and The houses both give 30 to 120 m² and two to five guests, as their briefs ask; one could vary.
 - The Italian needs one read by a native speaker, the link formula "Di più su …" above all.
-
-## What Borgo Santo would need to supply
-- Photographs of every house; the CIN; which two places count as the two restaurants; confirmation of the house count.
+- What Borgo Santo would need to supply (no longer in the brand notes): photographs of every house; the CIN; which
+  two places count as the two restaurants; confirmation of the house count; a lighter web cut of the film.

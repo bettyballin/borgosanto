@@ -818,9 +818,11 @@ html[data-theme="dusk"] {
     width: 2.5rem;
     height: 2.5rem;
     margin: -1.25rem 0 0 -1.25rem;
-    border: 1px solid #fff;
+    /* two hairlines, dark within and light without, so the edge holds on paper, on ink
+       and on the mid-greys of a photograph, where a blended single line disappears */
+    border: 1px solid rgb(14 17 19 / 0.75);
     border-radius: 50%;
-    mix-blend-mode: difference;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75);
     pointer-events: none;
     opacity: 0;
     /* js/film.js places the ring with the translate property; scale then grows it in place */

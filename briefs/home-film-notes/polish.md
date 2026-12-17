@@ -70,7 +70,7 @@ Proof of no change, before against after:
 Still open:
 - Comments in index.html and it.html (the pool, the last shot, the credits) and in css/style.css (section 25) still name `css/scenes/` and `js/scenes/`. This round could change only the links and scripts in those files, and css/style.css had to stay byte for byte.
 - When the table fails, its pale words “a tavola” still stand behind the prints, as they did with table.js missing: they wait for `html.motion` only. They are decoration and hide no text.
-- A frame callback (`Film.frame`) that throws once the page is running still stops the frame loop for every scene. `Film.part` contains faults during setup only.
+- A frame callback (`Film.frame`) that throws once the page is running still stops the frame loop for every scene. `Film.part` contains faults during setup only. (Fixed in finish round 3: see below.)
 
 ## Finish round 3: engine
 
@@ -90,4 +90,22 @@ Left, with reason:
 - VoiceOver reading split headings word by word (Film.split): depends on a hand test with Safari and VoiceOver, which cannot be run here.
 - iPad second film: optional; written down above instead.
 
-Status: items 2 (title card, early photographs), 3 and 4 next.
+- Item 2, title card on a slow CDN (js/film.js, opening(), "1. Title card"; css/film.css F3.5; the wordmark's img in index.html and it.html). The card plays only once its wordmark is there; without it by 1.5 s it stays bare paper (no hairline or place line alone) and lifts as soon as the first photograph is decoded. The lift waits for the photograph up to just before the CSS failsafe (4.4 s on the card's own `overture-gone` clock, read with getAnimations; 3.2 s where that is missing), no longer a fixed 3.2 s. The subtitle, cue and controls wait for `.film-ui.is-lit`, set when the first photograph is decoded or the film plays; `:focus-within` shows them at once. The inline `onerror` that set a half card is gone from the wordmark (EN and IT). Measured with the CDN held back by request interception: wordmark 8 s and photograph 9.6 s: card bare paper, lift at 4.7 s, no subtitle or controls until the photograph at 12.3 s. Wordmark quick, photograph 7 s: card whole, lift at 5.0 s (was about 3.5), words after the photograph. Normal line: lift at 2.1 s, as before.
+- Item 2, photographs asked for too late (js/film.js, pagePieces(), after the per-section watch): after load and idle, every `main img[loading="lazy"]` not yet loaded is set eager one at a time in page order (not with Save-Data or on 2g). Measured at 1440 without scrolling: all 12 scene photographs loaded within 20 s, 15 image requests, no file fetched twice. The scenes must have set their sizes before load (setup or first measure), or a file is fetched twice. The slate box under an empty abbey stage is the stage's own `--mat`; not changed.
+
+- Item 3, magnetic Reserve (js/film.js, pagePieces(), gone()): gone() now also clears the word's transform, and its 0.7 s transition carries it back. Measured at 1440 after leaving the window to the right and through the top: inline transform empty, drawn offset 0.00, 0.00 after 1.2 s (was +2.7, 0 and +5, -2.5).
+- Item 3, cursor ring (css/film.css, `.motion .film-ring`): the white line with `mix-blend-mode: difference` is replaced by two hairlines, `border: 1px solid rgb(14 17 19 / 0.75)` within and `box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75)` without. Still placed with the translate property and grown with scale. Measured at 1440 (film paused, screenshots with and without the ring, 72 points round the circle, the strongest pixel of the edge against the same pixel without the ring): contrast ratio median, before and after: header over the film 5.5 / 5.1, film middle 1.9 / 3.1, paper 9.8 / 4.8, houses plate 2.0 / 3.2, ink (dusk) 8.3 / 5.5, the dusk village print 3.6 / 3.9, the abbey pan 2.8 / 3.2; the 10th percentile rose from 1.2 to 1.8 on mid-greys. Ring centre equals the pointer over a link (scale 1.8, 72 px) and at 1430, 890.
+
+- Item 4, faults after set-up (js/film.js core: `fault`, `part`, `owner`, measure(), step(), Film.scene, Film.frame, Film.part). A measure, progress or near function handed to Film.scene, or a function handed to Film.frame, that throws is logged once with its scene's name ("Film: a progress function of the pool scene failed and is taken out.") and dropped; the loop goes on. Film.part names the scene being set up, so its scenes and frames carry the name. Proved with throws planted from outside the page (injected before the page's scripts, nothing in the site): a progress and a near function of the pool, a measure of the abbey pan and the houses' frame function. Each was logged once, and scrolling the whole page on, the other scenes' --p, the header, the dusk theme, the credits and the cursor ring all kept moving; the loop was still running at the end.
+
+Final checks (after every edit):
+- `node --check` js/film.js and js/main.js: pass. `HOME_DIR=site/home-film node --test tests/`: 88 of 88 pass; tests/home.test.mjs unchanged.
+- Motion on, EN and IT at 1440x900, 1280x720, 768x1024, 390x844 and 320x640, scrolled down and back up: 0 console errors, 0 failed requests, sideways overflow 0 at every stop, is-open reached, the hotel's film playing at 1440 (readyState 4, 1.5 s of film in 1.5 s) and at 1280 and 768; phones get the photographs. Page heights: 23693 / 23849 at 1440, 19613 / 19653 at 390 (the noon copy pass changed them since the merge report).
+- Still page against site/home, 1440x900 and 390x844, EN and IT, with reduced motion, with JavaScript off and with js/film.js blocked: no class on html, no inline style, the same height, and 0 differing pixels in full-page screenshots with the CDN's pictures blocked (with pictures the reference does not even repeat against itself: image decoding).
+
+Left for the next steps:
+- VoiceOver word by word in split headings: needs the hand test in Safari.
+- On a slow CDN the card still lifts on to the empty film frame when the first photograph is late, because the CSS failsafe takes the card at 4.5 s; only the words and controls now wait. A wordmark that arrives after 1.5 s still starts the card where it stands (the inline onload).
+- The 1280 credits finding (Pause on the O of SANTO) and the rest of review-film belong to the look and composition fixer. The scenes' sizes (N2) must be written at set-up or first measure, before load, or the idle warm-up fetches a file twice.
+
+Status: done.
