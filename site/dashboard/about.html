@@ -1,45 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>How this was made · From building site to first sellable night</title>
-  <meta name="description" content="How the work-sample dashboard for a portfolio under construction was made, and what it does not do yet.">
-  <link rel="preload" href="../home/fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How this was made · This morning at Borgo Montecalendro</title>
+<meta name="description" content="How the work-sample dashboard of an invented albergo diffuso was made: the situation, the made-up records, the counting, the tests. Made-up data.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../home/fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../home/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/about.js"></script>
 </head>
 <body class="about-page">
-  <header class="top">
-    <div class="top__id">
-      <p class="label">Borgo Montecalendro · Montecalendro</p>
-      <p class="top__title">From building site to first sellable night</p>
-    </div>
-    <div class="top__meta">
-      <p class="madeup">Made-up data</p>
-      <a class="top__link" href="./">Back to the dashboard</a>
-    </div>
-  </header>
+<header class="mast"><p class="name it">Borgo Montecalendro</p><p class="date"><a href="index.html">Back to this morning</a></p><p class="tag">Made-up data</p></header>
+<main id="main">
+<div class="head"><h1>How this was made</h1></div>
 
-  <main class="about">
-    <h1>How this was made</h1>
+<section class="ab grid" aria-labelledby="ab-task">
+<h2 class="label" id="ab-task">The task</h2>
+<div class="ab-text">
+<p>Borgo Santo asked for a dashboard that gives its team, at a glance, what it needs to know about properties under acquisition, under construction or already operating. This one shows the houses that are already open and take guests.</p>
+</div>
+</section>
 
-    <h2 class="h h--small">Why “under construction”</h2>
-    <p>I chose the building site because it is where decisions are most expensive to put off. A slip in the works does not stay on site: it becomes nights that cannot be sold, guests to move, and a season that opens without the rooms it was planned with. So the screen joins the building site to the first night that can be sold, and asks every week: will we open what we promised, inside the budget, and what needs a decision now?</p>
+<section class="ab grid" aria-labelledby="ab-why">
+<h2 class="label" id="ab-why">Why “already operating”</h2>
+<div class="ab-text">
+<p>Because an open hotel needs a decision every morning. Who arrives tonight, is the month earning what was planned, which nights are still free to sell, and what cannot wait until tomorrow: a manager, a receptionist or the owner should read the answers in under a minute, in plain words.</p>
+</div>
+</section>
 
-    <h2 class="h h--small">What is invented and what is real</h2>
-    <p>Everything specific is invented: the town, the buildings, the dates, the money, the bookings and the people behind the roles. What follows real practice is the frame: the Italian procedures and roles as the glossary explains them, and statutory terms only where the research found a source for them. Where a rule is my own choice, the footer says so.</p>
+<section class="ab grid" aria-labelledby="ab-made">
+<h2 class="label" id="ab-made">Made up</h2>
+<div class="ab-text">
+<p>Borgo Montecalendro, its town, its houses, its guests and every figure on the screen are invented. They describe no real place or business.</p>
+<p>The records (stays, prices, the plan, reviews and repairs) are written by a small program with a seeded random generator. It writes the same file on every run, and a test fails if the file has been changed by hand.</p>
+</div>
+</section>
 
-    <h2 class="h h--small">How it was made with AI</h2>
-    <p>AI agents researched the domain, generated the dataset from explicit rules, and wrote the calculation model and its tests. Other agents checked that work independently. A separate program recomputed 290 figures and found one difference, resolved as a question of definition. To test the tests, 26 deliberate faults were put into the model; at first the tests missed 11, so tests were added until every fault was caught. An agent also built this screen from a written brief; another reviewed it. The suite now holds 52 tests, all passing. Three web searches checked that the invented names belong to no real place or business.</p>
+<section class="ab grid" aria-labelledby="ab-count">
+<h2 class="label" id="ab-count">How the figures are counted</h2>
+<div class="ab-text">
+<p>A second program, the model, reads the records and counts every figure and writes every sentence <a href="index.html">the screen</a> prints. Its rules were written down before the screen was drawn: each house is let whole, so one booking fills it; a house under repair is not open; the month is the nights already stayed plus those booked, set against the plan and against last year on the same date.</p>
+<p class="ab-example" id="ab-example" hidden></p>
+</div>
+</section>
 
-    <h2 class="h h--small">What the screen does not do yet</h2>
-    <p>It does not check unpaid certificates, because the data records no payment dates, nor the expiry of permits, because no permit carries a grant date yet. The sellable-keys chart counts each key from its own date and does not model the reception those keys depend on; the header states that dependency in words instead.</p>
+<section class="ab grid" id="ab-words-s" aria-labelledby="ab-words" hidden>
+<h2 class="label" id="ab-words">Plain words and trade terms</h2>
+<div class="ab-text"><dl class="words" id="ab-words-list"></dl></div>
+</section>
 
-    <h2 class="h h--small">With real data</h2>
-    <p>The certificates and permits would come from the team’s own records, and the screen would not change.</p>
+<section class="ab grid" aria-labelledby="ab-ai">
+<h2 class="label" id="ab-ai">Made with AI</h2>
+<div class="ab-text">
+<p>Built with the help of AI (Claude), under my direction. I asked for a screen that can be read at a glance, in plain words and large type, and turned down two versions that were hard to read. Claude proposed the situation and wrote the generator, the model, the screen and the tests.</p>
+<p><span id="ab-tests">65</span> tests check the work: that the records are believable and reproducible, that the main figures come out the same when counted a second way, and that the screen prints only what the model produced, in type large enough to read.</p>
+</div>
+</section>
 
-  </main>
+<section class="ab grid" aria-labelledby="ab-real">
+<h2 class="label" id="ab-real">With real records</h2>
+<div class="ab-text">
+<p>A real version would read the booking system (stays and arrivals), the price calendar (prices and minimum stays), the review inbox (scores and answers) and the repair list. The screen would stay the same; only the file it reads would change.</p>
+</div>
+</section>
+</main>
+<footer class="foot"><span>Made-up data.</span><span>A concept by Bettina Ballin</span></footer>
 </body>
 </html>

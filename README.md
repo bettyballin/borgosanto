@@ -4,7 +4,8 @@ Work sample for the **Digital Marketing, Technology & AI Specialist** applicatio
 an albergo diffuso in Chiusure (Asciano, Siena). Current site: <https://www.borgosanto.com>
 
 **Status:** the home page (direction A, English and Italian) exists in two versions: as a slow film in `site/home/`
-and standing still in `site/home-still/`. The brand notes are `site/home/brand.html`. The dashboard is in `site/dashboard/`,
+and standing still in `site/home-still/`. The brand notes are `site/home/brand.html`. The dashboard is in `site/dashboard/`
+(the situation “already operating”: one morning at an invented albergo diffuso of ten houses),
 the 90-day page in `print/90-days/` (HTML and a one-page PDF). All are checked. The front page `index.html` links to these five.
 Published with GitHub Pages; only the front page, `site/` and `print/90-days/` are served (see `_config.yml`).
 
@@ -41,17 +42,18 @@ developing over time a second hotel, villas and new restaurants. On one page, te
 | `site/` | The pages that go online: home page (two versions), brand notes, dashboard. |
 | `site/home/` | The concept home page: `index.html` (English), `it.html` (Italian), `brand.html` (brand notes, half a page), `css/style.css` and `js/main.js` (the page as it stands still; the reservation chooser), `css/film.css` and `js/film.js` (the page as a slow film: the opening, the scenes, the prints beside the house names, the cursor ring; the page is complete without them), fonts hosted with the site (SIL Open Font License, licences in `fonts/`). The hotel's film and photographs are linked from the hotel's own server, never copied. |
 | `site/home-still/` | The home page standing still: the calm version from before the film (`js/motion.js` holds its light entrances). Its brand link leads to `site/home/brand.html`. |
-| `site/dashboard/` | The dashboard: `index.html`, `about.html` (how it was made), `css/style.css`, `js/app.js` (loads and draws), `js/render.js` and `js/charts.js` (pure, tested in node), `js/icons.js` (the symbols and their key) and `js/disclose.js` (info boxes and dropdowns). |
-| `site/dashboard/data/portfolio.json` | The made-up portfolio the dashboard shows. It holds only what a project team records; nothing derived. |
-| `site/dashboard/js/model.js` | Pure functions that derive every figure on the dashboard from the dataset. |
-| `tests/` | `npm test`: proves that the dataset is coherent, that the model computes what it claims, that the dashboard prints only figures from the model, that the 90-day page keeps its copy rules and fits one A4 page, and that the home page keeps its copy rules, its alt texts, captions and credits, and the limits on its motion (`tests/home.test.mjs`). |
+| `site/dashboard/` | The dashboard, “This morning at Borgo Montecalendro” (the situation “already operating”): `index.html`, `about.html` (how it was made), `css/style.css`, `js/app.js` (loads the records, draws the screen, opens the info texts and the house details), `js/render.js` (all the markup: the blocks, the chart of the next two weeks, the plan of the village; pure, tested in node) and `js/about.js` (the two figures on the about page). |
+| `site/dashboard/data/portfolio.json` | The made-up records the dashboard reads: ten houses, their stays, prices and minimum stays, reviews, repairs and the plan. It holds only what a hotel records; nothing derived. Written by `tools/dashboard-data/make.mjs`, never edited by hand. |
+| `site/dashboard/js/model.js` | Pure functions that count every figure and write every sentence on the dashboard from the records (`buildView`). |
+| `tools/dashboard-data/` | `make.mjs` writes the made-up records from a fixed seed (`--check` compares the file with what it would write); `view.mjs` prints what the model makes of them (`--keys`, or a path such as `month`). |
+| `tests/` | `npm test`: proves that the dashboard’s records are believable and reproducible, that the model counts what it claims, that the screen prints only what the model produced and draws every night and every house in the state the records give it, that the 90-day page keeps its copy rules and fits one A4 page, and that the home page keeps its copy rules, its alt texts, captions and credits, and the limits on its motion (`tests/home.test.mjs`). |
 | `print/` | The 90-day page (`print/90-days/`, HTML source and its one-page PDF). Linked from the front page. |
 | `briefs/` | Specifications for each build and the notes that come back from it (home page, dashboard, 90-day page). Never published. |
 | `shots/` | Screenshots and check reports written by `tools/shot.mjs`. Never published. |
-| `mockups/` | Three alternative first screens for the home page (`a-crete`, `b-case`, `c-libro`) and the brief they were built from (`BRIEF.md`). Working material, never published. |
+| `mockups/` | Three alternative first screens for the home page (`a-crete`, `b-case`, `c-libro`) and the brief they were built from (`BRIEF.md`); `dashboard-2/` holds three concepts for the operating dashboard (`a` the village plan, `b` the reservation book, `c` the morning brief) and the reference that was built (`final`). Working material, never published. |
 | `tools/shot.mjs` | Opens a page in the installed Chrome at phone and desktop size, saves screenshots and reports faults (overflow, contrast, images, bytes). `--reduced-motion` opens it as a visitor who has asked for reduced motion; `--full` scrolls through the page and waits up to 3 s for the entrances to finish before the full-page screenshot. No dependencies. |
 | `research/` | Background dossiers: audit of the current site, the project and the place, benchmarks, domain notes, fact-check. Working material, never published. |
-| `cuts/` | Frozen states for comparison, never published: `1` and `2` (first and second cut of the film page), `dashboard-0` (the dashboard before the readability round). |
+| `cuts/` | Frozen states for comparison, never published: `1` and `2` (first and second cut of the film page), `dashboard-0` and `dashboard-1` (the earlier dashboard for the situation “under construction”, before and after its readability round; its brief and notes are `briefs/dashboard-construction*.md`). |
 | `tools/look/` | Capture and measuring helpers that drive the installed Chrome: health check (`quick.mjs`), walks and strips, text sizes (`text-sizes.mjs`), the hover test of the house names (`houses-hover.mjs`), first-load weight (`first-load.mjs`). No dependencies. |
 | `_config.yml` | Tells GitHub Pages which folders to leave out: everything except the front page, `site/` and `print/90-days/`. |
 | `tools/publish/` | `check.mjs` lists what may be read online and checks it (every page `noindex`, no link that leaves the published part, the front page's five links); `build.sh` copies exactly that part into `_site/` for a host that must not see the working material. |

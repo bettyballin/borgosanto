@@ -1,212 +1,83 @@
-/**
- * @file Browser glue: loads the data, calls buildView, renders, and wires the building detail,
- * the evidence, the chart tooltips, and (through disclose.js) the info boxes, the key to the symbols
- * and the dropdowns. All markup comes from render.js; this file prints no figure.
- */
+// Loads the made-up records, builds the view, draws the screen and wires the info buttons and the house details.
+// All markup comes from render.js and every figure from model.js; this file prints none.
+// ?open=house opens the house of the most urgent decision, ?open=info the info text of the book (for captures).
 import { buildView } from "./model.js";
-import { createScreen } from "./render.js";
-import { glyph } from "./icons.js";
-import { initDisclosure } from "./disclose.js";
+import { renderMasthead, renderMain, failed } from "./render.js";
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const main = $("#main");
-const foot = $("#foot");
-const detail = $("#detail");
-const evidence = $("#evidence");
-const tip = $("#tip");
-let screen = null;
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
-// ---------------------------------------------------------------------------------------------
-// Charts are drawn at the width their slot has on screen, and again when that width changes.
-// ---------------------------------------------------------------------------------------------
+function fail() {
+  $("#main").innerHTML = failed();
+}
 
-function drawCharts(root) {
-  if (!screen) return;
-  for (const el of root.querySelectorAll("[data-chart]")) {
-    const w = Math.floor(el.clientWidth);
-    // Room to the left of the slot, up to the edge of the window: a label may run into it.
-    const room = Math.max(0, Math.floor(el.getBoundingClientRect().left));
-    const key = `${w}:${room}`;
-    if (!w || el.dataset.drawnAt === key) continue;
-    el.dataset.drawnAt = key;
-    el.innerHTML = screen.chart(Number(el.dataset.chart), w, room);
+function setOpen(button, open) {
+  const target = document.getElementById(button.getAttribute("aria-controls"));
+  if (!target) return;
+  target.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+}
+/** One info text and one house open at a time. */
+function toggle(button) {
+  const open = button.getAttribute("aria-expanded") !== "true";
+  const kind = button.classList.contains("hn") ? ".hn" : ".info";
+  if (open) $$(`${kind}[aria-expanded="true"]`).forEach((b) => b !== button && setOpen(b, false));
+  setOpen(button, open);
+}
+/** Esc closes whatever is open; focus goes back to the button whose text or detail held it. */
+function closeAll() {
+  const active = document.activeElement;
+  const open = $$('[aria-expanded="true"]');
+  const back = open.find((b) => active && document.getElementById(b.getAttribute("aria-controls"))?.contains(active));
+  open.forEach((b) => setOpen(b, false));
+  if (back) back.focus();
+}
+
+/** The plan keeps its words readable at any width: --k is how much the drawing is scaled on screen. */
+function fitPlans() {
+  for (const svg of $$("svg.plan")) {
+    const w = svg.getBoundingClientRect().width;
+    if (w) svg.style.setProperty("--k", (w / svg.viewBox.baseVal.width).toFixed(3));
   }
 }
 
-let pending = false;
-const redraw = () => {
-  if (pending) return;
-  pending = true;
-  requestAnimationFrame(() => {
-    pending = false;
-    drawCharts(document);
+function wire() {
+  if (globalThis.ResizeObserver) new ResizeObserver(fitPlans).observe($("#main"));
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".info, .hn");
+    if (b) { toggle(b); return; }
+    const c = e.target.closest(".close");
+    if (c) {
+      const owner = $(`[aria-controls="${c.closest(".detail").id}"]`);
+      setOpen(owner, false);
+      owner.focus();
+    }
   });
-};
-
-// ---------------------------------------------------------------------------------------------
-// Dialogs: the building detail and the evidence. Both are modal <dialog>s: Escape closes the
-// top one, focus moves in and goes back to the control that opened it.
-// ---------------------------------------------------------------------------------------------
-
-const openers = new Map();
-
-/** Whether a popover is showing (with or without native popover support). */
-const boxShown = (box) => {
-  if (box.hidden) return false;
-  try {
-    return box.matches(":popover-open");
-  } catch {
-    return true;
-  }
-};
-
-function open(dialog, html, opener) {
-  hideTip();
-  const body = $(".dlg__body", dialog);
-  body.innerHTML = html;
-  if (!dialog.open) {
-    openers.set(dialog, opener || document.activeElement);
-    dialog.showModal();
-  }
-  body.scrollTop = 0;
-  drawCharts(dialog);
-  const close = $("[data-close]", dialog);
-  if (close) close.focus();
-}
-
-for (const dialog of [detail, evidence]) {
-  dialog.addEventListener("close", () => {
-    hideTip();
-    let back = openers.get(dialog);
-    openers.delete(dialog);
-    // Opened from a figure inside an info box: the box closed when the dialog opened, so the
-    // focus goes back to the button of that box.
-    const box = back && back.closest && back.closest("[popover]");
-    if (box && !boxShown(box)) back = document.querySelector(`[popovertarget="${box.id}"]`) || back;
-    if (back && back.isConnected) back.focus();
-  });
-  // A press on the backdrop (outside the body) closes the dialog.
-  dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close();
-  });
-}
-
-function openBuilding(id, opener) {
-  if (evidence.open) evidence.close();
-  open(detail, screen.building(id), opener);
-}
-
-function openEvidence(button) {
-  open(evidence, screen.evidence(Number(button.dataset.evidence)), button);
-}
-
-document.addEventListener("click", (e) => {
-  if (!screen) return;
-  const ev = e.target.closest("[data-evidence]");
-  if (ev) {
-    openEvidence(ev);
-    return;
-  }
-  const b = e.target.closest("[data-building]");
-  if (b) {
-    openBuilding(b.dataset.building, b);
-    return;
-  }
-  // A link to a dropdown on the page opens it (the header's alerts line).
-  const jump = e.target.closest('a[href^="#"]');
-  if (jump) {
-    const target = document.getElementById(jump.getAttribute("href").slice(1));
-    if (target && target.tagName === "DETAILS") target.open = true;
-  }
-  const close = e.target.closest("[data-close]");
-  if (close) {
-    close.closest("dialog").close();
-    return;
-  }
-  // A press anywhere else on a row that stands for a building opens it too (mouse convenience;
-  // the keyboard uses the name button of the row).
-  const row = e.target.closest("[data-row-building]");
-  if (row && !e.target.closest("button, a, summary, details, .ib, [popover]")) openBuilding(row.dataset.rowBuilding, $("[data-building]", row));
-});
-
-// ---------------------------------------------------------------------------------------------
-// Tooltips: a readout for chart marks. They add detail; every value is also in a table view.
-// ---------------------------------------------------------------------------------------------
-
-function showTip(el, x, y) {
-  const text = el.getAttribute("data-tip");
-  if (!text) return;
-  const host = el.closest("dialog") || document.body;
-  if (tip.parentNode !== host) host.append(tip);
-  tip.textContent = text;
-  tip.hidden = false;
-  const r = tip.getBoundingClientRect();
-  const left = Math.min(window.innerWidth - r.width - 8, Math.max(8, x + 14));
-  const top = y + 18 + r.height > window.innerHeight ? y - r.height - 12 : y + 18;
-  tip.style.left = `${left}px`;
-  tip.style.top = `${top}px`;
-}
-
-function hideTip() {
-  tip.hidden = true;
-}
-
-document.addEventListener("pointermove", (e) => {
-  const el = e.target.closest && e.target.closest("[data-tip]");
-  if (el) showTip(el, e.clientX, e.clientY);
-  else if (!tip.hidden) hideTip();
-});
-document.addEventListener("pointerleave", hideTip);
-document.addEventListener("scroll", hideTip, { passive: true, capture: true });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") hideTip();
-});
-
-// ---------------------------------------------------------------------------------------------
-// Start
-// ---------------------------------------------------------------------------------------------
-
-/** One plain sentence in place of the dashboard. */
-function fail(sentence) {
-  screen = null;
-  main.innerHTML = `<p class="failed" role="alert">${sentence}</p>`;
-  foot.innerHTML = "";
-  main.removeAttribute("aria-busy");
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
 }
 
 async function start() {
-  let data;
+  let view;
   try {
     const res = await fetch("data/portfolio.json");
-    if (!res.ok) throw new Error(res.statusText);
-    data = await res.json();
-  } catch (err) {
-    fail("The portfolio data could not be loaded: open this page through a web server, not as a file.");
+    if (!res.ok) throw new Error(`data/portfolio.json: ${res.status}`);
+    view = buildView(await res.json());
+    $("#mast").innerHTML = renderMasthead(view);
+    $("#main").innerHTML = renderMain(view);
+    $("#asof").textContent = view.meta.asOfText;
+  } catch {
+    // the reason stays out of the console: the page says in words that the figures did not load
+    fail();
     return;
   }
-  try {
-    const view = buildView(data);
-    screen = createScreen(view, data);
-    const top = screen.top();
-    $("[data-slot=title]").textContent = top.title;
-    $("[data-slot=place]").textContent = top.place;
-    $("[data-slot=asof]").textContent = top.asof;
-    main.innerHTML = screen.page();
-    foot.innerHTML = screen.footer();
-    document.body.insertAdjacentHTML("beforeend", screen.key());
-    const keyOpen = $("[data-slot=key]");
-    if (keyOpen) {
-      keyOpen.insertAdjacentHTML("afterbegin", glyph("key"));
-      keyOpen.hidden = false;
-    }
-  } catch (err) {
-    fail("The portfolio data was loaded but could not be read, so the dashboard cannot be drawn.");
-    return;
+  wire();
+  const open = new URLSearchParams(location.search).get("open");
+  if (open === "house") {
+    const id = view.decisions[0]?.pin[0]?.houseId || view.twoWeeks.order[0];
+    const b = $(`.hn[aria-controls="d-${id}"]`);
+    if (b) setOpen(b, true);
   }
-  main.removeAttribute("aria-busy");
-  drawCharts(document);
-  new ResizeObserver(redraw).observe(document.documentElement);
+  if (open === "info") setOpen($('.info[aria-controls="i-b"]'), true);
 }
 
-initDisclosure();
 start();

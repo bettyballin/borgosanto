@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>The book: this morning at Borgo Montecalendro (concept B)</title>
+<link rel="preload" href="../../../site/home/fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../site/home/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 200 500; font-display: swap; src: url("../../../site/home/fonts/hanken-grotesk-latin-200-500.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../../../site/home/fonts/instrument-serif-latin-italic.woff2") format("woff2"); }
+:root {
+  --biancana: #f3f1eb; --creta: #d5d3ca; --mattaione: #666c64; --cielo: #4f6b7c; --stoppia: #a28148; --calanco: #20262a;
+  --free: #ebe1cc;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --m: 40px; --g: 24px;
+}
+* { box-sizing: border-box; }
+html { background: var(--biancana); color: var(--calanco); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 300 17px/1.45 var(--sans); font-feature-settings: "lnum", "tnum"; }
+p, ul, ol, h1, h2, h3 { margin: 0; padding: 0; font-weight: 300; }
+ul, ol { list-style: none; }
+i[lang="it"], .hn { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.cap { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mattaione); font-weight: 400; }
+.page { max-width: 1440px; margin: 0 auto; padding: 0 var(--m) 56px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+
+/* Head */
+.top { align-items: end; padding: 22px 0 16px; border-bottom: 1px solid var(--calanco); }
+.top .name { grid-column: 1 / 5; font: 400 italic 40px/1 var(--serif); letter-spacing: -0.01em; }
+.top .day { grid-column: 5 / 9; }
+.top .day p:last-child { font-size: 19px; }
+.top .made { grid-column: 9 / 13; display: flex; justify-content: space-between; align-items: end; }
+.box { border: 1px solid var(--calanco); padding: 5px 9px 4px; color: var(--calanco); }
+.lead { padding: 18px 0 18px; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
+.lead i { font-size: 1.12em; }
+.lead b { font-weight: 300; color: var(--mattaione); }
+
+/* Layout of the first screen */
+.first { align-items: start; }
+.left { grid-column: 1 / 9; }
+.aside { grid-column: 9 / 13; border-left: 1px solid var(--creta); padding-left: var(--g); margin-left: calc(var(--g) * -0.5); }
+.figs { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); padding-bottom: 18px; }
+.fig .big { font: 300 56px/1 var(--sans); color: var(--stoppia); letter-spacing: -0.02em; margin: 8px 0 6px; }
+.fig .big small { font-size: 26px; color: var(--calanco); letter-spacing: 0; margin-left: 4px; }
+.fig .big small.pre { margin: 0 6px 0 0; }
+.fig .big .of { font-size: 34px; color: var(--stoppia); }
+.fig .line { font-size: 17px; }
+.fig .line i { font-size: 1.15em; }
+.fig .line + .line { margin-top: 2px; }
+.line:has(.io) { display: grid; grid-template-columns: 40px 1fr; align-items: baseline; }
+.io { display: inline-block; width: 38px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mattaione); font-weight: 400; }
+.fig2 { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; }
+
+/* Info buttons */
+details.info { position: relative; }
+details.info > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 15px; color: var(--cielo); }
+details.info > summary::-webkit-details-marker { display: none; }
+details.info > summary::before { content: "i"; display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--cielo); border-radius: 50%; font: 400 italic 15px/1 var(--serif); }
+details.info[open] > summary::before { content: "×"; font: 300 15px/1 var(--sans); }
+details.info > div { position: absolute; z-index: 5; right: 0; top: 30px; width: 400px; background: var(--biancana); border: 1px solid var(--calanco); padding: 18px 20px; font-size: 16px; }
+details.info > div p + p { margin-top: 8px; }
+details.info > div b { font-weight: 400; }
+
+/* The book */
+.bookhead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--creta); padding-top: 14px; }
+.bookhead h2 { font-size: 22px; line-height: 1.25; }
+.bookhead h2 span { color: var(--stoppia); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 8px 0 10px; font-size: 15px; color: var(--mattaione); }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+.key .mk { justify-content: center; gap: 0; }
+.house[open] .down { display: none; }
+.key i { display: inline-block; width: 26px; height: 14px; }
+.key .k1 { background: var(--cielo); } .key .k2 { background: var(--free); box-shadow: inset 0 0 0 1px var(--stoppia); }
+.key .k3 { background: repeating-linear-gradient(135deg, var(--creta) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px var(--creta); }
+.key .k4 { background: repeating-linear-gradient(135deg, var(--stoppia) 0 1.5px, var(--free) 1.5px 6px); }
+.book { --name: 186px; --frw: 46px; }
+.dates, summary.row, .house > summary { display: grid; grid-template-columns: var(--name) 1fr var(--frw); align-items: center; }
+.dates { padding-bottom: 6px; }
+.dates .days { grid-column: 2; display: grid; grid-template-columns: repeat(14, 1fr); }
+.dates .d { text-align: center; font-size: 16px; line-height: 1.15; }
+.dates .d b { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mattaione); font-weight: 400; }
+.dates .tn { color: var(--calanco); }
+.dates .tn b { color: var(--calanco); letter-spacing: 0.06em; }
+.dates .fh { grid-column: 3; text-align: right; }
+.group { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mattaione); font-weight: 400; padding: 8px 0 3px; border-top: 1px solid var(--creta); }
+.house > summary { list-style: none; cursor: pointer; height: 31px; position: relative; }
+.house > summary::-webkit-details-marker { display: none; }
+.hn { font-size: 20px; line-height: 1; grid-column: 1; grid-row: 1; white-space: nowrap; }
+.house > summary > .mk { grid-column: 1; grid-row: 1; justify-self: end; margin-right: 12px; }
+.house > summary:hover .hn, .house[open] .hn { color: var(--cielo); }
+.lane { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(14, 1fr); height: 31px; align-items: center; position: relative; }
+.lane::before { content: ""; position: absolute; left: 0; top: -2px; bottom: -2px; width: calc(100% / 14); background: rgba(32, 38, 42, 0.06); }
+.lane > span { grid-row: 1; height: 22px; position: relative; display: flex; align-items: center; gap: 6px; padding: 0 6px; overflow: visible; }
+.lane em { font-style: normal; font-size: 14px; white-space: nowrap; }
+.stay { background: var(--cielo); margin: 0 2px; }
+.stay.before { margin-left: 0; } .stay.after { margin-right: 0; }
+.stay.problem { background: repeating-linear-gradient(135deg, var(--cielo) 0 7px, #3c5361 7px 9px); color: var(--biancana); }
+.stay.problem em { color: var(--biancana); }
+.free { background: var(--free); box-shadow: inset 0 0 0 1px var(--stoppia); margin: 0 2px; }
+.blocked { background: repeating-linear-gradient(135deg, var(--stoppia) 0 1.5px, var(--free) 1.5px 6px); margin: 0 2px; justify-content: center; }
+.closed { background: repeating-linear-gradient(135deg, #c3c0b5 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px var(--creta); margin: 0 2px; }
+.closed em { color: var(--calanco); background: var(--biancana); padding: 0 4px; }
+.ghost { outline: 1.5px dashed var(--calanco); outline-offset: -1px; margin: 0 2px; background: rgba(243, 241, 235, 0.55); z-index: 2; }
+.ghost em { color: var(--calanco); font-weight: 400; }
+.down { position: absolute; right: 6px; bottom: -26px; width: 12px; height: 30px; z-index: 3; }
+.down line, .down polyline { fill: none; stroke: var(--calanco); stroke-width: 1.5; }
+.fr { grid-column: 3; grid-row: 1; text-align: right; font-size: 22px; color: var(--stoppia); }
+.dates .fh { font-size: 12px; letter-spacing: 0.12em; color: var(--mattaione); font-weight: 400; }
+.mk { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--calanco); color: var(--biancana); font: 400 14px/1 var(--sans); letter-spacing: 0; }
+.mk.late { background: var(--biancana); color: var(--calanco); box-shadow: inset 0 0 0 1.5px var(--calanco); }
+.house .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px var(--g); margin: 6px 0 12px var(--name); padding: 14px 18px; border-left: 2px solid var(--cielo); background: rgba(213, 211, 202, 0.35); font-size: 16px; }
+.more .lb { display: block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mattaione); font-weight: 400; }
+.booknote { margin-top: 10px; font-size: 15px; color: var(--mattaione); }
+
+/* Decisions */
+.aside h2 { display: flex; justify-content: space-between; align-items: center; }
+.dl li { padding: 16px 0 18px; border-bottom: 1px solid var(--creta); }
+.dl li:last-child { border-bottom: 0; }
+.when { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 400; }
+.urgent .when { color: var(--calanco); }
+.ds { font-size: 18px; line-height: 1.4; margin: 8px 0 6px; }
+.ds i { font-size: 1.15em; }
+.dm { font-size: 15px; color: var(--mattaione); }
+.sep { margin: 0 8px; }
+
+/* Below the first screen */
+.sec { padding-top: 40px; }
+.sec > .grid { align-items: start; }
+.sh { grid-column: 1 / 13; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--calanco); padding-top: 14px; margin-bottom: 28px; }
+.sh h2 { font-size: 26px; line-height: 1.2; }
+.bul { grid-column: 1 / 7; }
+.bul li { display: grid; grid-template-columns: 1fr auto; row-gap: 5px; margin-bottom: 18px; }
+.bl { font-size: 16px; color: var(--mattaione); }
+.bv { font-size: 26px; text-align: right; line-height: 1; }
+.track { grid-column: 1 / 3; position: relative; height: 16px; background: linear-gradient(var(--creta), var(--creta)) 0 50% / 100% 1px no-repeat; }
+.track .bar { position: absolute; left: 0; top: 2px; height: 12px; background: var(--cielo); }
+.track .ly { position: absolute; top: -1px; width: 12px; height: 12px; margin-left: -6px; margin-top: 3px; border: 1.5px solid var(--calanco); border-radius: 50%; background: var(--biancana); }
+.track .ly em { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 14px; white-space: nowrap; color: var(--mattaione); }
+.track .pt { position: absolute; top: -5px; height: 26px; border-left: 2px solid var(--calanco); margin-left: -1px; }
+.mkey .pk { width: 2px; height: 18px; background: var(--calanco); }
+.mkey .lk { width: 12px; height: 12px; border: 1.5px solid var(--calanco); border-radius: 50%; }
+.bw { grid-column: 1 / 3; font-size: 16px; }
+.months { grid-column: 7 / 13; }
+.months h3, .village h3 { font-size: 19px; line-height: 1.3; margin-bottom: 14px; }
+.phone { display: none; }
+.months svg { width: 100%; height: auto; display: block; overflow: visible; }
+.mp { fill: none; stroke: var(--mattaione); stroke-width: 1; stroke-dasharray: 3 3; }
+.mv { fill: var(--cielo); } .mv.fut { fill: var(--cielo); opacity: 0.55; } .mv.cur { fill: var(--calanco); }
+.ml { font: 400 12px var(--sans); letter-spacing: 0.08em; fill: var(--mattaione); text-anchor: middle; }
+.ml.now { fill: var(--calanco); }
+.mval { font: 300 15px var(--sans); fill: var(--calanco); text-anchor: middle; } .mval.q { fill: var(--mattaione); }
+.yr { stroke: var(--creta); } .yrl { font: 400 12px var(--sans); letter-spacing: 0.1em; fill: var(--mattaione); }
+.mkc { fill: var(--biancana); stroke: var(--calanco); stroke-width: 1.5; } .mkt { font: 400 13px var(--sans); text-anchor: middle; fill: var(--calanco); }
+.mkey { display: flex; gap: 20px; font-size: 15px; color: var(--mattaione); margin-top: 10px; }
+.mkey span { display: inline-flex; gap: 8px; align-items: center; }
+.mkey i { width: 14px; height: 14px; display: inline-block; }
+.mkey .a { background: var(--cielo); } .mkey .b { border: 1px dashed var(--mattaione); } .mkey .c { background: var(--calanco); }
+
+.village { grid-column: 1 / 9; }
+.village svg { width: 100%; height: auto; display: block; overflow: visible; }
+.wall { fill: #ece9e0; stroke: var(--mattaione); stroke-width: 1.2; }
+.contour { fill: none; stroke: var(--creta); stroke-width: 1; }
+.lanel { stroke: var(--creta); stroke-width: 1; stroke-dasharray: 2 4; }
+.road { fill: none; stroke: var(--creta); stroke-width: 3; }
+.walls { font: 400 12px var(--sans); letter-spacing: 0.16em; fill: var(--mattaione); }
+.rec { fill: var(--calanco); } .rl { font: 300 15px var(--sans); fill: var(--mattaione); }
+.pb { fill: var(--cielo); } .pf { fill: var(--free); stroke: var(--stoppia); } .pc { fill: var(--biancana); stroke: var(--mattaione); } .pch { stroke: var(--mattaione); }
+.pn { font: 400 italic 19px var(--serif); fill: var(--calanco); } .ps { font: 300 14px var(--sans); font-style: normal; fill: var(--mattaione); }
+.guests { grid-column: 9 / 13; }
+.score { font: 300 64px/1 var(--sans); color: var(--stoppia); margin: 6px 0 8px; }
+.score small { font-size: 24px; color: var(--calanco); }
+.guests .t { font-size: 17px; }
+.guests .t + .t { color: var(--mattaione); font-size: 16px; margin-top: 4px; }
+.rep { margin-top: 30px; }
+.rep li { padding: 10px 0; border-top: 1px solid var(--creta); font-size: 16px; }
+.rep li i { display: block; font-size: 19px; }
+.foot { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--creta); display: flex; justify-content: space-between; font-size: 15px; color: var(--mattaione); }
+.foot a { color: var(--cielo); }
+
+@media (max-width: 1380px) { .down { display: none; } }
+/* Phone */
+@media (max-width: 760px) {
+  :root { --m: 20px; --g: 14px; }
+  body { font-size: 16px; }
+  .grid { display: block; }
+  .top { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; padding-top: 18px; }
+  .top .name { font-size: 32px; grid-column: 1 / 3; }
+  .top .day { grid-column: 1; } .top .day .cap { display: none; } .top .day p:last-child { font-size: 16px; }
+  .top .made { grid-column: 2; } .top .made details { display: none; }
+  .lead { font-size: 23px; padding: 18px 0 20px; }
+  .figs { grid-template-columns: 1fr; row-gap: 22px; }
+  .fig .big { font-size: 50px; }
+  .fig2 { column-gap: 20px; }
+  .first { display: flex; flex-direction: column; }
+  .left { display: contents; }
+  .figs { order: 1; } .aside { order: 2; } .book { order: 3; }
+  .aside { border-left: 0; padding: 0; margin: 0 0 30px; border-top: 1px solid var(--creta); padding-top: 16px; }
+  .desk { display: none; } .phone { display: block; }
+  .bookhead { display: block; } .bookhead details { margin-top: 6px; }
+  details.info > div { width: auto; left: 0; right: 0; position: relative; top: 8px; }
+  .ds { font-size: 17px; }
+  .bookhead h2 { font-size: 20px; }
+  .book { --name: 0px; --frw: 0px; }
+  .dates { grid-template-columns: 1fr; position: sticky; top: 0; background: var(--biancana); z-index: 4; padding-top: 6px; }
+  .dates .days { grid-column: 1; } .dates .fh { display: none; }
+  .dates .d { font-size: 14px; } .dates .d b { font-size: 0; } .dates .tn b { display: none; }
+  .house > summary { grid-template-columns: 1fr auto; height: auto; padding-top: 8px; row-gap: 4px; }
+  .hn { grid-column: 1; font-size: 19px; }
+  .house > summary > .mk { grid-column: 1; grid-row: 1; justify-self: end; margin-right: 10px; }
+  .fr { grid-column: 2; grid-row: 1; font-size: 18px; }
+  .fr::after { content: " free"; font-size: 15px; color: var(--mattaione); }
+  .lane { grid-column: 1 / 3; grid-row: 2; height: 26px; }
+  .lane > span { height: 20px; padding: 0 2px; justify-content: center; }
+  .lane em { display: none; }
+  .lane .mk { width: 20px; height: 20px; font-size: 14px; }
+  .down { display: none; }
+  .house .more { grid-template-columns: 1fr; margin-left: 0; }
+  .key { gap: 6px 16px; font-size: 14px; }
+  .sec { padding-top: 44px; }
+  .sh { display: block; margin-bottom: 22px; } .sh h2 { font-size: 22px; margin-bottom: 8px; }
+  .bul, .months, .village, .guests { margin-bottom: 36px; }
+  .bv { font-size: 22px; }
+
+  .foot { display: block; } .foot p + p { margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top grid">
+    <p class="name" lang="it">Borgo Montecalendro</p>
+    <div class="day"><p class="cap">This morning</p><p>Thursday 17 December 2026</p></div>
+    <div class="made"><span class="cap box">Made-up data</span>
+      <details class="info"><summary>About this page</summary><div><p>An invented albergo diffuso: ten houses in the lanes of an invented hill town in southern Tuscany and two farmhouses below its walls, each let whole, with reception in the piazza.</p><p>Everything in this file is invented for a work sample: the town, the houses, the stays, the prices, the reviews and the plan. It describes no real place or business.</p><p>Room revenue in whole euros, without VAT and tourist tax. A rate is the price of one night of the whole house.</p></div></details>
+    </div>
+  </header>
+
+  <p class="lead">Most urgent: guests arrive at <i lang="it">Casa del Forno</i> on Saturday and its boiler is broken. <b>Decide by tomorrow.</b></p>
+
+  <div class="first grid">
+    <div class="left">
+      <div class="figs">
+        <div class="fig">
+          <p class="cap">Tonight</p>
+          <p class="big">3 <span class="of">of 9</span> <small>houses with guests</small></p>
+          <p class="line">33% full, 9 guests. <i lang="it">Casa del Forno</i> is closed.</p>
+          <p class="line"><span class="io">In</span><i lang="it">Casa delle Logge, Il Granaio, Palazzo del Podestà</i></p>
+          <p class="line"><span class="io">Out</span><i lang="it">Palazzo del Podestà</i></p>
+        </div>
+        <div class="fig">
+          <p class="cap">December so far</p>
+          <div class="fig2">
+            <div><p class="big">153</p><p class="line">nights sold</p></div>
+            <div><p class="big"><small class="pre">EUR</small>68,160</p><p class="line">revenue</p></div>
+          </div>
+          <p class="line">On plan for money, 5 nights short. 18% ahead of last year.</p>
+        </div>
+      </div>
+
+      <section class="book" aria-labelledby="bk">
+        <div class="bookhead">
+          <h2 id="bk">Next two weeks: <span>45 free nights</span> to sell, worth EUR 16,770</h2>
+          <details class="info"><summary>How is this counted?</summary><div>
+            <p>Each row is a house, each column a night, from tonight to Wed 30 Dec. A bar is a booked stay.</p>
+            <p><b>Free nights</b> are nights open for sale with nobody booked. Their worth is the price each night is published at today.</p>
+            <p><b>Blocked</b>: free nights between two stays, fewer than the house’s minimum stay, so nobody can book them as the rules stand. In the trade: orphan nights.</p>
+            <p>The figure at the end of each row is its free nights. Tap a house to see its month, its guests and its repairs.</p>
+          </div></details>
+        </div>
+        <p class="key"><span><i class="k1"></i>Booked</span><span><i class="k2"></i>Free to sell</span><span><i class="k3"></i>Closed</span><span><i class="k4"></i>Free but blocked by the minimum stay</span><span><span class="mk">1</span>A decision</span></p>
+        <div class="dates"><span class="days"><span class="d tn"><b>Tonight</b>17</span><span class="d"><b>Fri</b>18</span><span class="d"><b>Sat</b>19</span><span class="d"><b>Sun</b>20</span><span class="d"><b>Mon</b>21</span><span class="d"><b>Tue</b>22</span><span class="d"><b>Wed</b>23</span><span class="d"><b>Thu</b>24</span><span class="d"><b>Fri</b>25</span><span class="d"><b>Sat</b>26</span><span class="d"><b>Sun</b>27</span><span class="d"><b>Mon</b>28</span><span class="d"><b>Tue</b>29</span><span class="d"><b>Wed</b>30</span></span><span class="fh">FREE</span></div>
+      <p class="group">Houses for two</p><details class="house" data-detail>
+        <summary><span class="hn" lang="it">Casa del Forno</span><span class="lane"><span class="closed" style="grid-column:1/3"><em>Closed</em></span><span class="stay problem" style="grid-column:3/6"><span class="mk" aria-label="Decision 1">1</span><em>No heating</em><svg class="down" viewBox="0 0 12 30" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="27"/><polyline points="1,21 6,28 11,21"/></svg></span><span class="stay" style="grid-column:6/14"></span><span class="stay after" style="grid-column:14/15"></span></span><span class="fr">–</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Closed tonight: boiler broken, no heating or hot water</p>
+          <p><span class="lb">Next two weeks</span>No free nights</p>
+          <p><span class="lb">December</span>19 nights sold, plan 16; EUR 5,100, plan EUR 4,200</p>
+          <p><span class="lb">Guests</span>Score 9.0 out of 10, 29 reviews</p>
+          <p><span class="lb">Repairs</span>Boiler broken, no heating or hot water, closed until Sun 20 Dec</p>
+          <p><span class="lb">The house</span>Sleeps 2, one bedroom, 60 m from reception</p>
+        </div>
+      </details>
+      <details class="house" >
+        <summary><span class="hn" lang="it">Casa del Pievano</span><span class="lane"><span class="free" style="grid-column:1/7"></span><span class="stay" style="grid-column:7/10"></span><span class="free" style="grid-column:10/15"></span><span class="ghost" style="grid-column:3/6"><span class="mk" aria-label="Decision 1">1</span><em>Move here?</em></span></span><span class="fr">11</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Free tonight</p>
+          <p><span class="lb">Next two weeks</span>11 free nights, worth EUR 2,920</p>
+          <p><span class="lb">December</span>9 nights sold, plan 14; EUR 2,150, plan EUR 3,700</p>
+          <p><span class="lb">Guests</span>Score 8.8 out of 10, 13 reviews</p>
+          <p><span class="lb">Repairs</span>None open</p>
+          <p><span class="lb">The house</span>Sleeps 2, one bedroom, 90 m from reception</p>
+        </div>
+      </details>
+      <details class="house" >
+        <summary><span class="hn" lang="it">La Rimessa</span><span class="lane"><span class="free" style="grid-column:1/5"></span><span class="stay" style="grid-column:5/9"></span><span class="free" style="grid-column:9/15"></span></span><span class="fr">10</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Free tonight</p>
+          <p><span class="lb">Next two weeks</span>10 free nights, worth EUR 2,490</p>
+          <p><span class="lb">December</span>11 nights sold, plan 15; EUR 2,410, plan EUR 3,500</p>
+          <p><span class="lb">Guests</span>Score 9.0 out of 10, 18 reviews</p>
+          <p><span class="lb">Repairs</span>None open</p>
+          <p><span class="lb">The house</span>Sleeps 2, one bedroom, 70 m from reception</p>
+        </div>
+      </details>
+      <p class="group">Houses for four</p><details class="house" >
+        <summary><span class="hn" lang="it">Casa delle Logge</span><span class="lane"><span class="stay" style="grid-column:1/3"></span><span class="free" style="grid-column:3/8"></span><span class="stay" style="grid-column:8/14"></span><span class="stay after" style="grid-column:14/15"></span></span><span class="fr">5</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Guests arrive today, 2 guests</p>
+          <p><span class="lb">Next two weeks</span>5 free nights, worth EUR 2,060</p>
+          <p><span class="lb">December</span>16 nights sold, plan 17; EUR 5,770, plan EUR 6,100</p>
+          <p><span class="lb">Guests</span>Score 8.7 out of 10, 22 reviews</p>
+          <p><span class="lb">Repairs</span>None open</p>
+          <p><span class="lb">The house</span>Sleeps 4, 2 bedrooms, 120 m from reception</p>
+        </div>
+      </details>
+      <details class="house" >
+        <summary><span class="hn" lang="it">La Canonica</span><span class="lane"><span class="free" style="grid-column:1/2"></span><span class="stay" style="grid-column:2/6"></span><span class="stay" style="grid-column:6/10"></span><span class="stay" style="grid-column:10/13"></span><span class="stay after" style="grid-column:13/15"></span></span><span class="fr">1</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Free tonight</p>
+          <p><span class="lb">Next two weeks</span>1 free night, worth EUR 300</p>
+          <p><span class="lb">December</span>17 nights sold, plan 17; EUR 7,140, plan EUR 6,600</p>
+          <p><span class="lb">Guests</span>Score 9.4 out of 10, 21 reviews</p>
+          <p><span class="lb">Repairs</span>None open</p>
+          <p><span class="lb">The house</span>Sleeps 4, 2 bedrooms, 40 m from reception</p>
+        </div>
+      </details>
+      <details class="house" >
+        <summary><span class="hn" lang="it">Il Granaio</span><span class="lane"><span class="stay" style="grid-column:1/3"></span><span class="free" style="grid-column:3/7"></span><span class="stay" style="grid-column:7/10"></span><span class="blocked" style="grid-column:10/12"><span class="mk late" aria-label="Decision 4">4</span></span><span class="stay after" style="grid-column:12/15"></span></span><span class="fr">6</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Guests arrive today, 2 guests</p>
+          <p><span class="lb">Next two weeks</span>6 free nights, worth EUR 2,400</p>
+          <p><span class="lb">December</span>14 nights sold, plan 17; EUR 4,860, plan EUR 5,900</p>
+          <p><span class="lb">Guests</span>Score 8.9 out of 10, 14 reviews</p>
+          <p><span class="lb">Repairs</span>None open</p>
+          <p><span class="lb">The house</span>Sleeps 4, 2 bedrooms, 150 m from reception</p>
+        </div>
+      </details>
+      <p class="group">Houses for six and eight</p><details class="house" >
+        <summary><span class="hn" lang="it">Il Frantoio</span><span class="mk" aria-label="Decision 2">2</span><span class="lane"><span class="free" style="grid-column:1/5"></span><span class="stay" style="grid-column:5/10"></span><span class="stay after" style="grid-column:10/15"></span></span><span class="fr">4</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Free tonight</p>
+          <p><span class="lb">Next two weeks</span>4 free nights, worth EUR 1,960</p>
+          <p><span class="lb">December</span>17 nights sold, plan 16; EUR 8,720, plan EUR 8,000</p>
+          <p><span class="lb">Guests</span>Score 8.5 out of 10, 21 reviews</p>
+          <p><span class="lb">Repairs</span>Upstairs radiators heat slowly</p>
+          <p><span class="lb">The house</span>Sleeps 6, 3 bedrooms, 180 m from reception</p>
+        </div>
+      </details>
+      <details class="house" >
+        <summary><span class="hn" lang="it">Palazzo del Podestà</span><span class="lane"><span class="stay" style="grid-column:1/5"></span><span class="free" style="grid-column:5/8"></span><span class="stay" style="grid-column:8/13"></span><span class="stay after" style="grid-column:13/15"></span></span><span class="fr">3</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Guests leave and new guests arrive today</p>
+          <p><span class="lb">Next two weeks</span>3 free nights, worth EUR 1,980</p>
+          <p><span class="lb">December</span>20 nights sold, plan 15; EUR 11,750, plan EUR 9,400</p>
+          <p><span class="lb">Guests</span>Score 9.2 out of 10, 16 reviews</p>
+          <p><span class="lb">Repairs</span>Wi-Fi weak in the top bedroom</p>
+          <p><span class="lb">The house</span>Sleeps 6, 3 bedrooms, 30 m from reception</p>
+        </div>
+      </details>
+      <details class="house" >
+        <summary><span class="hn" lang="it">Casale Valcalendra</span><span class="lane"><span class="free" style="grid-column:1/4"></span><span class="stay" style="grid-column:4/8"></span><span class="stay" style="grid-column:8/15"></span></span><span class="fr">3</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Free tonight</p>
+          <p><span class="lb">Next two weeks</span>3 free nights, worth EUR 1,540</p>
+          <p><span class="lb">December</span>12 nights sold, plan 16; EUR 7,280, plan EUR 8,900</p>
+          <p><span class="lb">Guests</span>Score 8.9 out of 10, 16 reviews</p>
+          <p><span class="lb">Repairs</span>None open</p>
+          <p><span class="lb">The house</span>Sleeps 6, 3 bedrooms, 1.3 km from reception</p>
+        </div>
+      </details>
+      <details class="house" >
+        <summary><span class="hn" lang="it">Podere Calendrino</span><span class="lane"><span class="free" style="grid-column:1/3"></span><span class="stay" style="grid-column:3/7"></span><span class="stay" style="grid-column:7/10"></span><span class="stay after" style="grid-column:10/15"></span></span><span class="fr">2</span></summary>
+        <div class="more">
+          <p><span class="lb">Today</span>Free tonight</p>
+          <p><span class="lb">Next two weeks</span>2 free nights, worth EUR 1,120</p>
+          <p><span class="lb">December</span>18 nights sold, plan 15; EUR 12,980, plan EUR 12,000</p>
+          <p><span class="lb">Guests</span>Score 8.9 out of 10, 15 reviews</p>
+          <p><span class="lb">Repairs</span>None open</p>
+          <p><span class="lb">The house</span>Sleeps 8, 4 bedrooms, 900 m from reception</p>
+        </div>
+      </details>
+      </section>
+    </div>
+
+    <aside class="aside" aria-labelledby="dk">
+      <h2 id="dk"><span class="cap">Four decisions</span> <details class="info"><summary>How are they chosen?</summary><div><p>Anything that needs someone to choose, first what cannot wait, then what costs most.</p><p>The circle is filled when the answer is due by tomorrow. The same number marks the nights it concerns in the book.</p></div></details></h2>
+      <ol class="dl">
+        <li class="urgent">
+          <p class="when"><span class="mk" aria-label="Decision 1">1</span>By tomorrow</p>
+          <p class="ds">Guests arrive at <i lang="it">Casa del Forno</i> on Saturday and its boiler is broken. Move them to <i lang="it">Casa del Pievano</i>, free all three nights?</p>
+          <p class="dm">General manager<span class="sep">·</span>EUR 880 stay at risk</p>
+        </li>
+        <li class="urgent">
+          <p class="when"><span class="mk" aria-label="Decision 2">2</span>By tomorrow</p>
+          <p class="ds">A guest of <i lang="it">Il Frantoio</i> scored 5 out of 10 yesterday, about the heating. Nobody has answered. Who replies?</p>
+          <p class="dm">General manager<span class="sep">·</span>Every future guest sees it</p>
+        </li>
+        <li class="">
+          <p class="when"><span class="mk late" aria-label="Decision 3">3</span>By Tue 22 Dec</p>
+          <p class="ds">January has 34 nights booked, 10 fewer than last year at this date. Start a winter offer on our website?</p>
+          <p class="dm">Reservations and marketing<span class="sep">·</span>EUR 6,840 behind last year</p>
+        </li>
+        <li class="">
+          <p class="when"><span class="mk late" aria-label="Decision 4">4</span>By Wed 23 Dec</p>
+          <p class="ds">Two free nights at <i lang="it">Il Granaio</i>, 26 and 27 Dec, are blocked by its three-night minimum stay. Allow two-night stays?</p>
+          <p class="dm">Reservations and prices<span class="sep">·</span>EUR 820 unsold</p>
+        </li>
+      </ol>
+    </aside>
+  </div>
+
+  <section class="sec" aria-labelledby="dec">
+    <div class="grid">
+      <div class="sh"><h2 id="dec">December is on plan for money and well ahead of last year</h2>
+        <details class="info"><summary>How is this counted?</summary><div>
+          <p>Every stay of December booked by this morning, nights already spent and nights still to come.</p>
+          <p><b>Average price per night</b>: revenue divided by nights sold (in the trade: ADR). <b>Revenue</b>: what guests pay for the nights, without VAT and tourist tax.</p>
+          <p>The bars are measured against the plan, so the plan sits on one line for all four. The ring is last year on the same date.</p>
+        </div></details>
+      </div>
+      <div class="bul"><ul>
+        <li>
+          <p class="bl">Nights sold</p><p class="bv">153</p>
+          <span class="track"><span class="bar" style="width:69.17%"></span><span class="ly" style="left:62.39%"></span><span class="pt" style="left:71.43%"></span></span>
+          <p class="bw">5 fewer than planned, 15 more than last year</p>
+        </li>
+        <li>
+          <p class="bl">Average price per night</p><p class="bv">EUR 445</p>
+          <span class="track"><span class="bar" style="width:73.61%"></span><span class="ly" style="left:69.30%"></span><span class="pt" style="left:71.43%"></span></span>
+          <p class="bw">EUR 13 above plan, EUR 26 above last year</p>
+        </li>
+        <li>
+          <p class="bl">Revenue</p><p class="bv">EUR 68,160</p>
+          <span class="track"><span class="bar" style="width:71.28%"></span><span class="ly" style="left:60.53%"></span><span class="pt" style="left:71.43%"></span></span>
+          <p class="bw">On plan, EUR 10,280 more than last year</p>
+        </li>
+        <li>
+          <p class="bl">Through our website</p><p class="bv">47%</p>
+          <span class="track"><span class="bar" style="width:96.47%"></span><span class="ly" style="left:62.41%"></span><span class="pt" style="left:71.43%"></span></span>
+          <p class="bw">Target 35%, last year 31%</p>
+        </li>
+      </ul><p class="mkey"><span><i class="a"></i>This year</span><span><i class="pk"></i>Plan</span><span><i class="lk"></i>Last year at this date</span></p></div>
+      <div class="months">
+        <h3>January to March look thin: 70 nights booked against a plan of 238</h3>
+        <div class="desk"><svg class="mchart" viewBox="-6 0 612 230" role="img" aria-label="Nights sold per month, January 2026 to March 2027, against plan"><rect class="mp" x="0.0" y="157.5" width="26" height="42.5"/><rect class="mv" x="4.0" y="147.4" width="18" height="52.6"/><text class="ml" x="13.0" y="222">J</text><rect class="mp" x="41.0" y="161.8" width="26" height="38.3"/><rect class="mv" x="45.0" y="164.9" width="18" height="35.1"/><text class="ml" x="54.0" y="222">F</text><rect class="mp" x="82.0" y="171.3" width="26" height="28.7"/><rect class="mv" x="86.0" y="162.8" width="18" height="37.2"/><text class="ml" x="95.0" y="222">M</text><rect class="mp" x="123.0" y="119.3" width="26" height="80.8"/><rect class="mv" x="127.0" y="111.8" width="18" height="88.2"/><text class="ml" x="136.0" y="222">A</text><rect class="mp" x="164.0" y="111.3" width="26" height="88.7"/><rect class="mv" x="168.0" y="110.2" width="18" height="89.8"/><text class="ml" x="177.0" y="222">M</text><rect class="mp" x="205.0" y="73.6" width="26" height="126.4"/><rect class="mv" x="209.0" y="109.2" width="18" height="90.8"/><text class="ml" x="218.0" y="222">J</text><rect class="mp" x="246.0" y="52.3" width="26" height="147.7"/><rect class="mv" x="250.0" y="57.1" width="18" height="142.9"/><text class="ml" x="259.0" y="222">J</text><rect class="mp" x="287.0" y="41.2" width="26" height="158.8"/><rect class="mv" x="291.0" y="72.0" width="18" height="128.0"/><text class="ml" x="300.0" y="222">A</text><rect class="mp" x="328.0" y="86.3" width="26" height="113.7"/><rect class="mv" x="332.0" y="95.3" width="18" height="104.7"/><text class="ml" x="341.0" y="222">S</text><rect class="mp" x="369.0" y="129.3" width="26" height="70.7"/><rect class="mv" x="373.0" y="106.0" width="18" height="94.0"/><text class="ml" x="382.0" y="222">O</text><rect class="mp" x="410.0" y="156.4" width="26" height="43.6"/><rect class="mv" x="414.0" y="159.6" width="18" height="40.4"/><text class="ml" x="423.0" y="222">N</text><rect class="mp" x="451.0" y="116.1" width="26" height="83.9"/><rect class="mv cur" x="455.0" y="118.7" width="18" height="81.3"/><text class="ml now" x="464.0" y="222">D</text><text class="mval" x="464.0" y="108.1">153</text><rect class="mp" x="492.0" y="147.4" width="26" height="52.6"/><rect class="mv fut" x="496.0" y="181.9" width="18" height="18.1"/><text class="ml" x="505.0" y="222">J</text><text class="mval" x="505.0" y="173.9">34</text><rect class="mp" x="533.0" y="166.5" width="26" height="33.5"/><rect class="mv fut" x="537.0" y="187.3" width="18" height="12.8"/><text class="ml" x="546.0" y="222">F</text><rect class="mp" x="574.0" y="159.6" width="26" height="40.4"/><rect class="mv fut" x="578.0" y="193.6" width="18" height="6.4"/><text class="ml" x="587.0" y="222">M</text><line class="yr" x1="484.5" y1="20" x2="484.5" y2="206"/><text class="yrl" x="490.5" y="30">2027</text><text class="yrl" x="0" y="30" text-anchor="start">2026</text><g transform="translate(505.0,131.4)"><circle class="mkc" r="11"/><text class="mkt" y="5">3</text></g></svg></div><div class="phone"><svg class="mchart" viewBox="-6 0 352 210" role="img" aria-label="Nights sold per month, January 2026 to March 2027, against plan"><rect class="mp" x="0.0" y="142.5" width="16" height="37.5"/><rect class="mv" x="3.0" y="133.6" width="10" height="46.4"/><text class="ml" x="8.0" y="202">J</text><rect class="mp" x="23.1" y="146.3" width="16" height="33.8"/><rect class="mv" x="26.1" y="149.1" width="10" height="30.9"/><text class="ml" x="31.1" y="202">F</text><rect class="mp" x="46.3" y="154.7" width="16" height="25.3"/><rect class="mv" x="49.3" y="147.2" width="10" height="32.8"/><text class="ml" x="54.3" y="202">M</text><rect class="mp" x="69.4" y="108.8" width="16" height="71.3"/><rect class="mv" x="72.4" y="102.2" width="10" height="77.8"/><text class="ml" x="77.4" y="202">A</text><rect class="mp" x="92.6" y="101.7" width="16" height="78.3"/><rect class="mv" x="95.6" y="100.8" width="10" height="79.2"/><text class="ml" x="100.6" y="202">M</text><rect class="mp" x="115.7" y="68.4" width="16" height="111.6"/><rect class="mv" x="118.7" y="99.8" width="10" height="80.2"/><text class="ml" x="123.7" y="202">J</text><rect class="mp" x="138.9" y="49.7" width="16" height="130.3"/><rect class="mv" x="141.9" y="53.9" width="10" height="126.1"/><text class="ml" x="146.9" y="202">J</text><rect class="mp" x="162.0" y="39.8" width="16" height="140.2"/><rect class="mv" x="165.0" y="67.0" width="10" height="113.0"/><text class="ml" x="170.0" y="202">A</text><rect class="mp" x="185.1" y="79.7" width="16" height="100.3"/><rect class="mv" x="188.1" y="87.7" width="10" height="92.3"/><text class="ml" x="193.1" y="202">S</text><rect class="mp" x="208.3" y="117.7" width="16" height="62.3"/><rect class="mv" x="211.3" y="97.0" width="10" height="83.0"/><text class="ml" x="216.3" y="202">O</text><rect class="mp" x="231.4" y="141.6" width="16" height="38.4"/><rect class="mv" x="234.4" y="144.4" width="10" height="35.6"/><text class="ml" x="239.4" y="202">N</text><rect class="mp" x="254.6" y="105.9" width="16" height="74.1"/><rect class="mv cur" x="257.6" y="108.3" width="10" height="71.7"/><text class="ml now" x="262.6" y="202">D</text><text class="mval" x="262.6" y="97.9">153</text><rect class="mp" x="277.7" y="133.6" width="16" height="46.4"/><rect class="mv fut" x="280.7" y="164.1" width="10" height="15.9"/><text class="ml" x="285.7" y="202">J</text><text class="mval" x="285.7" y="156.1">34</text><rect class="mp" x="300.9" y="150.5" width="16" height="29.5"/><rect class="mv fut" x="303.9" y="168.8" width="10" height="11.3"/><text class="ml" x="308.9" y="202">F</text><rect class="mp" x="324.0" y="144.4" width="16" height="35.6"/><rect class="mv fut" x="327.0" y="174.4" width="10" height="5.6"/><text class="ml" x="332.0" y="202">M</text><line class="yr" x1="274.1" y1="20" x2="274.1" y2="186"/><text class="yrl" x="280.1" y="30">2027</text><text class="yrl" x="0" y="30" text-anchor="start">2026</text><g transform="translate(285.7,117.6)"><circle class="mkc" r="11"/><text class="mkt" y="5">3</text></g></svg></div>
+        <p class="mkey"><span><i class="a"></i>Nights sold</span><span><i class="c"></i>December</span><span><i class="b"></i>Plan</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="vil">
+    <div class="grid">
+      <div class="sh"><h2 id="vil">The houses tonight, and what guests say</h2>
+        <details class="info"><summary>How is this counted?</summary><div>
+          <p>The plan is drawn, not to scale: the two farmhouses lie below the walls.</p>
+          <p><b>Guest score</b>: the average out of 10 of the guest reviews posted in the last 365 days, on our website and on booking platforms.</p>
+        </div></details>
+      </div>
+      <div class="village">
+        <h3>Three houses have guests tonight; the two farmhouses are free</h3>
+        <div class="desk"><svg class="vmap" viewBox="0 0 880 480" role="img" aria-label="Plan of the village with the ten houses"><path class="contour" transform="translate(450 240) scale(1.4 1.26) translate(-450 -240)" d="M 170.0 160.0 C 210.0 80.0, 350.0 50.0, 440.0 55.0 C 560.0 60.0, 680.0 100.0, 720.0 180.0 C 760.0 260.0, 740.0 360.0, 650.0 400.0 C 560.0 440.0, 380.0 440.0, 290.0 400.0 C 200.0 360.0, 135.0 250.0, 170.0 160.0 Z"/><path class="contour" transform="translate(450 240) scale(1.2 1.08) translate(-450 -240)" d="M 170.0 160.0 C 210.0 80.0, 350.0 50.0, 440.0 55.0 C 560.0 60.0, 680.0 100.0, 720.0 180.0 C 760.0 260.0, 740.0 360.0, 650.0 400.0 C 560.0 440.0, 380.0 440.0, 290.0 400.0 C 200.0 360.0, 135.0 250.0, 170.0 160.0 Z"/><path class="road" d="M 290.0 400.0 L 110 450"/><path class="road" d="M 650.0 400.0 L 790 450"/><path class="wall" d="M 170.0 160.0 C 210.0 80.0, 350.0 50.0, 440.0 55.0 C 560.0 60.0, 680.0 100.0, 720.0 180.0 C 760.0 260.0, 740.0 360.0, 650.0 400.0 C 560.0 440.0, 380.0 440.0, 290.0 400.0 C 200.0 360.0, 135.0 250.0, 170.0 160.0 Z"/><line class="lanel" x1="450" y1="240" x2="382" y2="188"/><line class="lanel" x1="450" y1="240" x2="586" y2="145"/><line class="lanel" x1="450" y1="240" x2="484" y2="283"/><line class="lanel" x1="450" y1="240" x2="280" y2="317"/><line class="lanel" x1="450" y1="240" x2="688" y2="335"/><line class="lanel" x1="450" y1="240" x2="195" y2="214"/><line class="lanel" x1="450" y1="240" x2="552" y2="386"/><line class="lanel" x1="450" y1="240" x2="416" y2="94"/><text class="walls" x="600" y="62">THE WALLS</text><g transform="translate(450,240)"><circle class="rec" r="6"/><text class="rl" x="12" y="5">Reception</text></g><g transform="translate(382,188)"><rect class="pc" x="-9" y="-9" width="18" height="18"/><path class="pch" d="M -9 3 L 3 -9 M -9 9 L 9 -9 M -3 9 L 9 -3"/><text class="pn" x="16" y="6" text-anchor="start">Casa del Forno</text></g><g transform="translate(586,145)"><rect class="pb" x="-9" y="-9" width="18" height="18"/><text class="pn" x="-16" y="6" text-anchor="end">Casa delle Logge</text></g><g transform="translate(484,283)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">La Canonica</text></g><g transform="translate(280,317)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Casa del Pievano</text></g><g transform="translate(688,335)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="-16" y="6" text-anchor="end">Il Frantoio</text></g><g transform="translate(195,214)"><rect class="pb" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Il Granaio</text></g><g transform="translate(552,386)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">La Rimessa</text></g><g transform="translate(416,94)"><rect class="pb" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Palazzo del Podestà</text></g><g transform="translate(110,450)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Podere Calendrino<tspan class="ps" dx="8">0.9 km</tspan></text></g><g transform="translate(790,450)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="-16" y="6" text-anchor="end">Casale Valcalendra<tspan class="ps" dx="8">1.3 km</tspan></text></g></svg></div><div class="phone"><svg class="vmap" viewBox="0 0 400 572" role="img" aria-label="Plan of the village with the ten houses"><path class="contour" transform="translate(200 236) scale(1.4 1.26) translate(-200 -236)" d="M 68.2 139.3 C 87.1 42.5, 152.9 6.2, 195.3 12.3 C 251.8 18.3, 308.2 66.7, 327.1 163.4 C 345.9 260.2, 336.5 381.1, 294.1 429.5 C 251.8 477.9, 167.1 477.9, 124.7 429.5 C 82.4 381.1, 51.8 248.1, 68.2 139.3 Z"/><path class="contour" transform="translate(200 236) scale(1.2 1.08) translate(-200 -236)" d="M 68.2 139.3 C 87.1 42.5, 152.9 6.2, 195.3 12.3 C 251.8 18.3, 308.2 66.7, 327.1 163.4 C 345.9 260.2, 336.5 381.1, 294.1 429.5 C 251.8 477.9, 167.1 477.9, 124.7 429.5 C 82.4 381.1, 51.8 248.1, 68.2 139.3 Z"/><path class="road" d="M 124.7 429.5 L 30 500"/><path class="road" d="M 294.1 429.5 L 370 548"/><path class="wall" d="M 68.2 139.3 C 87.1 42.5, 152.9 6.2, 195.3 12.3 C 251.8 18.3, 308.2 66.7, 327.1 163.4 C 345.9 260.2, 336.5 381.1, 294.1 429.5 C 251.8 477.9, 167.1 477.9, 124.7 429.5 C 82.4 381.1, 51.8 248.1, 68.2 139.3 Z"/><line class="lanel" x1="200" y1="236" x2="168" y2="174"/><line class="lanel" x1="200" y1="236" x2="264" y2="122"/><line class="lanel" x1="200" y1="236" x2="216" y2="288"/><line class="lanel" x1="200" y1="236" x2="120" y2="330"/><line class="lanel" x1="200" y1="236" x2="312" y2="350"/><line class="lanel" x1="200" y1="236" x2="80" y2="205"/><line class="lanel" x1="200" y1="236" x2="248" y2="413"/><line class="lanel" x1="200" y1="236" x2="184" y2="59"/><text class="walls" x="262" y="40">THE WALLS</text><g transform="translate(200,236)"><circle class="rec" r="6"/><text class="rl" x="12" y="5">Reception</text></g><g transform="translate(168,174)"><rect class="pc" x="-9" y="-9" width="18" height="18"/><path class="pch" d="M -9 3 L 3 -9 M -9 9 L 9 -9 M -3 9 L 9 -3"/><text class="pn" x="16" y="6" text-anchor="start">Casa del Forno</text></g><g transform="translate(264,122)"><rect class="pb" x="-9" y="-9" width="18" height="18"/><text class="pn" x="-16" y="6" text-anchor="end">Casa delle Logge</text></g><g transform="translate(216,288)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">La Canonica</text></g><g transform="translate(120,330)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Casa del Pievano</text></g><g transform="translate(312,350)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="9" y="30" text-anchor="end">Il Frantoio</text></g><g transform="translate(80,205)"><rect class="pb" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Il Granaio</text></g><g transform="translate(248,413)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="-16" y="6" text-anchor="end">La Rimessa</text></g><g transform="translate(184,59)"><rect class="pb" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Palazzo del Podestà</text></g><g transform="translate(30,500)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="16" y="6" text-anchor="start">Podere Calendrino<tspan class="ps" dx="8">0.9 km</tspan></text></g><g transform="translate(370,548)"><rect class="pf" x="-9" y="-9" width="18" height="18"/><text class="pn" x="-16" y="6" text-anchor="end">Casale Valcalendra<tspan class="ps" dx="8">1.3 km</tspan></text></g></svg></div>
+        <p class="mkey"><span><i class="a"></i>Guests tonight</span><span><i style="background:var(--free);box-shadow:inset 0 0 0 1px var(--stoppia)"></i>Free</span><span><i class="k3" style="background:repeating-linear-gradient(135deg, var(--mattaione) 0 1px, transparent 1px 5px);box-shadow:inset 0 0 0 1px var(--mattaione)"></i>Closed</span></p>
+      </div>
+      <div class="guests">
+        <p class="cap">Guest score</p>
+        <p class="score">8.9<small> of 10</small></p>
+        <p class="t">From 185 reviews this year, 99% answered.</p>
+        <p class="t">From 8.5 at <i lang="it">Il Frantoio</i> to 9.4 at <i lang="it">La Canonica</i>.</p>
+        <div class="rep"><p class="cap">Three repairs open</p><ul><li><i lang="it">Casa del Forno</i><span>Boiler broken, no heating or hot water</span></li><li><i lang="it">Il Frantoio</i><span>Upstairs radiators heat slowly</span></li><li><i lang="it">Palazzo del Podestà</i><span>Wi-Fi weak in the top bedroom</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot"><p>Made-up data: an invented hotel in an invented town. A concept by Bettina Ballin.</p><p><a href="../../../index.html">The work sample</a></p></footer>
+</div>
+</body>
+</html>

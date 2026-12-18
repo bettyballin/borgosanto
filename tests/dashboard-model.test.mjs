@@ -1,566 +1,608 @@
 /**
- * Tests of the calculation model site/dashboard/js/model.js, run on the dataset.
+ * Tests of site/dashboard/js/model.js against site/dashboard/data/portfolio.json.
  *
- * What this file proves:
- *  1. Hand-calculated figures for three buildings (oven house MC-02, palace MC-08, rectory MC-07),
- *     with the arithmetic in comments.
- *  2. Portfolio roll-ups from unrounded values (SPI 0.90, where dossier 9.3 printed 0.91), sellable
- *     keys (with the keys that need the late reception), revenue at risk and permit clocks.
- *  3. Every threshold just below, at and just above its boundary.
- *  4. Each planted problem, the two signals and the opportunity appear with the right numbers and
- *     disappear when the data is changed.
- *  5. Determinism: buildView twice deep-equal, the input untouched; no clock, no randomness, no DOM,
- *     no import and no building id or name in the source.
- *  6. Decisions: sorted by cost of waiting (hand-calculated), five at most, with the alerts of their
- *     building; alerts without a decision request listed apart.
- *  7. The brief of the week holds no number the model did not compute.
- *  8. Guards and format: missing records and zero divisors give null, never NaN; every figure has a
- *     definition and sources; format rounds as specified and nothing else does.
- *  9. Gaps found by mutation testing: only variations charged to contingency use it, a decided permit
- *     stops its clock, the SUAP filing can bind the first sellable date, the on-sale trigger reads two
- *     certificates, revenue across two windows and part weeks, site time only for a variation that
- *     moves the date, the late-reception dependency, an unknown estimate, alert sources, holidays.
+ * Every figure is checked against a value counted again inside this file by a second route: a night-by-night
+ * table built here from the raw records (house x night -> stay), without the model's helpers. Then:
+ *  - identities: houses with guests + free + closed = all houses; booked + free + closed nights = houses x 14;
+ *    channel shares add up to 100 per cent; the month equals the sum of its houses; plan rows add up.
+ *  - the decisions: which ones, their order, their deadlines and their costs, counted again.
+ *  - every figure carries value, unit, text, label, definition and from; trade terms only in info fields.
+ *  - format: rounding, money, percentages, signs and dates.
+ *  - edge cases: nothing to decide, an empty month, a cancellation made after last year's date, 29 February,
+ *    purity (same input, same output, the input untouched, no clock and no randomness in the source).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import * as M from "../site/dashboard/js/model.js";
+import { buildView, format, sameDayLastYear, words, RULES, roundTo, fullLine } from "../site/dashboard/js/model.js";
 
-const { buildView, classify, format, THRESHOLDS: T } = M;
-const source = readFileSync(new URL("../site/dashboard/js/model.js", import.meta.url), "utf8");
-const data = JSON.parse(readFileSync(new URL("../site/dashboard/data/portfolio.json", import.meta.url), "utf8"));
-const fresh = () => structuredClone(data);
+const raw = readFileSync(new URL("../site/dashboard/data/portfolio.json", import.meta.url), "utf8");
+const data = JSON.parse(raw);
 const view = buildView(data);
+const D = data.meta.dataDate;
+const clone = () => JSON.parse(raw);
 
-const B = (v, id) => v.buildings.find((b) => b.id === id);
-const alerts = (v, rule, id) => v.alerts.filter((a) => a.rule === rule && (!id || a.buildingId === id));
-const gate = (d, id, code) => d.gates.find((g) => g.buildingId === id && g.code === code);
-const building = (d, id) => d.buildings.find((b) => b.id === id);
-const latestCert = (d, id) => d.certificates.filter((c) => c.buildingId === id).at(-1);
-const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
-const close = (actual, expected, eps = 1e-6) => assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
-
-// ------------------------------------------------------------------------------------------------
-test("1a. oven house MC-02 by hand", () => {
-  const f = B(view, "MC-02").figures;
-  // Latest certificate SAL-MC-02-09 (30 Nov 2026): progress 92%, planned 94%, certified 418. BAC 450, contingency 45.
-  close(f.earnedValue.value, 414); // 450 x 0.92
-  close(f.plannedValue.value, 423); // 450 x 0.94
-  close(f.spi.value, 414 / 423); // 0.979
-  close(f.cpi.value, 414 / 418); // 0.990
-  close(f.eac.value, (450 * 418) / 414); // 450 / CPI = 454.3
-  close(f.eacVsBudget.value, (450 * 418) / 414 - 495); // -40.7: inside its budget of 495
-  close(f.contingencyLeft.value, 33); // 45 - 12 (V-09)
-  close(f.contingencyLeftShare.value, 33 / 45); // 73%
-  close(f.burnRatio.value, 12 / 45 / 0.92); // 0.29
-  close(f.variationsShare.value, 12 / 320); // 3.75% of the works contract
-  close(f.oneSixthHeadroom.value, 320 / 6 - 12); // 41.3
-  assert.equal(f.finishSlip.value, 4); // G1 22 Dec 2026 - baseline 18 Dec 2026
-  assert.equal(f.firstSellableSlip.value, 0);
-  assert.equal(f.finishToFirstSellable.value, 94); // 22 Dec 2026 to 26 Mar 2027: 9 + 31 + 28 + 26
-  assert.equal(f.earliestFirstSellable.value, "2027-02-05"); // later of G7 15 Jan + 21 days and C8 1 Feb
-  assert.equal(f.daysEarlierPossible.value, 49); // 5 Feb to 26 Mar 2027
-  close(f.constructionReadiness.value, 0.92); // gates still open: certified progress
-  close(f.commercialReadiness.value, 0.7); // 7 of 10 items done
-  close(f.costPerM2.value, 4.5); // 495 / 110
-  close(f.costPerKey.value, 247.5); // 495 / 2
-  assert.equal(B(view, "MC-02").trend.points.length, 6);
-  close(B(view, "MC-02").trend.points[4].spi, 83 / 84); // October certificate
-});
-
-test("1b. palace MC-08 by hand", () => {
-  const f = B(view, "MC-08").figures;
-  // Latest certificate: progress 38%, planned 39%, certified 2,178. BAC 4,700, contingency 700, contract 3,300.
-  close(f.earnedValue.value, 1786); // 4,700 x 0.38
-  close(f.plannedValue.value, 1833); // 4,700 x 0.39
-  close(f.spi.value, 1786 / 1833); // 0.974: the schedule looks healthy
-  close(f.cpi.value, 1786 / 2178); // 0.820
-  close(f.eac.value, (4700 * 2178) / 1786); // 5,731.6
-  close(f.eacVsBudget.value, (4700 * 2178) / 1786 - 5400); // +331.6 over the budget of 5,400
-  assert.equal(f.contingencyUsed.value, 310); // V-01 140 + V-03 95 + V-05 75
-  assert.equal(f.contingencyLeft.value, 390); // 700 - 310
-  close(f.contingencyLeftShare.value, 390 / 700); // 56% "left"
-  assert.equal(f.contingencyPending.value, 190); // V-07
-  assert.equal(f.contingencyClaims.value, 240); // R-01 150 + R-02 90
-  assert.equal(f.contingencyFree.value, -40); // 390 - 190 - 240
-  close(f.burnRatio.value, 310 / 700 / 0.38); // 1.165
-  close(f.variationsShare.value, 500 / 3300); // 15.2%
-  close(f.oneSixthHeadroom.value, 50); // 3,300 / 6 - 500
-  assert.equal(f.finishSlip.value, 14); // 14 Dec 2027 - 30 Nov 2027
-  assert.equal(f.firstSellableSlip.value, 0);
-});
-
-test("1c. rectory MC-07 by hand", () => {
-  const f = B(view, "MC-07").figures;
-  // Latest certificate: progress 65%, planned 76%, certified 690. BAC 1,030, contingency 150, contract 720.
-  close(f.earnedValue.value, 669.5); // 1,030 x 0.65
-  close(f.plannedValue.value, 782.8); // 1,030 x 0.76
-  close(f.spi.value, 669.5 / 782.8); // 0.855
-  close(f.cpi.value, 669.5 / 690); // 0.970
-  assert.equal(f.finishSlip.value, 49); // 16 Apr 2027 - 26 Feb 2027
-  assert.equal(f.firstSellableSlip.value, 56); // 21 May 2027 - 26 Mar 2027
-  assert.equal(f.bufferToCommitted.value, -21); // works end 21 days after the committed date
-  close(f.budgetShare.value, 1180 / 14405); // 8.2% of the programme budget
-  close(f.variationsShare.value, 68 / 720); // 9.4%: just below the 10% band
-  assert.equal(f.contingencyFree.value, 82); // 150 - 46 - 22
-});
-
-// ------------------------------------------------------------------------------------------------
-test("2a. portfolio roll-ups come from unrounded values", () => {
-  const p = view.portfolio;
-  // EV = 414 + 645 + 669.5 + 1,786 + 802.3 + 81.6 + 78 + 12 + 499.8 + 418 = 5,406.2
-  close(p.earnedValue.value, 5406.2);
-  // PV = 423 + 645 + 782.8 + 1,833 + 824.9 + 408 + 78 + 12 + 571.2 + 412.5 = 5,990.4
-  close(p.plannedValue.value, 5990.4);
-  assert.equal(p.actualCost.value, 5859);
-  close(p.spi.value, 5406.2 / 5990.4); // 0.9025: amber, not red
-  close(p.cpi.value, 5406.2 / 5859); // 0.9227
-  assert.equal(format.ratio(p.spi.value), "0.90");
-  assert.equal(classify.spi(p.spi.value), "amber");
-  assert.equal(p.budget.value, 14405);
-  close(p.eac.value, 13904.544, 0.001); // sum of the ten estimates at completion
-  close(p.eacVsBudget.value, 13904.544 - 14405, 0.001); // about 500 inside the budget
-  assert.equal(p.contingencyLeft.value, 1198); // 1,660 - 462
-  close(p.contingencyLeftShare.value, 1198 / 1660); // 72%
-  assert.equal(p.contingencyFree.value, 731); // 1,198 - 227 pending - 240 claims
-  close(p.burnRatio.value, 462 / 1660 / (5406.2 / 12745)); // 0.66
-  // The rounded EV column of dossier 9.3 gives 0.90 too, not the 0.91 printed there.
-  const ev93 = [436, 645, 700, 1786, 836, 82, 78, 12, 530, 440].reduce((a, b) => a + b, 0);
-  assert.equal(format.ratio(ev93 / 6130), "0.90");
-  // The roll-up is not an average of building SPIs.
-  const average = view.buildings.reduce((s, b) => s + b.figures.spi.value, 0) / view.buildings.length;
-  assert.notEqual(format.ratio(average), format.ratio(p.spi.value));
-});
-
-test("2b. header, sellable keys, revenue at risk and permit clocks", () => {
-  assert.equal(view.header.daysToOpening.value, 102);
-  assert.equal(view.header.sellableAtOpening.committed.value, 9); // 2 + 3 + 2 + 2
-  // The rectory's 2 keys slip to 21 May; the priest's house's 2 to 14 Apr (hand-over 24 Mar + 21 days).
-  assert.equal(view.header.sellableAtOpening.forecast.value, 5);
-  // All 5 are in houses whose reception moves into the rectory at the opening: oven house 2 + loggia house 3.
-  assert.equal(view.header.sellableAtOpening.needLateReception.value, 5);
-  assert.equal(view.header.sellableAtOpening.receptionReady.value, "2027-05-21");
-  assert.deepEqual(view.sellableKeys.steps.map((s) => [s.date, s.committed, s.forecast]), [
-    ["2026-12-20", 3, 0], ["2027-01-30", 3, 3], ["2027-03-26", 9, 5], ["2027-04-14", 9, 7], ["2027-05-21", 9, 9],
-    ["2027-06-01", 10, 9], ["2028-03-31", 10, 10], ["2028-04-07", 24, 24], ["2029-03-30", 25, 25],
-  ]);
-  const r = Object.fromEntries(view.revenueAtRisk.rows.map((x) => [x.buildingId, x]));
-  close(r["MC-05"].value.value, 17 * 3 * 0.7 * 0.62); // 22.1: 17 Christmas nights
-  close(r["MC-07"].value.value, 56 * 2 * 0.6 * 0.78); // 52.4
-  close(r["MC-11"].value.value, 5 * 6 * 38 * 0.085); // 96.9: five weeks of service
-  close(r["MC-12"].value.value, 153 * 1 * 0.6 * 2.4); // 220.3: 1 Jun to 31 Oct 2027
-  close(r["MC-14"].value.value, 19 * 2 * 0.6 * 0.62); // 14.1: 26 Mar to 13 Apr 2027
-  assert.equal(r["MC-15"].value.value, null); // spa revenue is not modelled
-  close(view.revenueAtRisk.total.value, 22.134 + 52.416 + 96.9 + 220.32 + 14.136); // 405.9
-  const p = Object.fromEntries(view.permits.map((x) => [x.id, x]));
-  assert.equal(p["P-03"].figures.elapsed.value, 35);
-  assert.equal(p["P-03"].figures.statutoryEnd.value, "2027-03-09");
-  assert.equal(p["P-03"].level, null);
-  assert.equal(p["P-04"].figures.statutoryEnd.value, "2027-01-01");
-  assert.equal(p["P-02"].figures.elapsed.value, null); // not filed: no clock
-});
-
-// ------------------------------------------------------------------------------------------------
-test("3. every threshold just below, at and just above its boundary", () => {
-  const cases = [
-    // [classifier, inputs below, at, above, expected below, at, above]
-    [classify.spi, [0.9499], [0.95], [0.9501], "amber", null, null],
-    [classify.spi, [0.8999], [0.9], [0.9001], "red", "amber", "amber"],
-    [classify.cpi, [0.9499], [0.95], [0.9501], "amber", null, null],
-    [classify.cpi, [0.8999], [0.9], [0.9001], "red", "amber", "amber"],
-    [classify.openingBuffer, [20], [21], [22], "amber", null, null],
-    [classify.openingBuffer, [-1], [0], [1], "red", "red", "amber"],
-    [classify.permitRatio, [0.99], [1], [1.01], null, null, "amber"],
-    [classify.permitRatio, [1.49], [1.5], [1.51], "amber", "amber", "red"],
-    [classify.opinionWait, [59], [60], [61], null, null, "amber"],
-    [classify.variationWait, [13], [14], [15], null, null, "amber"],
-    [classify.variationShare, [0.0999], [0.1], [0.1001], null, null, "amber"],
-    [classify.variationShare, [0.1499], [0.15], [0.1501], "amber", "amber", "red"],
-    [classify.burnRatio, [0.99], [1], [1.01], null, null, "amber"],
-    [classify.burnRatio, [1.29], [1.3], [1.31], "amber", "amber", "red"],
-    [classify.freeContingency, [-0.01], [0], [0.01], "red", null, null],
-    [classify.habitability, [9], [10], [11], null, "amber", "amber"],
-    [classify.habitability, [14], [15], [16], "amber", "amber", "red"],
-    [classify.suapFiling, [9], [10], [11], null, "amber", "amber"],
-    [classify.suapFiling, [14], [15], [16], "amber", "amber", "red"],
-    [classify.finishedNotSellable, [1, 0.59, 15], [1, 0.6, 15], [1, 0.61, 15], "red", null, null],
-    [classify.finishedNotSellable, [1, 0.1, 13], [1, 0.1, 14], [1, 0.1, 15], null, null, "red"],
-    [classify.readinessGap, [0.79, 0.5], [0.8, 0.5], [0.81, 0.5], null, "amber", "amber"],
-    [classify.readinessGap, [0.9, 0.66], [0.9, 0.65], [0.9, 0.64], null, null, "amber"],
-    [classify.radius, [199], [200], [201], null, null, "red"],
-    [classify.finishSlip, [13], [14], [15], null, null, "amber"],
-    [classify.finishSlip, [29], [30], [31], "amber", "amber", "red"],
-    [classify.sellableSlip, [1, 119], [1, 120], [1, 121], "amber", "amber", null],
-    [classify.delivery, ["2027-03-11", "2027-03-12", "2027-03-26"], ["2027-03-12", "2027-03-12", "2027-03-26"], ["2027-03-13", "2027-03-12", "2027-03-26"], null, null, "amber"],
-    [classify.delivery, ["2027-03-25", "2027-03-12", "2027-03-26"], ["2027-03-26", "2027-03-12", "2027-03-26"], ["2027-03-27", "2027-03-12", "2027-03-26"], "amber", "amber", "red"],
-  ];
-  for (const [fn, below, at, above, eb, ea, eu] of cases) {
-    assert.equal(fn(...below), eb, `${JSON.stringify(below)}`);
-    assert.equal(fn(...at), ea, `${JSON.stringify(at)}`);
-    assert.equal(fn(...above), eu, `${JSON.stringify(above)}`);
-  }
-  assert.equal(classify.spi(null), null);
-  assert.equal(classify.readinessGap(1, 0.1), null, "a handed-over building is left to the finished-not-sellable rule");
-});
-
-test("3b. thresholds that act through the data: opportunity, on-sale SPI, horizon, buffer", () => {
-  const withHandOver = (date) => { const d = fresh(); gate(d, "MC-02", "G7").date = date; return buildView(d).opportunities.length; };
-  assert.equal(withHandOver("2027-02-06"), 0); // earliest 27 Feb: 27 days before 26 Mar
-  assert.equal(withHandOver("2027-02-05"), 1); // 28 days: at the threshold
-  assert.equal(withHandOver("2027-02-04"), 1); // 29 days
-  const withProgress = (pct) => { const d = fresh(); Object.assign(latestCert(d, "MC-02"), { plannedPct: 100, progressPct: pct }); return buildView(d).opportunities.length; };
-  assert.equal(withProgress(94), 0); // SPI 0.94 at the last certificate
-  assert.equal(withProgress(95), 1); // 0.95: at the on-sale threshold
-  assert.equal(withProgress(96), 1);
-  const inMatrix = (days) => { const d = fresh(); const fs = building(d, "MC-13").firstSellable; fs.committed = fs.forecast = M.addDays(d.meta.dataDate, days); return buildView(d).readinessMatrix.some((r) => r.buildingId === "MC-13"); };
-  assert.equal(inMatrix(119), true);
-  assert.equal(inMatrix(T.READINESS_HORIZON_DAYS), true);
-  assert.equal(inMatrix(121), false);
-  assert.equal(B(view, "MC-07").figures.earliestFirstSellable.value, M.addDays(gate(data, "MC-07", "G7").date, T.HANDOVER_BUFFER_DAYS));
-});
-
-// ------------------------------------------------------------------------------------------------
-test("4.1 planted: finished but not sellable (loggia house MC-05)", () => {
-  const [a] = alerts(view, "finished-not-sellable", "MC-05");
-  assert.equal(a.level, "red");
-  assert.equal(a.numbers.handOver, "2026-11-27");
-  assert.equal(a.numbers.daysSinceHandOver, 17);
-  close(a.numbers.commercialReadiness, 0.1);
-  assert.equal(a.numbers.itemsWithoutOwner, 9);
-  assert.equal(B(view, "MC-05").figures.constructionReadiness.value, 1);
-  assert.equal(B(view, "MC-05").figures.firstSellableSlip.value, 41);
-  assert.equal(alerts(view, "finished-not-sellable").length, 1, "comes from the rule, not from the id");
-  const d = fresh();
-  for (const i of d.commercialItems.filter((x) => x.buildingId === "MC-05")) Object.assign(i, { status: "done", date: "2026-12-11", ownerRole: "Digital specialist" });
-  assert.equal(alerts(buildView(d), "finished-not-sellable").length, 0);
-  const d2 = fresh();
-  gate(d2, "MC-05", "G7").date = "2026-12-01"; // handed over 13 days ago
-  assert.equal(alerts(buildView(d2), "finished-not-sellable").length, 0);
-});
-
-test("4.2 planted: healthy schedule, sick budget (palace MC-08)", () => {
-  assert.equal(alerts(view, "schedule-index", "MC-08").length, 0, "SPI 0.97 raises nothing");
-  const cost = alerts(view, "cost-index", "MC-08")[0];
-  assert.equal(cost.level, "red");
-  close(cost.numbers.cpi, 1786 / 2178);
-  close(alerts(view, "cost-overrun", "MC-08")[0].numbers.over, (4700 * 2178) / 1786 - 5400);
-  const short = alerts(view, "contingency-short", "MC-08")[0];
-  assert.equal(short.level, "red");
-  assert.deepEqual([short.numbers.left, short.numbers.pending, short.numbers.claims, short.numbers.free], [390, 190, 240, -40]);
-  assert.equal(format.pct(short.numbers.leftShare), "56%");
-  const share = alerts(view, "variations-share", "MC-08")[0];
-  assert.equal(share.level, "red");
-  close(share.numbers.share, 500 / 3300);
-  close(share.numbers.oneSixthHeadroom, 50);
-  assert.equal(alerts(view, "contingency-burn", "MC-08")[0].level, "amber");
-  assert.equal(alerts(view, "variation-waiting", "MC-08")[0].numbers.waited, 21);
-  assert.equal(format.pct(view.portfolio.contingencyLeftShare.value), "72%", "the portfolio average hides it");
-  // Reject V-07 and settle both claims: the cushion is real again and the variations fall below 10%.
-  const d = fresh();
-  Object.assign(d.variations.find((v) => v.id === "V-07"), { status: "rejected", decidedOn: "2026-12-11" });
-  for (const c of d.claims) c.status = "settled";
-  const v = buildView(d);
-  for (const rule of ["contingency-short", "variations-share", "variation-waiting"]) assert.equal(alerts(v, rule, "MC-08").length, 0, rule);
-  // Certified cost in line with progress: the cost alerts go.
-  const d2 = fresh();
-  latestCert(d2, "MC-08").certifiedCostK = 1800;
-  const v2 = buildView(d2);
-  assert.equal(alerts(v2, "cost-index", "MC-08").length + alerts(v2, "cost-overrun", "MC-08").length, 0);
-});
-
-test("4.3 planted: a permit at twice its clock (villa MC-12, P-01)", () => {
-  const a = alerts(view, "permit-overdue", "MC-12")[0];
-  assert.equal(a.level, "red");
-  assert.deepEqual([a.numbers.elapsed, a.numbers.statutoryDays, a.numbers.withAuthority, a.numbers.withUs, a.numbers.ratio], [210, 105, 115, 95, 2]);
-  assert.equal(alerts(view, "opinion-overdue", "MC-12")[0].numbers.days, 63); // received 12 Oct 2026
-  assert.equal(alerts(view, "opening-at-risk", "MC-12")[0].numbers.bufferDays, -171);
-  assert.equal(B(view, "MC-12").figures.firstSellableSlip.value, 304); // 1 Jun 2027 to 31 Mar 2028
-  const r = view.revenueAtRisk.rows.find((x) => x.buildingId === "MC-12");
-  assert.equal(r.nights.value, 153);
-  close(r.value.value, 220.32);
-  const refile = (date) => {
-    const d = fresh();
-    const p = d.permits.find((x) => x.id === "P-01");
-    Object.assign(p, { filedOn: date, clock: [{ holder: "authority", from: date, to: null }] });
-    return alerts(buildView(d), "permit-overdue", "MC-12").length;
-  };
-  assert.equal(refile("2026-09-01"), 0); // 104 days of 105
-  assert.equal(refile("2026-08-31"), 0); // 105 of 105
-  assert.equal(refile("2026-08-28"), 1); // 108 of 105
-});
-
-test("4.4 planted: a small building on the critical path (rectory MC-07)", () => {
-  assert.equal(alerts(view, "schedule-index", "MC-07")[0].level, "red");
-  assert.equal(alerts(view, "opening-at-risk", "MC-07")[0].numbers.bufferDays, -21);
-  const r = alerts(view, "reception-late", "MC-07")[0];
-  assert.equal(r.level, "red");
-  assert.equal(r.numbers.keysServed, 9); // its own 2 + 2 + 3 + 2 in the three houses
-  assert.equal(r.numbers.daysLate, 56);
-  assert.equal(format.pct(B(view, "MC-07").figures.budgetShare.value), "8%");
-  assert.equal(view.decisions.items[0].buildingId, "MC-07", "criticality, not money, puts it first");
-  const d = fresh();
-  gate(d, "MC-07", "G1").date = "2027-02-26";
-  building(d, "MC-07").firstSellable.forecast = "2027-03-26";
-  const v = buildView(d);
-  assert.equal(alerts(v, "reception-late").length + alerts(v, "opening-at-risk", "MC-07").length, 0);
-});
-
-test("4.5 signals: long-lead kitchen, booked nights in a closure; opportunity: early sale", () => {
-  const k = alerts(view, "long-lead", "MC-11")[0];
-  assert.equal(k.level, "red");
-  assert.deepEqual([k.numbers.delivery, k.numbers.endOfWorks, k.numbers.committedFirstSellable], ["2027-03-30", "2027-03-12", "2027-03-26"]);
-  const lead = (weeks) => { const d = fresh(); d.orders.find((o) => o.id === "O-01").leadWeeks = weeks; return alerts(buildView(d), "long-lead", "MC-11").map((a) => a.level); };
-  assert.deepEqual(lead(16), ["amber"]); // 16 Mar: after the end of works, before the committed date
-  assert.deepEqual(lead(14), []); // 2 Mar: before the end of works
-
-  const c = alerts(view, "booked-in-closure", "MC-14")[0];
-  assert.deepEqual([c.level, c.numbers.count, c.numbers.roomNights], ["red", 3, 11]);
-  assert.equal(alerts(view, "opening-at-risk", "MC-14")[0].numbers.bufferDays, 7);
-  // 7 days are not enough under the 21-day rule: the forecast first sellable date is 14 Apr, 19 days late.
-  assert.equal(B(view, "MC-14").figures.earliestFirstSellable.value, "2027-04-14");
-  assert.equal(B(view, "MC-14").figures.firstSellableSlip.value, 19);
-  const d = fresh();
-  d.closures[0].reservations = [];
-  assert.equal(alerts(buildView(d), "booked-in-closure").length, 0);
-
-  assert.equal(view.opportunities.length, 1);
-  const o = view.opportunities[0];
-  assert.equal(o.buildingId, "MC-02");
-  assert.deepEqual([o.numbers.earliestFirstSellable, o.numbers.daysEarlier], ["2027-02-05", 49]);
-  assert.deepEqual(o.numbers.displacedReservations.map((r) => r.reservation), ["RES-02", "RES-03"]); // 8 nights after 5 Feb
-  const d2 = fresh();
-  gate(d2, "MC-02", "G7").date = "2027-03-01";
-  assert.equal(buildView(d2).opportunities.length, 0);
-});
-
-test("4.6 alert list: 14 red, 6 amber, every alert well formed", () => {
-  assert.equal(view.alertSummary.red.value, 14);
-  assert.equal(view.alertSummary.amber.value, 6);
-  const rules = new Set(M.RULES.map((r) => r.id));
-  const ids = new Set();
-  for (const a of view.alerts) {
-    assert.ok(rules.has(a.rule), a.rule);
-    assert.ok(["red", "amber"].includes(a.level));
-    assert.ok(data.buildings.some((b) => b.id === a.buildingId));
-    assert.ok(a.sentence.endsWith(".") && !a.sentence.includes("n/a") && !a.sentence.includes("NaN"), a.sentence);
-    assert.ok(a.sources.length > 0 && typeof a.numbers === "object");
-    assert.ok(!ids.has(a.id), `duplicate alert ${a.id}`);
-    ids.add(a.id);
-  }
-  const levels = view.alerts.map((a) => a.level);
-  assert.deepEqual(levels, [...levels].sort((x, y) => (x === y ? 0 : x === "red" ? -1 : 1)), "red first");
-});
-
-// ------------------------------------------------------------------------------------------------
-test("5. determinism and a clean source", () => {
-  assert.deepEqual(buildView(data), buildView(fresh()));
-  const copy = fresh();
-  buildView(copy);
-  assert.deepEqual(copy, data, "the input is not modified");
-  assert.doesNotMatch(source, /Date\.now/);
-  assert.doesNotMatch(source, /new Date\(\s*\)/);
-  assert.doesNotMatch(source, /Math\.random/);
-  assert.doesNotMatch(source, /^\s*import\s/m);
-  assert.doesNotMatch(source, /\bdocument\.|\blocalStorage\b|\bfetch\(/);
-  for (const b of data.buildings) for (const word of [b.id, b.name, b.nameEn]) assert.ok(!source.includes(word), `${word} appears in model.js`);
-  assert.ok(!source.includes(data.meta.town));
-  assert.ok(Object.isFrozen(T) && Object.isFrozen(format) && Object.isFrozen(classify));
-});
-
-// ------------------------------------------------------------------------------------------------
-test("6. decisions: sorted by cost of waiting, five at most, alerts without a request apart", () => {
-  const d = view.decisions;
-  assert.deepEqual(d.items.map((i) => i.id), ["D-03", "D-02", "D-04", "D-01", "D-05"]);
-  const cost = d.items.map((i) => i.costOfWaiting.value);
-  for (let i = 1; i < cost.length; i++) assert.ok(cost[i - 1] >= cost[i], "sorted by cost of waiting");
-  // rectory: own 2 keys + the 5 keys forecast sellable by the opening that need its reception (oven house 2,
-  // loggia house 3; the priest's house is not sellable before 14 Apr) = 6.552 + 13.02 = 19.572
-  close(cost[0], 2 * 7 * 0.6 * 0.78 + 5 * 7 * 0.6 * 0.62);
-  close(cost[1], 11); // palace: due in 2028, outside the sales windows; V-07 holds work on site: one week of time-related cost
-  close(cost[2], 1 * 7 * 0.6 * 2.4); // villa: 10.08
-  close(cost[3], 3 * 7 * 0.7 * 0.62); // loggia house, committed inside the Christmas window: 9.114
-  close(cost[4], 2 * 7 * 0.6 * 0.62); // priest's house: 5.208
-  for (const item of d.items) {
-    assert.ok(item.alerts.length > 0);
-    for (const id of item.alerts) assert.equal(view.alerts.find((a) => a.id === id).buildingId, item.buildingId);
-  }
-  assert.deepEqual(d.alertsWithoutDecision.map((a) => a.id).sort(), ["long-lead:MC-11:O-01", "opening-at-risk:MC-11", "opening-at-risk:MC-15", "schedule-index:MC-15"]);
-  const six = fresh();
-  six.decisionRequests.push({ ...structuredClone(six.decisionRequests[0]), id: "D-06", buildingId: "MC-15" });
-  const dv = buildView(six).decisions;
-  assert.equal(dv.items.length, T.MAX_DECISIONS);
-  assert.equal(dv.waiting.value, 6);
-  assert.deepEqual(dv.notShown, ["D-06"]);
-});
-
-// ------------------------------------------------------------------------------------------------
-test("7. the brief of the week contains no number the model did not compute", () => {
-  const brief = view.brief;
-  assert.ok(brief.sentences.length >= 4 && brief.sentences.length <= 5);
-  assert.match(brief.note, /computed figures only/);
-  for (const f of brief.facts) {
-    assert.match(f.path, /\.value$|\.date$|\.deadline$/, `${f.path} is a figure or a date`);
-    assert.equal(f.text, format[f.format](get(view, f.path)), f.path);
-  }
-  const allowed = new Set(brief.facts.flatMap((f) => f.text.match(/-?\d+(?:\.\d+)?/g) || []));
-  for (const s of brief.sentences) {
-    for (const n of s.match(/-?\d+(?:\.\d+)?/g) || []) assert.ok(allowed.has(n), `"${n}" in "${s}" was not computed`);
-  }
-  assert.match(brief.sentences[0], /102 days away.*5 of the 9 keys.*5 of them need a reception .* 21 May 2027\./);
-  assert.match(brief.sentences[1], /SPI is 0\.90 and CPI is 0\.92/);
-});
-
-// ------------------------------------------------------------------------------------------------
-test("8a. guards: missing records and zero divisors give null, never NaN", () => {
-  const d = fresh();
-  d.certificates = d.certificates.filter((c) => c.buildingId !== "MC-16"); // no certificate at all
-  building(d, "MC-15").contingencyK = 0; // zero contingency
-  delete d.revenueAssumptions; // missing collections
-  delete d.closures;
-  const v = buildView(d);
-  const f16 = B(v, "MC-16").figures;
-  for (const k of ["progress", "earnedValue", "spi", "cpi", "burnRatio", "constructionReadiness"]) assert.equal(f16[k].value, null, k);
-  assert.equal(f16.eac.value, 550, "no cost certified: the estimate falls back to the budget at completion");
-  assert.equal(B(v, "MC-15").figures.contingencyLeftShare.value, null);
-  assert.equal(B(v, "MC-15").figures.burnRatio.value, null);
-  assert.equal(B(v, "MC-13").figures.variationsShare.value, null, "no works contract yet");
-  assert.equal(B(v, "MC-11").figures.costPerKey.value, null, "no keys");
-  assert.equal(B(v, "MC-16").figures.commercialReadiness.value, null, "back of house");
-  assert.equal(v.revenueAtRisk.total.value, 0);
-  const walk = (node, path) => {
-    if (typeof node === "number") assert.ok(Number.isFinite(node), `${path} is ${node}`);
-    else if (node && typeof node === "object") for (const [k, x] of Object.entries(node)) walk(x, `${path}.${k}`);
-  };
-  walk(v, "view");
-  walk(view, "view");
-  assert.throws(() => buildView({}), TypeError);
-  assert.equal(M.toDayNumber("2027-02-29"), null);
-  assert.equal(M.daysBetween("2026-13-01", "2027-01-01"), null);
-  assert.equal(M.computeBuildingFigures(data, "no such id"), null);
-});
-
-test("8b. every figure carries a definition and its sources", () => {
-  let n = 0;
-  const walk = (node, path) => {
-    if (!node || typeof node !== "object") return;
-    if ("definition" in node && "value" in node) {
-      n += 1;
-      assert.ok(typeof node.definition === "string" && node.definition.length > 10, `${path} definition`);
-      assert.ok(Array.isArray(node.sources), `${path} sources`);
-      if (node.value !== null) assert.ok(node.sources.length > 0, `${path} has a value but no source`);
+// --- the second route: a night table built here ---
+const DAY = 86400000;
+const dn = (s) => Date.parse(`${s}T00:00:00Z`) / DAY;
+const iso = (n) => new Date(n * DAY).toISOString().slice(0, 10);
+const plus = (s, k) => iso(dn(s) + k);
+const counts = (s, asOf) => s.booked <= asOf && !(s.cancelled && s.cancelled <= asOf);
+function table(d, asOf) {
+  const t = new Map(); // "H01 2026-12-17" -> { stay, rate }
+  for (const s of d.stays) if (counts(s, asOf)) for (let k = 0; k < s.nights; k++) t.set(`${s.house} ${plus(s.arrival, k)}`, { stay: s, rate: s.rates[k] });
+  return t;
+}
+const T = table(data, D);
+const closedNight = (d, h, n) => d.closures.some((c) => c.house === h && n >= c.from && n <= c.to) ||
+  d.tickets.some((x) => x.house === h && x.outOfOrder && n >= x.outOfOrder.from && n < x.outOfOrder.backInSale);
+const state = (h, n) => (T.has(`${h} ${n}`) ? "booked" : closedNight(data, h, n) ? "closed" : "free");
+const ids = data.houses.map((h) => h.id);
+const monthNights = (m) => {
+  const days = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).getUTCDate();
+  return Array.from({ length: days }, (_, i) => `${m}-${String(i + 1).padStart(2, "0")}`);
+};
+function month(d, m, asOf, house = null) {
+  const t = table(d, asOf);
+  let nights = 0, revenue = 0;
+  const ch = {};
+  for (const h of d.houses.map((x) => x.id)) {
+    if (house && h !== house) continue;
+    for (const n of monthNights(m)) {
+      const x = t.get(`${h} ${n}`);
+      if (!x) continue;
+      nights++; revenue += x.rate;
+      ch[x.stay.channel] = (ch[x.stay.channel] || 0) + x.rate;
     }
-    for (const [k, x] of Object.entries(node)) walk(x, `${path}.${k}`);
+  }
+  return { nights, revenue, ch };
+}
+const close = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} vs ${b}`);
+const priceOn = (h, n) => { const p = data.prices.find((x) => x.house === h); return p.price[dn(n) - dn(p.from)]; };
+
+// ---------------------------------------------------------------------------------------------
+
+test("today: houses with guests, free and closed add up to all houses, and match a count by night", () => {
+  const t = view.today;
+  const st = ids.map((h) => state(h, D));
+  assert.equal(t.withGuests.value, st.filter((x) => x === "booked").length);
+  assert.equal(t.closed.value, st.filter((x) => x === "closed").length);
+  assert.equal(t.free.value, st.filter((x) => x === "free").length);
+  assert.equal(t.withGuests.value + t.free.value + t.closed.value, t.houses.value);
+  assert.equal(t.houses.value, data.houses.length);
+  close(t.howFull.value, t.withGuests.value / (t.houses.value - t.closed.value), "how full tonight");
+  const guests = ids.reduce((a, h) => a + (T.get(`${h} ${D}`)?.stay.guests || 0), 0);
+  assert.equal(t.guests.value, guests);
+  const live = data.stays.filter((s) => counts(s, D));
+  assert.deepEqual(t.arrivals.map((a) => a.stayId).sort(), live.filter((s) => s.arrival === D).map((s) => s.id).sort());
+  assert.deepEqual(t.departures.map((a) => a.stayId).sort(), live.filter((s) => plus(s.arrival, s.nights) === D).map((s) => s.id).sort());
+  assert.equal(t.arrivalsCount.value, t.arrivals.length);
+  assert.match(t.sentence, /^[A-Z].*\.$/);
+});
+
+test("the month: nights, revenue, average price, how full, against plan and last year, counted again", () => {
+  const m = view.month;
+  const cur = D.slice(0, 7);
+  assert.equal(m.month, cur);
+  const now = month(data, cur, D);
+  assert.equal(m.nightsSold.value, now.nights);
+  assert.equal(m.revenue.value, now.revenue);
+  close(m.averagePrice.value, now.revenue / now.nights, "average price");
+  const plan = data.plan.filter((p) => p.month === cur);
+  assert.equal(m.nightsSold.plan.value, plan.reduce((a, p) => a + p.nights, 0));
+  assert.equal(m.revenue.plan.value, plan.reduce((a, p) => a + p.revenue, 0));
+  const lyMonth = `${+cur.slice(0, 4) - 1}${cur.slice(4)}`;
+  const ly = month(data, lyMonth, sameDayLastYear(D));
+  assert.equal(m.nightsSold.lastYear.value, ly.nights);
+  assert.equal(m.revenue.lastYear.value, ly.revenue);
+  assert.equal(m.nightsSold.lastYearFinal.value, month(data, lyMonth, D).nights);
+  close(m.nightsSold.vsPlan.value, now.nights / m.nightsSold.plan.value - 1, "vs plan");
+  close(m.revenue.vsLastYear.value, now.revenue / ly.revenue - 1, "vs last year");
+  let open = 0;
+  for (const h of ids) for (const n of monthNights(cur)) if (state(h, n) !== "closed") open++;
+  close(m.howFull.value, now.nights / open, "how full in the month");
+  close(m.revenuePerNightOpen.value, now.revenue / open, "revenue per open night");
+  close(m.revenuePerNightOpen.value, m.howFull.value * m.averagePrice.value, "revenue per open night = how full x average price");
+  assert.equal(m.stayedNights + m.toComeNights, m.nightsSold.value);
+  let freeLeft = 0;
+  for (const h of ids) for (const n of monthNights(cur)) if (n >= D && state(h, n) === "free") freeLeft++;
+  assert.equal(m.freeNightsLeft.value, freeLeft);
+  assert.equal(m.nightsToPlan.value, Math.max(0, m.nightsSold.plan.value - now.nights));
+});
+
+test("the month equals the sum of its houses, and channel shares add up to 100 per cent", () => {
+  const m = view.month;
+  assert.equal(m.byHouse.reduce((a, h) => a + h.nights.value, 0), m.nightsSold.value);
+  assert.equal(m.byHouse.reduce((a, h) => a + h.revenue.value, 0), m.revenue.value);
+  assert.equal(m.byHouse.reduce((a, h) => a + h.plan.nights, 0), m.nightsSold.plan.value);
+  assert.equal(m.byHouse.reduce((a, h) => a + h.plan.revenue, 0), m.revenue.plan.value);
+  for (const h of m.byHouse) assert.equal(h.nights.value, month(data, m.month, D, h.houseId).nights, h.houseId);
+  close(m.channels.reduce((a, c) => a + c.share.value, 0), 1, "shares");
+  assert.equal(m.channels.reduce((a, c) => a + c.nights.value, 0), m.nightsSold.value);
+  const now = month(data, m.month, D);
+  close(m.website.value, (now.ch.website || 0) / now.revenue, "website share");
+  close(m.direct.value, ((now.ch.website || 0) + (now.ch.direct || 0)) / now.revenue, "booked with us");
+  const commission = data.channels.reduce((a, c) => a + (now.ch[c.id] || 0) * c.commission, 0);
+  close(m.commission.value, commission, "commission");
+  assert.equal(m.website.target.value, data.meta.targets.websiteShare);
+  const printed = m.channels.reduce((a, c) => a + Number(c.share.text.replace("%", "")), 0);
+  assert.ok(printed >= 99 && printed <= 101, `printed shares add to ${printed}`);
+});
+
+test("the months series matches a count month by month", () => {
+  assert.equal(view.months[0].month, `${D.slice(0, 4)}-01`);
+  assert.equal(view.months.filter((x) => x.kind === "current").length, 1);
+  for (const x of view.months) {
+    const now = month(data, x.month, D);
+    assert.equal(x.nights, now.nights, x.month);
+    assert.equal(x.revenue, now.revenue, x.month);
+    const ly = `${+x.month.slice(0, 4) - 1}${x.month.slice(4)}`;
+    assert.equal(x.lastYear.nights, month(data, ly, D).nights, x.month);
+    if (x.kind !== "past") assert.equal(x.lastYearAtThisDate.nights, month(data, ly, sameDayLastYear(D)).nights, x.month);
+    const plan = data.plan.filter((p) => p.month === x.month);
+    if (plan.length) assert.equal(x.plan.nights, plan.reduce((a, p) => a + p.nights, 0));
+  }
+});
+
+test("the next two weeks: booked, free and closed nights add up, per house and in all", () => {
+  const w = view.twoWeeks;
+  assert.equal(w.nights.length, RULES.windowNights);
+  assert.equal(w.nights[0].date, D);
+  assert.equal(w.to, plus(D, RULES.windowNights - 1));
+  assert.equal(w.booked.value + w.free.value + w.closed.value, data.houses.length * RULES.windowNights);
+  let free = 0, value = 0;
+  for (const h of w.houses) {
+    assert.equal(h.booked + h.free + h.closed, RULES.windowNights, h.houseId);
+    h.cells.forEach((c) => assert.equal(c.state, state(h.houseId, c.date), `${h.houseId} ${c.date}`));
+    const own = h.cells.filter((c) => c.state === "free").reduce((a, c) => a + priceOn(h.houseId, c.date), 0);
+    assert.equal(h.freeValue.value, own, h.houseId);
+    free += h.free; value += own;
+  }
+  assert.equal(w.free.value, free);
+  assert.equal(w.freeValue.value, value);
+  w.perNight.forEach((p) => assert.equal(p.free + p.booked + p.closed, data.houses.length));
+  // A cell with guests in a house out of order is flagged.
+  const forno = w.houses.find((h) => h.houseId === "H01");
+  assert.ok(forno.cells.some((c) => c.state === "booked" && c.problem));
+});
+
+test("blocked nights: free gaps between bookings shorter than the minimum stay", () => {
+  const g = view.twoWeeks.gaps;
+  assert.deepEqual(g.map((x) => [x.houseId, x.nights]), [["H06", ["2026-12-26", "2026-12-27"]]]);
+  for (const x of g) {
+    for (const n of x.nights) assert.equal(state(x.houseId, n), "free");
+    assert.notEqual(state(x.houseId, plus(x.nights[0], -1)), "free");
+    assert.notEqual(state(x.houseId, plus(x.nights[x.nights.length - 1], 1)), "free");
+    const p = data.prices.find((r) => r.house === x.houseId);
+    assert.ok(x.nights.length < p.minStay[dn(x.nights[0]) - dn(p.from)]);
+    assert.equal(x.value, x.nights.reduce((a, n) => a + priceOn(x.houseId, n), 0));
+  }
+  assert.equal(view.twoWeeks.blocked.value, g.reduce((a, x) => a + x.nights.length, 0));
+});
+
+test("decisions: at most four, ordered by deadline, each one sentence with a deadline, an owner and its cost", () => {
+  const ds = view.decisions;
+  assert.ok(ds.length >= 1 && ds.length <= RULES.maxDecisions);
+  assert.deepEqual(ds.map((d) => d.kind), ["guests-in-closed-house", "unanswered-review", "month-behind", "blocked-nights"]);
+  for (let i = 1; i < ds.length; i++) assert.ok(ds[i - 1].deadline <= ds[i].deadline);
+  for (const d of ds) {
+    assert.match(d.sentence, /^[A-Z][^.]*\?$/, d.sentence);
+    assert.ok(d.owner && d.costText && d.deadlineText, d.id);
+    assert.equal(d.daysLeft, dn(d.deadline) - dn(D));
+  }
+  assert.equal(view.headline.decisionId, ds[0].id);
+  assert.equal(view.headline.urgent, `Most urgent: ${ds[0].headline}`);
+});
+
+test("decision costs, counted again", () => {
+  const [move, review, behind, blocked] = view.decisions;
+  // Guests booked into the house out of order: the cost is the value of their stay; the house offered is free and big enough.
+  const stay = data.stays.find((s) => s.id === move.details.stayId);
+  assert.equal(move.cost.value, stay.rates.reduce((a, b) => a + b, 0));
+  assert.equal(move.deadline, plus(stay.arrival, -1));
+  const alt = data.houses.find((h) => h.id === move.details.alternative);
+  assert.ok(alt.sleeps >= stay.guests);
+  for (let k = 0; k < stay.nights; k++) assert.equal(state(alt.id, plus(stay.arrival, k)), "free");
+  assert.equal(move.details.alternative, "H04");
+  // The review: the lowest-scoring unanswered one, answer within two days.
+  const r = data.reviews.find((x) => x.id === review.details.reviewIds[0]);
+  assert.ok(r.score <= RULES.lowReview && !r.answered);
+  assert.equal(review.deadline, plus(r.date, RULES.answerWithinDays));
+  assert.equal(review.cost, null);
+  // January: revenue on the books a year ago at this date minus revenue on the books now.
+  const now = month(data, behind.details.month, D);
+  const then = month(data, `${+behind.details.month.slice(0, 4) - 1}${behind.details.month.slice(4)}`, sameDayLastYear(D));
+  assert.equal(behind.cost.value, then.revenue - now.revenue);
+  assert.ok(now.nights / then.nights - 1 <= -RULES.paceBehind);
+  assert.equal(behind.deadline, plus(`${behind.details.month}-01`, -RULES.paceDecideDaysBefore));
+  // Blocked nights: their value at today's prices.
+  assert.equal(blocked.cost.value, priceOn("H06", "2026-12-26") + priceOn("H06", "2026-12-27"));
+  assert.equal(blocked.deadline, plus("2026-12-26", -RULES.gapDecideDaysBefore));
+});
+
+test("houses: one line each, a guest score counted again, open repairs, links to decisions", () => {
+  const since = plus(D, -RULES.scoreDays + 1);
+  const stayHouse = new Map(data.stays.map((s) => [s.id, s.house]));
+  assert.deepEqual(view.houses.map((h) => h.id), ids);
+  for (const h of view.houses) {
+    const rs = data.reviews.filter((r) => stayHouse.get(r.stay) === h.id && r.date >= since && r.date <= D);
+    close(h.score.value, rs.reduce((a, r) => a + r.score, 0) / rs.length, `${h.id} score`);
+    assert.equal(h.score.count, rs.length);
+    assert.equal(h.today.state, state(h.id, D));
+    assert.deepEqual(h.issues.map((i) => i.id).sort(), data.tickets.filter((t) => t.house === h.id && !t.closed).map((t) => t.id).sort());
+    assert.match(h.line, /^[A-Z].*\.$/);
+    assert.ok(h.line.length < 160, `${h.id} line is ${h.line.length} characters`);
+  }
+  const all = data.reviews.filter((r) => r.date >= since && r.date <= D);
+  close(view.guestScore.value, all.reduce((a, r) => a + r.score, 0) / all.length, "guest score");
+  assert.deepEqual(view.houses.find((h) => h.id === "H01").decisions, ["D1"]);
+  assert.equal(view.repairs.open.value, data.tickets.filter((t) => !t.closed).length);
+});
+
+test("every figure carries value, unit, text, label, definition and what it was counted from", () => {
+  let n = 0;
+  const walk = (x, path) => {
+    if (Array.isArray(x)) return x.forEach((y, i) => walk(y, `${path}[${i}]`));
+    if (!x || typeof x !== "object") return;
+    if ("value" in x && "unit" in x) {
+      n++;
+      for (const k of ["text", "label", "definition", "from"]) assert.equal(typeof x[k], "string", `${path}.${k}`);
+      assert.ok(x.value === null || typeof x.value === "number", path);
+    }
+    for (const [k, v] of Object.entries(x)) walk(v, `${path}.${k}`);
   };
   walk(view, "view");
-  assert.ok(n > 400, `${n} figures checked`);
+  assert.ok(n > 60, `${n} figures`);
 });
 
-test("8c. format rounds for display as specified, and only format rounds", () => {
-  assert.equal(format.money(495), "EUR 495 k");
-  assert.equal(format.money(1260), "EUR 1.26 M");
-  assert.equal(format.money(9.114), "EUR 9.1 k");
-  assert.equal(format.money(-40), "EUR -40 k");
-  assert.equal(format.money(14405), "EUR 14.41 M");
-  assert.equal(format.money(999.6), "EUR 1.00 M");
-  assert.equal(format.ratio(0.855), "0.86");
-  assert.equal(format.pct(500 / 3300), "15%");
-  assert.equal(format.date("2027-03-26"), "26 Mar 2027");
-  assert.equal(format.days(49), "+49 d");
-  assert.equal(format.days(-21), "-21 d");
-  assert.equal(format.days(0), "0 d");
+test("words on the screen: plain hotel words, trade terms only in info fields, no banned words or loud punctuation", () => {
+  const strings = [];
+  const walk = (x, key) => {
+    if (typeof x === "string") { if (!["term", "glossary"].includes(key)) strings.push(x); return; }
+    if (Array.isArray(x)) return x.forEach((y) => walk(y, key));
+    if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) walk(v, key === "glossary" ? "glossary" : k);
+  };
+  walk(view, "");
+  const all = strings.join("\n");
+  for (const t of ["occupancy", "ADR", "RevPAR", "pace", "OTA", "lead time", "room nights"]) assert.doesNotMatch(all, new RegExp(`\\b${t}\\b`, "i"), t);
+  for (const w of ["luxury", "unique", "authentic", "exclusive", "discover", "suite", "apartment", "journey", "seamless"]) assert.doesNotMatch(all, new RegExp(`\\b${w}`, "i"), w);
+  assert.doesNotMatch(all, /!|\.\.\.|…| – | — | - /);
+  assert.doesNotMatch(all, /undefined|NaN|null|\[object/);
+  for (const g of view.glossary) assert.ok(g.plain && g.term && g.definition);
+});
+
+test("format: the one place for rounding and writing numbers, money and dates", () => {
+  assert.equal(format.money(68160), "EUR 68,160");
+  assert.equal(format.money(444.5), "EUR 445");
+  assert.equal(format.money(-1234), "EUR \u22121,234");
   assert.equal(format.money(null), "n/a");
-  assert.equal(format.date("2027-02-30"), "n/a");
-  close(view.portfolio.spi.value, 5406.2 / 5990.4, 1e-12); // the view keeps the raw value
-  const start = source.indexOf("// Format: the only place where numbers are rounded");
-  const end = source.indexOf("// Date helpers");
-  assert.ok(start > 0 && end > start, "the format section is marked");
-  const outsideFormat = source.slice(0, start) + source.slice(end);
-  assert.doesNotMatch(outsideFormat, /toFixed|Math\.round/, "rounding only inside the format section");
+  assert.equal(format.count(1234567), "1,234,567");
+  assert.equal(format.pct(0.4712), "47%");
+  assert.equal(format.pct(0.005), "1%");
+  assert.equal(format.change(0.06), "+6%");
+  assert.equal(format.change(-0.04), "\u22124%");
+  assert.equal(format.change(-0.004), "0%");
+  assert.equal(format.diff(-11), "\u221211");
+  assert.equal(format.score(9.05), "9.1");
+  assert.equal(format.score(9), "9.0");
+  assert.equal(roundTo(-0.4), 0);
+  assert.ok(Object.is(roundTo(-0.4), 0));
+  assert.equal(format.day("2026-12-19"), "Sat 19 Dec");
+  assert.equal(format.longDate("2026-12-17"), "Thursday 17 December 2026");
+  assert.equal(format.month("2027-01"), "January 2027");
+  assert.equal(format.deadline("2026-12-18", "2026-12-17"), "tomorrow");
+  assert.equal(format.deadline("2026-12-17", "2026-12-17"), "today");
+  assert.equal(format.deadline("2026-12-15", "2026-12-17"), "2 days late");
+  assert.equal(format.deadline("2026-12-22", "2026-12-17"), "Tue 22 Dec");
+  assert.equal(format.plural(1, "night"), "1 night");
+  assert.equal(format.date("2026-02-30"), "n/a");
+  assert.equal(words(2), "two");
+  assert.equal(words(11), "11");
+  assert.equal(sameDayLastYear("2028-02-29"), "2027-02-28");
+  assert.equal(view.today.howFull.text, format.pct(view.today.howFull.value));
+  assert.equal(view.month.revenue.text, format.money(view.month.revenue.value));
 });
 
-// ------------------------------------------------------------------------------------------------
-test("9a. contingency counts only what is charged to it; a decided permit stops its clock", () => {
-  const d = fresh();
-  d.variations.find((v) => v.id === "V-01").chargedToContingency = false; // paid from elsewhere
-  const f = B(buildView(d), "MC-08").figures;
-  assert.equal(f.contingencyUsed.value, 170); // V-03 95 + V-05 75
-  assert.equal(f.contingencyLeft.value, 530); // 700 - 170
-  assert.equal(f.contingencyFree.value, 100); // 530 - 190 - 240
-  assert.equal(f.variationsApproved.value, 310, "it still counts against the one-sixth line");
-  const d2 = fresh();
-  const p = d2.permits.find((x) => x.id === "P-04");
-  Object.assign(p, { status: "granted", decidedOn: "2026-12-10" });
-  p.clock[0].to = "2026-12-10";
-  const c = buildView(d2).permits.find((x) => x.id === "P-04");
-  assert.equal(c.figures.elapsed.value, 38); // 2 Nov to 10 Dec 2026, not to the data date
-  assert.equal(c.figures.withAuthority.value, 38);
-  assert.equal(c.level, null, "a decided file raises no overdue alert");
-});
-
-test("9b. first sellable rule: a later SUAP filing binds, an undated one leaves the date open", () => {
-  const d = fresh();
-  d.commercialItems.find((i) => i.buildingId === "MC-02" && i.code === "C8").date = "2027-02-19"; // after G7 15 Jan + 21 = 5 Feb
-  const f = B(buildView(d), "MC-02").figures;
-  assert.equal(f.earliestFirstSellable.value, "2027-02-19");
-  assert.equal(f.daysEarlierPossible.value, 35); // 19 Feb to 26 Mar 2027
-  assert.equal(B(view, "MC-05").figures.earliestFirstSellable.value, null, "the loggia house's filing has no date");
-  assert.equal(B(view, "MC-16").figures.earliestFirstSellable.value, null, "back of house");
-});
-
-test("9c. the on-sale trigger needs both of the last two certificates at SPI 0.95 or better", () => {
-  const d = fresh();
-  Object.assign(d.certificates.filter((c) => c.buildingId === "MC-02").at(-2), { progressPct: 79, plannedPct: 84 }); // October: SPI 0.94
-  assert.equal(buildView(d).opportunities.length, 0);
-});
-
-test("9d. revenue at risk across two sales windows and over part weeks", () => {
-  const d = fresh();
-  building(d, "MC-05").firstSellable.forecast = "2027-04-02"; // 17 Christmas nights at 70%, 7 season nights at 60%
-  building(d, "MC-11").firstSellable.forecast = "2027-05-03"; // 38 days of service: 5 3/7 weeks
-  const r = Object.fromEntries(buildView(d).revenueAtRisk.rows.map((x) => [x.buildingId, x]));
-  assert.equal(r["MC-05"].nights.value, 24);
-  close(r["MC-05"].value.value, 3 * 0.62 * (17 * 0.7 + 7 * 0.6)); // 29.9
-  close(r["MC-11"].value.value, (38 / 7) * 6 * 38 * 0.085); // 105.2
-});
-
-test("9e. cost of waiting adds site time only for a variation that moves the date", () => {
-  const d = fresh();
-  d.variations.find((v) => v.id === "V-07").days = 0;
-  const item = buildView(d).decisions.items.find((i) => i.id === "D-02");
-  assert.equal(item.costOfWaiting.value, 0); // due in 2028, after the sales plan; no time effect on site
-});
-
-test("9f. late reception, unknown estimates, alert sources, holidays, one-decimal share", () => {
-  // The priest's house back at 26 Mar: its 2 keys are sellable at the opening and need the reception too.
-  const d = fresh();
-  building(d, "MC-14").firstSellable.forecast = "2027-03-26";
+test("edge: with nothing to decide the headline says so", () => {
+  const d = clone();
+  for (const t of d.tickets) if (t.outOfOrder) { t.outOfOrder = null; t.closed = d.meta.dataDate; }
+  for (const r of d.reviews) if (!r.answered) r.answered = d.meta.dataDate;
+  d.prices = d.prices.map((p) => (p.house === "H06" ? { ...p, minStay: p.minStay.map((m) => (m === null ? null : 1)) } : p));
+  // January: the stays on the books a year ago are made to arrive in February instead, so January is not behind.
+  for (const s of d.stays) if (s.arrival.startsWith("2026-01") && s.booked <= "2025-12-17") s.booked = "2026-01-01";
   const v = buildView(d);
-  assert.equal(v.header.sellableAtOpening.forecast.value, 7);
-  assert.equal(v.header.sellableAtOpening.needLateReception.value, 7);
-  close(v.decisions.items.find((i) => i.id === "D-03").costOfWaiting.value, 2 * 7 * 0.6 * 0.78 + 7 * 7 * 0.6 * 0.62); // 24.78
-  // The rectory ready for the opening: nothing depends on a late reception.
-  const d2 = fresh();
-  gate(d2, "MC-07", "G1").date = "2027-02-26";
-  building(d2, "MC-07").firstSellable.forecast = "2027-03-26";
-  const v2 = buildView(d2);
-  assert.equal(v2.header.sellableAtOpening.needLateReception.value, 0);
-  assert.equal(v2.decisions.items.find((i) => i.id === "D-03").costOfWaiting.parts.length, 1, "only its own keys");
-  assert.doesNotMatch(v2.brief.sentences[0], /need a reception/);
-  // An estimate that cannot be computed makes the programme total unknown, not smaller.
-  const d3 = fresh();
-  latestCert(d3, "MC-13").progressPct = 0; // cost certified, no progress: CPI 0
-  const v3 = buildView(d3);
-  assert.equal(B(v3, "MC-13").figures.eac.value, null);
-  assert.equal(v3.portfolio.eac.value, null);
-  assert.equal(v3.portfolio.eacVsBudget.value, null);
-  assert.equal(v3.header.forecastCost.value, null);
-  // Each count lists its own alerts as sources.
-  assert.deepEqual(view.alertSummary.red.sources, view.alerts.filter((a) => a.level === "red").map((a) => a.id));
-  assert.deepEqual(view.alertSummary.amber.sources, view.alerts.filter((a) => a.level === "amber").map((a) => a.id));
-  // 4 October is a national holiday again from 2026 (Law 151 of 8 October 2025).
-  assert.ok(M.italianHolidays(2027).includes("2027-10-04"));
-  assert.ok(!M.italianHolidays(2025).includes("2025-10-04"));
-  assert.equal(M.isSundayOrHoliday("2027-10-04"), true); // a Monday
-  // 15.15% would read "15%" next to a band that starts above 15%: the alert shows one decimal.
-  assert.match(alerts(view, "variations-share", "MC-08")[0].sentence, /15\.2% of the works contract/);
+  assert.equal(v.decisions.length, 0);
+  assert.equal(v.headline.decisionId, null);
+  assert.equal(v.headline.urgent, "Nothing needs a decision today.");
+  assert.equal(v.headline.sentence, `${v.headline.month} Nothing needs a decision today.`);
+  assert.equal(v.today.closed.value, 0);
+  assert.equal(v.today.withGuests.value + v.today.free.value, v.today.houses.value);
+});
+
+test("edge: a cancellation made after last year's date still counts for last year at this date", () => {
+  const d = clone();
+  const s = d.stays.find((x) => x.arrival.startsWith("2025-12-2") && !x.cancelled && x.booked <= "2025-12-17");
+  const before = buildView(d).month.nightsSold.lastYear.value;
+  s.cancelled = "2025-12-18";
+  const v = buildView(d);
+  assert.equal(v.month.nightsSold.lastYear.value, before, "still on the books on 17 Dec 2025");
+  assert.equal(v.month.nightsSold.lastYearFinal.value, buildView(clone()).month.nightsSold.lastYearFinal.value - s.nights);
+  s.cancelled = "2025-12-17";
+  assert.equal(buildView(d).month.nightsSold.lastYear.value, before - s.nights, "cancelled on the date itself no longer counts");
+});
+
+test("edge: a month with no nights gives n/a, not a broken number", () => {
+  const d = clone();
+  d.stays = d.stays.filter((s) => !(plus(s.arrival, s.nights) > "2026-12-01" && s.arrival <= "2026-12-31"));
+  d.reviews = d.reviews.filter((r) => d.stays.some((s) => s.id === r.stay));
+  const v = buildView(d);
+  assert.equal(v.month.nightsSold.value, 0);
+  assert.equal(v.month.averagePrice.value, null);
+  assert.equal(v.month.averagePrice.text, "n/a");
+  assert.equal(v.month.website.text, "n/a");
+  assert.equal(v.today.withGuests.value, 0);
+  assert.equal(v.twoWeeks.booked.value, 0);
+});
+
+test("edge: the guest score counts the last 365 days, the first of them included", () => {
+  const d = clone();
+  const first = plus(D, -RULES.scoreDays + 1);
+  const r = d.reviews.find((x) => x.date < first);
+  const house = d.stays.find((s) => s.id === r.stay).house;
+  const before = buildView(d).houses.find((h) => h.id === house).score.count;
+  r.date = plus(first, -1);
+  assert.equal(buildView(d).houses.find((h) => h.id === house).score.count, before, "the day before the window is out");
+  r.date = first;
+  assert.equal(buildView(d).houses.find((h) => h.id === house).score.count, before + 1, "the first day of the window is in");
+});
+
+test("purity: same input, same output, the input untouched, no clock, no randomness, no page", () => {
+  const d = clone();
+  const before = JSON.stringify(d);
+  assert.deepEqual(buildView(d), buildView(d));
+  assert.equal(JSON.stringify(d), before);
+  const src = readFileSync(new URL("../site/dashboard/js/model.js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /Date\.now|new Date\(\)|Math\.random|performance\.now|\bdocument\.|\bwindow\.|\bfetch\(/);
+  // Moving the data day moves the whole view: the day comes from the data.
+  d.meta.dataDate = "2026-12-18";
+  d.prices = d.prices.map((p) => ({ ...p, from: "2026-12-18", price: p.price.slice(1), minStay: p.minStay.slice(1) }));
+  const v = buildView(d);
+  assert.equal(v.today.date, "2026-12-18");
+  assert.equal(v.twoWeeks.nights[0].date, "2026-12-18");
+});
+
+// ---------------------------------------------------------------------------------------------
+// The fields the screen prints (spec section 9), each counted again or checked against the records
+// ---------------------------------------------------------------------------------------------
+
+const walkStrings = (x, out = [], path = "view") => {
+  if (typeof x === "string") out.push([path, x]);
+  else if (Array.isArray(x)) x.forEach((y, i) => walkStrings(y, out, `${path}[${i}]`));
+  else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) walkStrings(v, out, `${path}.${k}`);
+  return out;
+};
+const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const eur = (n) => `EUR ${Math.round(n).toLocaleString("en-GB")}`;
+
+test("fault 2: no straight apostrophe anywhere in what buildView returns", () => {
+  const bad = walkStrings(view).filter(([, s]) => s.includes("'"));
+  assert.deepEqual(bad, []);
+  // and the records the model passes on (notes, reasons) are clean too
+  const rec = walkStrings(data).filter(([, s]) => s.includes("'"));
+  assert.deepEqual(rec, []);
+});
+
+test("headline: the month and the most urgent decision, at most 130 characters (fault 8)", () => {
+  const h = view.headline;
+  const m = view.month;
+  const ly = month(data, `${+m.month.slice(0, 4) - 1}${m.month.slice(4)}`, sameDayLastYear(D));
+  const now = month(data, m.month, D);
+  const pct = Math.round(Math.abs(now.revenue / ly.revenue - 1) * 100);
+  assert.equal(h.month, `December is on plan and ${pct}% ahead of last year.`);
+  assert.equal(pct, 18);
+  assert.equal(h.urgent, "Most urgent: Casa del Forno has no heating, and guests arrive on Saturday.");
+  assert.equal(h.sentence, `${h.month} ${h.urgent}`);
+  assert.ok(h.sentence.length <= 130, `${h.sentence.length} characters`);
+});
+
+test("fault 3: revenue against plan is a verdict in words, never a bare 0%", () => {
+  const r = view.month.revenue;
+  const plan = data.plan.filter((p) => p.month === view.month.month).reduce((a, p) => a + p.revenue, 0);
+  const now = month(data, view.month.month, D).revenue;
+  assert.ok(Math.abs(now / plan - 1) <= 0.01);
+  assert.equal(r.verdict, "on plan");
+  const ly = month(data, "2025-12", sameDayLastYear(D)).revenue;
+  assert.equal(r.sayShort, `On plan, and ${eur(now - ly)} more than a year ago.`);
+  assert.equal(r.sayShort, "On plan, and EUR 10,280 more than a year ago.");
+  // What the screen prints of the month never holds a bare 0%.
+  const printed = [view.headline.sentence, r.sayShort, view.month.title, ...view.month.compare.map((c) => c.say)].join(" ");
+  assert.doesNotMatch(printed, /(^|[^0-9])0%/);
+  // A month 3 per cent behind its plan says so.
+  const d = clone();
+  for (const p of d.plan) if (p.month === view.month.month) p.revenue = Math.round(p.revenue * 1.03 / 100) * 100;
+  assert.equal(buildView(d).month.revenue.verdict, "behind plan");
+});
+
+test("today: the short line and the arrival texts (fault 4)", () => {
+  const t = view.today;
+  const guests = ids.reduce((a, h) => a + (T.get(`${h} ${D}`)?.stay.guests || 0), 0);
+  const free = ids.filter((h) => state(h, D) === "free").length;
+  const closed = ids.filter((h) => state(h, D) === "closed").length;
+  assert.equal(t.short, `${cap(NUM[guests])} guests. ${cap(NUM[free])} houses are free, ${NUM[closed]} is closed.`);
+  assert.equal(t.short, "Nine guests. Six houses are free, one is closed.");
+  for (const a of t.arrivals) {
+    const s = data.stays.find((x) => x.id === a.stayId);
+    assert.equal(a.text, `${s.guests} guests arrive today`);
+  }
+  assert.equal(view.houses.find((h) => h.id === "H08").today.text, "4 guests leave and 5 arrive today");
+});
+
+test("the month: title, the four compare rows on one scale, the sentence without the 46 (fault 1)", () => {
+  const m = view.month;
+  const cur = m.month;
+  const now = month(data, cur, D);
+  const ly = month(data, "2025-12", sameDayLastYear(D));
+  const plan = data.plan.filter((p) => p.month === cur);
+  const pn = plan.reduce((a, p) => a + p.nights, 0), pr = plan.reduce((a, p) => a + p.revenue, 0);
+  assert.equal(m.title, `Revenue is on plan; nights are ${NUM[pn - now.nights]} short.`);
+  assert.deepEqual(m.compare.map((c) => c.label), ["Revenue", "Nights sold", "Average price per night", "Through our website"]);
+  const [rev, nights, price, web] = m.compare;
+  close(rev.ratioPlan, now.revenue / pr, "revenue ratio");
+  close(rev.ratioLastYear, ly.revenue / pr, "revenue last year ratio");
+  close(nights.ratioPlan, now.nights / pn, "nights ratio");
+  close(nights.ratioLastYear, ly.nights / pn, "nights last year ratio");
+  close(price.ratioPlan, (now.revenue / now.nights) / (pr / pn), "price ratio");
+  close(web.ratioPlan, (now.ch.website / now.revenue) / data.meta.targets.websiteShare, "website ratio");
+  assert.equal(nights.say, `${pn - now.nights} fewer than planned, ${now.nights - ly.nights} more than last year.`);
+  assert.equal(price.say, `${eur(Math.round(now.revenue / now.nights) - Math.round(pr / pn))} above plan, ${eur(Math.round(now.revenue / now.nights) - Math.round(ly.revenue / ly.nights))} above last year.`);
+  assert.equal(web.say, "Aim 35%, last year 31%.");
+  assert.equal(web.against, "aim");
+  assert.doesNotMatch(m.sentence, new RegExp(`\\b${m.freeNightsLeft.value}\\b`));
+  assert.match(m.sentence, /aim of 35%/);
+  assert.doesNotMatch(m.sentence, /target/);
+});
+
+test("fault 7: last year's website share, counted from the stays as December 2025 stood on 17 Dec 2025", () => {
+  let web = 0, all = 0;
+  for (const s of data.stays) {
+    if (!(s.booked <= "2025-12-17" && !(s.cancelled && s.cancelled <= "2025-12-17"))) continue;
+    s.rates.forEach((r, k) => { if (plus(s.arrival, k).startsWith("2025-12")) { all += r; if (s.channel === "website") web += r; } });
+  }
+  close(view.month.website.lastYear.value, web / all, "website share last year");
+  assert.equal(view.month.website.lastYear.text, `${Math.round((web / all) * 100)}%`);
+  assert.equal(view.month.website.lastYear.text, "31%");
+});
+
+test("the book: segments rebuild every house's fourteen nights; order and groups by how many a house sleeps", () => {
+  const w = view.twoWeeks;
+  for (const h of w.houses) {
+    const rebuilt = [];
+    for (const s of h.segments) for (let k = 0; k < s.nights; k++) rebuilt.push(s.kind === "stay" ? "booked" : s.kind);
+    assert.deepEqual(rebuilt, h.cells.map((c) => c.state), h.houseId);
+    for (const s of h.segments.filter((x) => x.kind === "stay")) {
+      const st = data.stays.find((x) => x.id === s.stayId);
+      assert.equal(s.arrivesToday, st.arrival === D, s.stayId);
+      for (let k = 0; k < s.nights; k++) assert.equal(T.get(`${h.houseId} ${plus(D, s.from + k)}`).stay.id, s.stayId);
+    }
+    for (const s of h.segments.filter((x) => x.kind === "free")) assert.equal(s.blocked, w.gaps.some((g) => g.houseId === h.houseId && g.nights.includes(plus(D, s.from))));
+  }
+  // The broken stay: every one of its nights is inside the repair (fault 5), and it is named.
+  const forno = w.houses.find((h) => h.houseId === "H01");
+  const broken = forno.segments.filter((s) => s.problem);
+  assert.equal(broken.length, 1);
+  const st = data.stays.find((x) => x.id === broken[0].stayId);
+  const ticket = data.tickets.find((t) => t.house === "H01" && t.outOfOrder && !t.closed);
+  for (let k = 0; k < st.nights; k++) {
+    const n = plus(st.arrival, k);
+    assert.ok(n >= ticket.outOfOrder.from && n < ticket.outOfOrder.backInSale, n);
+    assert.ok(forno.cells.find((c) => c.date === n).problem, n);
+  }
+  assert.equal(broken[0].problemShort, "No heating");
+  const sorted = [...data.houses].sort((a, b) => a.sleeps - b.sleeps || (a.id < b.id ? -1 : 1)).map((h) => h.id);
+  assert.deepEqual(w.order, sorted);
+  assert.deepEqual(w.groups.map((g) => g.sleeps), [...new Set(data.houses.map((h) => h.sleeps))].sort((a, b) => a - b));
+  assert.deepEqual(w.groups.flatMap((g) => g.houseIds), w.order);
+  // Title: the free nights, their value, and the night with no free house.
+  const fullNights = w.nights.filter((n) => ids.every((h) => state(h, n.date) !== "free")).map((n) => n.date);
+  assert.deepEqual(fullNights, ["2026-12-24"]);
+  assert.equal(w.title, `${w.free.value} free nights to sell, worth ${eur(w.freeValue.value)}. Christmas Eve is full.`);
+  assert.ok(w.title.startsWith(w.titleStrong));
+  assert.equal(w.heading, "Next two weeks, 17 to 30 December");
+});
+
+test("decisions: the short texts, when, owner, cost, pins and urgency", () => {
+  const ds = view.decisions;
+  assert.deepEqual(ds.map((d) => d.short), [
+    "Casa del Forno has no heating, and guests arrive on Saturday for three nights. Move them to Casa del Pievano, which is free?",
+    "A guest scored Il Frantoio 5 out of 10 for the heating. Nobody has answered. Reply today?",
+    `January has ${month(data, "2027-01", D).nights} nights booked, ten fewer than a year ago. Start a winter offer on our website?`,
+    "Il Granaio is free on 26 and 27 Dec, but its minimum stay is three nights. Allow two?",
+  ]);
+  assert.deepEqual(ds.map((d) => d.when), ["By tomorrow", "By tomorrow", "By Tue 22 Dec", "By Wed 23 Dec"]);
+  assert.deepEqual(ds.map((d) => d.ownerShort), ["General manager", "General manager", "Reservations, marketing", "Reservations"]);
+  assert.deepEqual(ds.map((d) => d.costShort), [`${eur(ds[0].cost.value)} lost if they cancel.`, "Unanswered, it stays at the top of the reviews.",
+    `${eur(ds[2].cost.value)} behind last year.`, `${eur(ds[3].cost.value)} lost if nothing changes.`]);
+  assert.deepEqual(ds.map((d) => d.urgent), ds.map((d) => dn(d.deadline) - dn(D) <= 1));
+  for (const d of ds) { assert.ok(d.short.length <= 130, d.short); assert.match(d.short, /\?$/); assert.match(d.headline, /\.$/); }
+  const stay = data.stays.find((s) => s.id === ds[0].details.stayId);
+  assert.deepEqual(ds[0].pin, [{ houseId: "H01", from: stay.arrival, index: dn(stay.arrival) - dn(D), nights: stay.nights },
+    { houseId: "H04", from: stay.arrival, index: dn(stay.arrival) - dn(D), nights: stay.nights, move: true }]);
+  assert.deepEqual(ds[1].pin, [{ houseId: "H05" }]);
+  assert.deepEqual(ds[2].pin, [{ month: "2027-01" }]);
+  assert.deepEqual(ds[3].pin, [{ houseId: "H06", from: "2026-12-26", index: 9, nights: 2 }]);
+});
+
+test("months ahead: this month and three more, booked now against a year ago on this date", () => {
+  const a = view.monthsAhead;
+  assert.deepEqual(a.rows.map((r) => r.month), ["2026-12", "2027-01", "2027-02", "2027-03"]);
+  for (const r of a.rows) {
+    assert.equal(r.now, month(data, r.month, D).nights, r.month);
+    assert.equal(r.ago, month(data, `${+r.month.slice(0, 4) - 1}${r.month.slice(4)}`, sameDayLastYear(D)).nights, r.month);
+    assert.equal(r.plan, data.plan.filter((p) => p.month === r.month).reduce((x, p) => x + p.nights, 0));
+  }
+  const behind = a.rows.filter((r) => r.now < r.ago).map((r) => r.name);
+  assert.deepEqual(behind, ["January"]);
+  assert.equal(a.title, "Only January is behind where last year stood on this date.");
+  assert.deepEqual(a.rows.map((r) => r.decision), [null, 3, null, null]);
+});
+
+test("guest score, best and worst house; repairs in one line, with the part day and the first sellable day (fault 5)", () => {
+  const scores = view.houses.map((h) => [h.id, h.score.value]);
+  const best = scores.reduce((a, b) => (b[1] > a[1] ? b : a)), worst = scores.reduce((a, b) => (b[1] < a[1] ? b : a));
+  assert.equal(view.guestScore.best.houseId, best[0]);
+  assert.equal(view.guestScore.worst.houseId, worst[0]);
+  assert.equal(view.guestScore.say, `From ${view.guestScore.count} reviews, ${view.reviewsAnswered.text} answered. La Canonica scores 9.4, Il Frantoio 8.5.`);
+  const forno = view.repairs.list.find((r) => r.houseId === "H01");
+  const t = data.tickets.find((x) => x.id === forno.id);
+  assert.equal(t.outOfOrder.backInSale, plus(t.fixDue, 1));
+  assert.equal(forno.short, "Boiler broken. New part on Mon 21 Dec.");
+  assert.equal(forno.sentence, "Boiler broken, no heating or hot water, reported Tue 15 Dec. New part on Mon 21 Dec; guests again from Tue 22 Dec.");
+  assert.deepEqual(view.repairs.list.map((r) => r.short), ["Boiler broken. New part on Mon 21 Dec.", "Upstairs radiators heat slowly.", "Weak Wi-Fi in the top bedroom."]);
+});
+
+test("houses: the detail that opens in place, the map labels and the button names", () => {
+  const H = (id) => view.houses.find((h) => h.id === id);
+  assert.deepEqual(H("H01").detail, {
+    today: "Closed. Boiler broken, no heating or hot water. The new part comes on Mon 21 Dec; guests again from Tue 22 Dec.",
+    twoWeeks: "No free nights. Guests arrive on Sat 19 Dec for three nights while the house is closed: see decision 1.",
+    month: `${month(data, "2026-12", D, "H01").nights} nights sold, plan ${data.plan.find((p) => p.month === "2026-12" && p.house === "H01").nights}. Revenue ${eur(month(data, "2026-12", D, "H01").revenue)}, plan ${eur(data.plan.find((p) => p.month === "2026-12" && p.house === "H01").revenue)}.`,
+    guests: `${H("H01").score.text} out of 10 from ${H("H01").score.count} reviews.`,
+  });
+  assert.equal(H("H08").detail.today, "4 guests left this morning; 5 arrive today for four nights. Weak Wi-Fi in the top bedroom, reported Wed 2 Dec.");
+  assert.equal(H("H03").detail.twoWeeks, `1 free night, tonight, worth ${eur(priceOn("H03", D))}.`);
+  assert.match(H("H04").detail.twoWeeks, /Free on 19, 20 and 21 Dec, the nights the guests of Casa del Forno need: see decision 1\.$/);
+  assert.match(H("H06").detail.twoWeeks, /Two of them, 26 and 27 Dec, fall under the three-night minimum stay: see decision 4\.$/);
+  assert.equal(H("H05").detail.guests, "8.5 out of 10 from 21 reviews, the lowest. A guest scored 5 on Wed 16 Dec: see decision 2.");
+  for (const h of view.houses) {
+    const st = state(h.id, D);
+    assert.equal(h.mapGuests, st === "booked" ? `${T.get(`${h.id} ${D}`).stay.guests} guests` : st === "closed" ? "closed" : null, h.id);
+    assert.ok(["start", "end"].includes(h.mapLabel), h.id);
+    assert.ok(h.buttonLabel.startsWith(`${h.name}: ${st === "booked" ? "guests" : st} tonight, `), h.id);
+  }
+  assert.equal(view.village.title, "Three houses are lit tonight. The two farmhouses are free.");
+  assert.equal(view.meta.reception.mapLabel, "end");
+});
+
+test("last polish: how full in words, the channels and commission in the month's info, the glossary holds only terms in use", () => {
+  // how full, against plan: within two points is "as planned"; a half is said in words
+  assert.equal(fullLine(0.5, 0.51), "Half full, as planned.");
+  assert.equal(fullLine(0.62, 0.7), "62% full, plan 70%.");
+  assert.equal(fullLine(0.62, 0.63), "62% full, as planned.");
+  assert.equal(fullLine(0.62, null), "62% full.");
+  const m = view.month;
+  assert.equal(m.lines.length, 4);
+  assert.equal(m.lines[3], fullLine(m.howFull.value, m.howFull.plan.value));
+  assert.equal(m.lines[3], "Half full, as planned.");
+  // the month's info box: every channel's share, booked with us and the commission
+  const info = view.info.month.flat().map((p) => `${p.plain || ""}${p.term ? ` (${p.term})` : ""}${p.text || ""}`).join(" ");
+  for (const c of m.channels) assert.ok(info.includes(c.share.text), c.label);
+  assert.ok(info.includes(m.direct.text) && info.includes(m.commission.text) && info.includes(m.howFull.text));
+  assert.equal(m.commission.text, "EUR 4,230");
+  // every trade term in the glossary is one an info box uses
+  const terms = Object.values(view.info).flat(2).map((p) => (p.term || "").toLowerCase()).join(" | ");
+  for (const g of view.glossary) assert.ok(terms.includes(g.term.split(/[ ,(]/)[0].toLowerCase()), g.term);
+  // decision 2 in plain words: the score, the subject, then the question
+  assert.match(view.decisions[1].short, /^A guest scored Il Frantoio 5 out of 10 for the heating\./);
+  assert.match(view.info.decisions[0][0].text, /the chart of the next two weeks/);
 });

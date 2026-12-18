@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>This morning at Borgo Montecalendro · concept C, the morning brief</title>
+<link rel="preload" href="../../../site/home/fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 200 500; font-display: swap; src: url("../../../site/home/fonts/hanken-grotesk-latin-200-500.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../../../site/home/fonts/instrument-serif-latin-italic.woff2") format("woff2"); }
+:root {
+  --paper: #f3f1eb; --rule: #d5d3ca; --quiet: #666c64; --cielo: #4f6b7c; --straw: #a28148; --ink: #20262a; --warn: #8a4a3c;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; --serif: "Instrument Serif", Georgia, serif;
+  --m: clamp(1.25rem, 3.4vw, 2.5rem); --g: clamp(1rem, 1.7vw, 1.5rem);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font: 300 17px/1.5 var(--sans); font-variant-numeric: lining-nums; max-width: 1520px; margin: 0 auto; padding: 0 var(--m); }
+.it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.label { font-size: 12px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--quiet); line-height: 1.4; }
+a { color: var(--cielo); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.nw { white-space: nowrap; }
+.fig { font-variant-numeric: tabular-nums lining-nums; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+
+/* masthead */
+.mast { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 22px 0 14px; border-bottom: 1px solid var(--ink); }
+.mast .label { color: var(--ink); }
+.mast .made { color: var(--cielo); }
+.mast .date { color: var(--ink); letter-spacing: .12em; }
+
+/* headline */
+.head { padding: clamp(26px, 3.6vh, 40px) 0 clamp(26px, 3.6vh, 38px); }
+.head h1 { grid-column: 1 / 12; font-weight: 300; font-size: clamp(30px, 2.95vw, 44px); line-height: 1.14; letter-spacing: -.018em; text-wrap: balance; }
+.head h1 .it { font-size: 1.12em; line-height: 1; }
+.head h1 .urg { color: var(--warn); }
+
+/* blocks */
+.blk { position: relative; }
+.blk > .top { display: flex; align-items: center; gap: .6rem; min-height: 24px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.info { all: unset; cursor: pointer; width: 24px; height: 24px; display: inline-grid; place-items: center; border-radius: 50%; }
+.info svg { width: 20px; height: 20px; fill: none; stroke: var(--quiet); stroke-width: 1.2; }
+.info .dot { fill: var(--quiet); stroke: none; }
+.info:hover svg, .info[aria-expanded="true"] svg { stroke: var(--cielo); } .info:hover .dot, .info[aria-expanded="true"] .dot { fill: var(--cielo); }
+.info:focus-visible { outline: 2px solid var(--cielo); outline-offset: 2px; }
+.infotext { margin: 10px 0 4px; padding: 12px 0 12px 14px; border-left: 2px solid var(--cielo); font-size: 16px; color: var(--ink); max-width: 34em; }
+.infotext p + p { margin-top: .5em; } .infotext b { font-weight: 400; color: var(--quiet); }
+
+.big { display: flex; align-items: baseline; gap: .35em; margin-top: 14px; line-height: .9; }
+.big .num { font-weight: 200; font-size: clamp(60px, 5.4vw, 80px); color: var(--straw); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.big .cur { font-weight: 300; font-size: 20px; color: var(--straw); letter-spacing: .08em; align-self: flex-start; margin-top: .55em; margin-right: -.15em; }
+.big .unit { font-size: clamp(20px, 1.6vw, 24px); font-weight: 300; }
+.lead { margin-top: 12px; font-size: 18px; line-height: 1.42; max-width: 25em; }
+.lead .q, .q { color: var(--quiet); }
+
+/* first screen columns */
+.now { row-gap: 0; }
+.tonight { grid-column: 1 / 5; } .month { grid-column: 5 / 9; } .sell { grid-column: 9 / 13; }
+.moves { margin-top: 18px; list-style: none; }
+.moves li { display: grid; grid-template-columns: 4.6em 1fr; align-items: baseline; font-size: 16px; padding: 3px 0; }
+.moves .label { font-size: 12px; }
+.moves .it { font-size: 21px; }
+.moves .q { font-size: 16px; }
+.bars { display: block; width: 100%; max-width: 430px; margin-top: 18px; overflow: visible; }
+.bars .b.now { fill: var(--ink); } .bars .b.last { fill: var(--rule); }
+.bars .plan-tick { stroke: var(--straw); stroke-width: 2; }
+.bars text { font: 300 15px var(--sans); fill: var(--quiet); } .bars .bv { fill: var(--ink); }
+.bars .bl { fill: var(--ink); }
+.pairs { margin-top: 14px; font-size: 16px; color: var(--ink); }
+.pairs .q { color: var(--quiet); }
+.free { list-style: none; margin-top: 14px; }
+.free li { display: grid; grid-template-columns: 10.2em auto 1fr; align-items: center; column-gap: 10px; height: 24px; }
+.free .it { font-size: 19px; line-height: 1; white-space: nowrap; }
+.free svg { overflow: visible; }
+.free rect { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.free .x, .strip .x { stroke: var(--warn); stroke-width: 1.4; }
+.free .n { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* decisions */
+.decide { grid-column: 1 / -1; margin-top: clamp(26px, 3.4vh, 36px); }
+.decide > .top { grid-column: 1 / -1; border-top-color: var(--ink); }
+.decide ol { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); margin-top: 14px; }
+.decide li { display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 10px; }
+.decide .no { font-weight: 200; font-size: 44px; line-height: .9; color: var(--straw); }
+.decide .when { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--quiet); font-weight: 400; margin-bottom: 6px; }
+.decide .when b { color: var(--warn); font-weight: 500; }
+.decide p.say { font-size: 18px; line-height: 1.38; }
+.decide p.say .it { font-size: 1.15em; line-height: 1; }
+.decide p.cost { margin-top: 6px; font-size: 16px; color: var(--quiet); }
+
+/* houses */
+.houses { margin-top: clamp(64px, 9vh, 100px); }
+.houses > .top { grid-column: 1 / -1; border-top-color: var(--ink); }
+.houses h2 { font-weight: 300; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15; letter-spacing: -.012em; margin-top: 18px; }
+.houses .key { font-size: 16px; color: var(--quiet); margin-top: 8px; }
+.houses .key i { display: inline-block; vertical-align: -1px; margin: 0 .3em 0 .1em; }
+.houses .key .kb { width: 22px; height: 12px; background: var(--straw); border-radius: 2px; }
+.houses .key .kf { width: 12px; height: 12px; border: 1.2px solid var(--ink); }
+.houses .key .kw { width: 22px; height: 12px; background: var(--warn); border-radius: 2px; }
+.houses .key .kc { width: 12px; height: 12px; background: repeating-linear-gradient(45deg, var(--warn) 0 1.4px, transparent 1.4px 4px); }
+.planbox { grid-column: 1 / 5; margin-top: 18px; }
+.plan { display: block; width: 100%; height: auto; overflow: hidden; }
+.plan .contour { fill: none; stroke: var(--rule); stroke-width: 1; }
+.plan .wall { fill: #efece4; stroke: var(--quiet); stroke-width: 1.4; }
+.plan .lane { fill: none; stroke: var(--rule); stroke-width: 1.6; }
+.plan .road { fill: none; stroke: var(--rule); stroke-width: 2; stroke-dasharray: 1 5; stroke-linecap: round; }
+.plan .rec circle { fill: var(--ink); } .plan .rec text, .plan .walls { font: 400 12px var(--sans); letter-spacing: .16em; fill: var(--quiet); }
+.plan .h path { stroke: var(--ink); stroke-width: 1.3; fill: var(--paper); stroke-linejoin: round; }
+.plan .lit path { fill: var(--straw); stroke: var(--straw); }
+.plan .glow { fill: var(--straw); opacity: .16; }
+.plan .shut path { stroke: var(--warn); fill: url(#hatch); }
+.plan .nm { font: italic 400 20px var(--serif); fill: var(--ink); }
+.plan .dark .nm { fill: var(--quiet); }
+.plan .st { font: 400 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; fill: var(--ink); }
+.plan .shut .st { fill: var(--warn); }
+.list { grid-column: 5 / 13; margin-top: 18px; }
+.list ol { list-style: none; }
+.row, .list summary { display: grid; grid-template-columns: 13.5rem 10.5rem minmax(0, 1fr) 4.2rem 16px; align-items: center; column-gap: 16px; }
+.row.axisrow { height: 30px; border-bottom: 1px solid var(--rule); }
+.axisrow .label { grid-column: 1 / 3; }
+.list summary { list-style: none; cursor: pointer; min-height: 54px; border-bottom: 1px solid var(--rule); }
+.list summary::-webkit-details-marker { display: none; }
+.list summary:hover .hn, .list details[open] .hn { color: var(--cielo); }
+.list summary:focus-visible { outline: 2px solid var(--cielo); outline-offset: 2px; }
+.hn { font-size: 23px; line-height: 1.1; }
+.ht { font-size: 16px; } .ht.warn { color: var(--warn); } .ht:not(.lit):not(.warn) { color: var(--quiet); }
+.ht.lit::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--straw); margin-right: 8px; vertical-align: 1px; }
+.hf { font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+.chev { width: 9px; height: 9px; border-right: 1.3px solid var(--quiet); border-bottom: 1.3px solid var(--quiet); transform: rotate(45deg) translate(-2px, -2px); }
+details[open] .chev { transform: rotate(-135deg) translate(-2px, -2px); }
+.strip { display: block; width: 100%; max-width: 360px; height: auto; overflow: visible; }
+.strip .bar { fill: var(--straw); } .strip .bar.warn { fill: var(--warn); }
+.strip .free { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.strip.axis text { font: 300 14px var(--sans); fill: var(--quiet); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.strip.axis text.xmas { fill: var(--ink); font-weight: 400; }
+.strip.axis text.today { fill: var(--ink); font-weight: 400; }
+.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); padding: 16px 0 22px; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.more .label { margin-bottom: 4px; }
+.more .fig { font-size: 28px; font-weight: 200; color: var(--straw); line-height: 1; }
+
+/* also */
+.also { margin-top: clamp(64px, 9vh, 96px); padding-bottom: 28px; }
+.also > div { grid-column: span 4; }
+.also .top { border-top-color: var(--ink); }
+.also .big .num { font-size: 64px; }
+.also p.say { margin-top: 10px; font-size: 16px; max-width: 26em; }
+.also ul { list-style: none; margin-top: 12px; font-size: 16px; }
+.also li { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.also li .it { font-size: 19px; }
+.foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--rule); padding: 14px 0 26px; font-size: 14px; color: var(--quiet); }
+
+/* laptop: shorter first screen */
+@media (max-height: 760px) and (min-width: 1000px) {
+  .head { padding: 22px 0 22px; }
+  .head h1 { font-size: 36px; }
+  .big { margin-top: 8px; } .big .num { font-size: 58px; }
+  .lead { font-size: 17px; margin-top: 8px; }
+  .moves { margin-top: 10px; } .moves li { padding: 1px 0; }
+  .free { margin-top: 8px; } .free li { height: 21px; }
+  .bars { margin-top: 10px; }
+  .decide { margin-top: 20px; } .decide ol { margin-top: 10px; }
+}
+
+/* tablet and phone */
+@media (max-width: 1099px) {
+  .list summary, .row { grid-template-columns: 11rem 9rem minmax(0, 1fr) 3.6rem 14px; column-gap: 12px; }
+  .planbox { grid-column: 1 / -1; max-width: 520px; }
+  .list { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .grid { display: block; }
+  .mast { flex-wrap: wrap; row-gap: 2px; padding-top: 16px; }
+  .mast .made { order: 3; width: 100%; }
+  .head { padding: 22px 0 26px; }
+  .head h1 { font-size: 30px; line-height: 1.16; }
+  .now { display: flex; flex-direction: column; }
+  .tonight { order: 1; } .decide { order: 2; } .month { order: 3; } .sell { order: 4; }
+  .now > * + * { margin-top: 44px; }
+  .big .num { font-size: 64px; }
+  .decide ol { display: block; }
+  .decide li + li { margin-top: 22px; }
+  .decide .no { font-size: 40px; }
+  .free li { grid-template-columns: 9.6em minmax(0, 1fr) 2.4em; height: 28px; }
+  .free .n { text-align: right; }
+  .free svg { max-width: 100%; height: auto; }
+  .bars text { font-size: 18px; }
+  .planbox { overflow: hidden; }
+  .houses { margin-top: 64px; }
+  .planbox { margin: 22px -6px 0; }
+  .row.axisrow { grid-template-columns: 1fr; height: auto; padding: 10px 0 4px; }
+  .axisrow .label { display: none; }
+  .list summary { grid-template-columns: 1fr auto 14px; grid-template-areas: "n f c" "t t t" "s s s"; row-gap: 4px; padding: 12px 0 14px; }
+  .hn { grid-area: n; } .hf { grid-area: f; } .chev { grid-area: c; } .ht { grid-area: t; } .list summary .strip { grid-area: s; max-width: none; margin-top: 6px; }
+  .more { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .also > div + div { margin-top: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) { .infotext:not([hidden]), .more { animation: in .35s ease-out; } @keyframes in { from { opacity: 0; transform: translateY(-4px); } } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <p class="label">Borgo Montecalendro · the morning brief</p>
+  <p class="label made">Made-up data</p>
+  <p class="label date">Thursday 17 December 2026</p>
+</header>
+
+<section class="head grid">
+  <h1>December is on plan and 18% ahead of last year. <span class="urg">Most urgent:</span> <span class="it">Casa del Forno</span> has no heating, and guests arrive on Saturday.</h1>
+</section>
+
+<main>
+<div class="now grid">
+  <section class="blk tonight" aria-labelledby="t-h">
+    <div class="top"><h2 class="label" id="t-h">Tonight</h2><button class="info" type="button" aria-expanded="false" aria-controls="i-t" title="How is this counted?"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10"/><path d="M11 9.5v6"/><circle class="dot" cx="11" cy="6.4" r="1.1"/></svg><span class="vh">How is this counted?</span></button></div>
+    <div class="infotext" id="i-t" hidden><p>Houses with guests tonight out of the nine open: <b>how full</b>, or occupancy. Each house is let whole, so one booking fills it.</p></div>
+    <p class="big"><span class="num fig">3</span><span class="unit">of 9 houses have guests</span></p>
+    <p class="lead">Nine guests sleep here tonight. Six houses are free, one is closed.</p>
+    <ul class="moves">
+      <li><span class="label">Arrive</span><span><span class="it">Casa delle Logge</span> <span class="q">2 guests</span></span></li>
+      <li><span class="label"></span><span><span class="it">Il Granaio</span> <span class="q">2 guests</span></span></li>
+      <li><span class="label"></span><span><span class="it">Palazzo del Podestà</span> <span class="q">5 guests</span></span></li>
+      <li><span class="label">Leave</span><span><span class="it">Palazzo del Podestà</span> <span class="q">4 guests</span></span></li>
+    </ul>
+  </section>
+
+  <section class="blk month" aria-labelledby="m-h">
+    <div class="top"><h2 class="label" id="m-h">December so far</h2><button class="info" type="button" aria-expanded="false" aria-controls="i-m" title="How is this counted?"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10"/><path d="M11 9.5v6"/><circle class="dot" cx="11" cy="6.4" r="1.1"/></svg><span class="vh">How is this counted?</span></button></div>
+    <div class="infotext" id="i-m" hidden><p><b>Revenue:</b> what guests pay for the December nights booked so far, without VAT and tourist tax. <b>Plan:</b> the budget for the month. <b>Last year:</b> what was booked on 17 December 2025.</p><p><b>Average price per night</b> (ADR): revenue divided by nights sold.</p></div>
+    <p class="big"><span class="cur">EUR</span><span class="num fig">68,160</span></p>
+    <p class="lead">Booked for December: on plan, and EUR 10,280 more than a year ago.</p>
+    <svg class="bars" viewBox="0 0 430 92" role="img" aria-label="December revenue so far EUR 68,160, plan EUR 68,300, last year at this date EUR 57,880.">
+  <text class="bl" x="0" y="13">This December</text>
+  <rect class="b now" x="0" y="20" width="407.1" height="18" rx="2"/>
+  <line class="plan-tick" x1="407.9" x2="407.9" y1="14" y2="44"/>
+  <text class="bl" x="407.9" y="13" text-anchor="end">plan 68,300</text>
+  <text class="bl" x="0" y="66">Last December, same day</text>
+  <rect class="b last" x="0" y="73" width="345.7" height="18" rx="2"/>
+  <text class="bv" x="353.7" y="87">57,880</text>
+</svg>
+    <p class="pairs"><span class="nw">153 nights sold <span class="q">plan 158</span></span> · <span class="nw">EUR 445 a night <span class="q">plan 432</span></span></p>
+  </section>
+
+  <section class="blk sell" aria-labelledby="s-h">
+    <div class="top"><h2 class="label" id="s-h">To sell, 17 to 30 December</h2><button class="info" type="button" aria-expanded="false" aria-controls="i-s" title="How is this counted?"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10"/><path d="M11 9.5v6"/><circle class="dot" cx="11" cy="6.4" r="1.1"/></svg><span class="vh">How is this counted?</span></button></div>
+    <div class="infotext" id="i-s" hidden><p><b>Free nights</b> (availability): nights in the next two weeks when a house is open and nobody is booked, valued at the prices published today. A crossed square is a night the minimum stay keeps from selling.</p></div>
+    <p class="big"><span class="num fig">45</span><span class="unit">free nights</span></p>
+    <p class="lead">Worth EUR 16,770 at today’s prices.</p>
+    <ul class="free"><li><span class="it">Casa del Pievano</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/><rect x="33" y="1" width="12" height="12"/><rect x="49" y="1" width="12" height="12"/><rect x="65" y="1" width="12" height="12"/><rect x="81" y="1" width="12" height="12"/><rect x="97" y="1" width="12" height="12"/><rect x="113" y="1" width="12" height="12"/><rect x="129" y="1" width="12" height="12"/><rect x="145" y="1" width="12" height="12"/><rect x="161" y="1" width="12" height="12"/></svg><span class="n">11</span></li><li><span class="it">La Rimessa</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/><rect x="33" y="1" width="12" height="12"/><rect x="49" y="1" width="12" height="12"/><rect x="65" y="1" width="12" height="12"/><rect x="81" y="1" width="12" height="12"/><rect x="97" y="1" width="12" height="12"/><rect x="113" y="1" width="12" height="12"/><rect x="129" y="1" width="12" height="12"/><rect x="145" y="1" width="12" height="12"/></svg><span class="n">10</span></li><li><span class="it">Il Granaio</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/><rect x="33" y="1" width="12" height="12"/><rect x="49" y="1" width="12" height="12"/><rect x="65" y="1" width="12" height="12"/><path class="x" d="M65 13L77 1"/><rect x="81" y="1" width="12" height="12"/><path class="x" d="M81 13L93 1"/></svg><span class="n">6</span></li><li><span class="it">Casa delle Logge</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/><rect x="33" y="1" width="12" height="12"/><rect x="49" y="1" width="12" height="12"/><rect x="65" y="1" width="12" height="12"/></svg><span class="n">5</span></li><li><span class="it">Il Frantoio</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/><rect x="33" y="1" width="12" height="12"/><rect x="49" y="1" width="12" height="12"/></svg><span class="n">4</span></li><li><span class="it">Casale Valcalendra</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/><rect x="33" y="1" width="12" height="12"/></svg><span class="n">3</span></li><li><span class="it">Palazzo del Podestà</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/><rect x="33" y="1" width="12" height="12"/></svg><span class="n">3</span></li><li><span class="it">Podere Calendrino</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><rect x="17" y="1" width="12" height="12"/></svg><span class="n">2</span></li><li><span class="it">La Canonica</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/></svg><span class="n">1</span></li><li><span class="it">Casa del Forno</span><svg viewBox="0 0 176 14" width="176" height="14" aria-hidden="true"></svg><span class="n">none</span></li></ul>
+  </section>
+
+  <section class="blk decide grid" aria-labelledby="d-h">
+    <div class="top"><h2 class="label" id="d-h">Four decisions, soonest first</h2><button class="info" type="button" aria-expanded="false" aria-controls="i-d" title="How is this counted?"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10"/><path d="M11 9.5v6"/><circle class="dot" cx="11" cy="6.4" r="1.1"/></svg><span class="vh">How is this counted?</span></button></div>
+    <div style="grid-column:1/-1"><div class="infotext" id="i-d" hidden><p>Each one needs a person to decide. The grey line says what waiting costs.</p></div></div>
+    <ol>
+      <li><span class="no">1</span><div><p class="when"><b>Tomorrow</b> · general manager</p><p class="say"><span class="it">Casa del Forno</span> has no heating. Move Saturday’s guests to <span class="it">Casa del Pievano</span> for their three nights?</p><p class="cost">EUR 880 lost if they cancel.</p></div></li>
+      <li><span class="no">2</span><div><p class="when"><b>Tomorrow</b> · general manager</p><p class="say">A guest of <span class="it">Il Frantoio</span> gave 5 out of 10 for the cold. Nobody has answered. Who replies?</p><p class="cost">Every future guest reads it unanswered.</p></div></li>
+      <li><span class="no">3</span><div><p class="when">Tue 22 Dec · marketing</p><p class="say">January has 34 nights booked, ten fewer than a year ago. Start a winter offer on our website?</p><p class="cost">EUR 6,840 behind last year.</p></div></li>
+      <li><span class="no">4</span><div><p class="when">Wed 23 Dec · reservations</p><p class="say"><span class="it">Il Granaio</span> is free on 26 and 27 Dec, but only for three nights or more. Allow two?</p><p class="cost">EUR 820 lost if nothing changes.</p></div></li>
+    </ol>
+  </section>
+</div>
+
+<section class="houses blk grid" aria-labelledby="h-h">
+  <div class="top"><p class="label" id="h-h">The ten houses</p><button class="info" type="button" aria-expanded="false" aria-controls="i-h" title="How is this counted?"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10"/><path d="M11 9.5v6"/><circle class="dot" cx="11" cy="6.4" r="1.1"/></svg><span class="vh">How is this counted?</span></button></div>
+  <div style="grid-column:1/-1"><div class="infotext" id="i-h" hidden><p>Tap a house to see its month against plan, its guest score and its repairs. Guest score: the average of the reviews of the last 365 days.</p></div></div>
+  <div class="planbox">
+    <h2>Tonight three houses are lit.</h2>
+    <svg class="plan" viewBox="0 0 432 610" role="img" aria-label="Plan of Montecalendro: three houses have guests tonight, Casa del Logge, Il Granaio and Palazzo del Podestà; Casa del Forno is closed; the other six are free.">
+  <defs><clipPath id="field"><ellipse cx="216" cy="300" rx="214" ry="300"/></clipPath><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f3f1eb"/><line x1="0" y1="0" x2="0" y2="5" stroke="#8a4a3c" stroke-width="1.6"/></pattern></defs>
+  <g clip-path="url(#field)"><path class="contour" d="M458.6 250.0L456.2 269.1L449.1 287.3L438.6 304.2L426.8 319.7L415.3 334.5L405.1 349.3L395.9 364.6L386.4 380.2L375.1 395.0L361.1 407.8L344.4 417.7L325.9 424.4L306.7 429.0L287.8 432.5L269.5 436.3L251.4 440.7L233.0 445.5L214.0 449.5L194.4 451.7L174.5 451.6L154.6 449.4L134.9 445.6L115.0 441.0L94.9 435.6L74.9 428.8L55.8 419.7L39.2 407.3L26.5 391.6L18.5 373.2L14.6 353.6L13.3 334.2L12.4 316.0L10.4 299.1L6.5 282.9L1.4 266.7L-3.3 250.0L-5.9 232.7L-5.4 215.2L-1.8 198.0L4.0 181.2L11.0 164.8L18.6 148.5L26.9 132.1L36.6 116.0L48.5 101.0L63.0 88.0L79.7 77.4L97.9 69.1L116.6 62.0L135.2 55.3L153.9 48.3L173.1 41.5L193.2 36.1L214.0 33.8L234.8 35.9L254.6 42.6L272.7 53.0L288.8 65.1L303.5 77.2L318.1 87.8L333.2 96.7L349.3 104.9L365.8 113.4L381.8 123.3L396.5 135.0L409.5 148.4L421.0 163.1L431.6 178.7L441.5 195.1L450.1 212.5L456.3 230.9L458.6 250.0Z"/><path class="contour" d="M489.7 250.0L485.4 271.4L477.8 291.9L468.5 311.4L458.9 330.2L449.9 349.0L441.0 368.0L431.0 386.7L418.3 404.3L402.1 419.3L382.7 431.0L361.3 439.4L339.6 445.7L318.6 451.9L298.7 459.5L279.2 469.1L259.1 480.1L237.4 490.7L214.0 498.6L189.5 502.4L164.7 501.6L140.5 496.9L117.2 489.4L94.9 479.9L73.6 468.9L53.8 456.0L36.3 440.6L22.0 422.8L11.4 403.0L3.7 382.5L-2.4 362.4L-8.9 343.5L-17.3 325.8L-27.7 308.3L-38.8 290.1L-48.3 270.7L-54.0 250.0L-54.5 228.9L-50.1 208.1L-42.2 188.2L-33.0 169.1L-23.9 150.2L-15.3 130.9L-6.4 111.1L4.2 91.6L17.7 73.3L34.4 57.3L53.9 44.2L75.2 33.6L97.3 24.9L119.9 17.3L142.9 11.1L166.4 6.9L190.3 6.0L214.0 9.2L236.7 16.5L257.8 26.5L277.3 37.3L296.3 46.6L315.8 53.5L337.0 58.2L360.0 62.3L383.7 68.0L406.5 76.8L426.5 89.5L442.8 105.8L455.5 124.5L465.6 144.4L474.0 164.8L481.2 185.6L487.0 206.7L490.2 228.3L489.7 250.0Z"/><path class="contour" d="M535.2 250.0L530.9 274.9L522.6 299.0L512.2 321.9L501.0 344.0L489.6 365.7L477.4 386.9L463.2 407.1L446.2 425.4L426.5 441.3L405.0 454.9L383.2 467.4L361.9 480.5L341.2 495.4L320.1 512.4L297.3 529.9L271.9 545.3L243.7 555.8L214.0 559.3L184.3 555.7L156.0 546.2L129.6 533.3L105.1 519.3L81.7 505.3L59.1 491.5L37.4 477.0L17.3 461.0L-0.5 443.0L-15.8 423.5L-29.4 403.4L-42.5 383.3L-56.3 363.4L-70.7 343.3L-84.6 322.0L-95.9 299.2L-102.5 274.9L-103.3 250.0L-99.0 225.4L-91.6 201.5L-83.5 178.2L-76.6 154.8L-70.9 130.4L-65.1 105.0L-56.6 79.4L-43.6 55.5L-24.9 35.0L-1.4 19.0L25.4 7.6L53.5 -0.2L81.4 -6.0L108.6 -10.7L135.2 -14.7L161.7 -17.2L188.0 -17.5L214.0 -15.3L239.4 -11.2L264.3 -6.6L289.3 -2.8L315.4 -0.6L343.1 0.8L372.3 3.3L401.4 9.2L428.3 20.2L451.0 36.7L468.5 57.8L481.5 81.4L491.6 105.8L500.9 129.6L510.5 152.9L520.4 176.1L529.1 200.0L534.5 224.8L535.2 250.0Z"/><path class="contour" d="M591.6 250.0L580.8 278.9L566.8 306.0L552.7 331.7L540.0 356.8L528.9 382.2L518.0 407.9L505.3 433.6L489.7 458.2L471.1 481.4L450.1 503.2L427.5 524.5L403.8 545.8L378.3 567.1L350.2 586.7L318.8 602.1L284.7 610.8L249.1 611.2L214.0 603.7L180.9 590.8L150.2 575.9L121.2 561.8L92.7 550.1L63.6 540.2L34.2 530.4L5.3 518.2L-21.2 502.3L-44.4 482.5L-64.0 459.9L-81.1 435.9L-97.1 411.7L-113.2 387.3L-129.0 362.4L-143.2 336.1L-153.9 308.4L-159.8 279.4L-161.0 250.0L-159.0 220.6L-155.7 191.3L-152.4 161.6L-148.9 131.1L-143.4 100.0L-133.2 69.6L-116.1 41.9L-91.6 19.2L-61.1 2.4L-27.3 -8.8L6.7 -16.4L38.8 -23.1L68.5 -30.9L96.5 -40.6L124.2 -51.5L152.9 -61.6L183.0 -69.3L214.0 -73.6L245.6 -75.0L277.6 -74.4L310.1 -72.8L343.4 -70.0L377.1 -64.9L410.1 -55.7L440.5 -41.1L466.6 -20.9L487.8 3.6L504.9 30.3L519.9 57.2L535.0 83.2L551.2 108.5L568.1 134.0L583.1 161.0L593.3 189.8L596.3 219.9L591.6 250.0Z"/><path class="contour" d="M633.0 250.0L619.8 282.0L608.9 312.7L602.3 343.6L599.5 376.3L597.7 411.0L593.1 447.0L582.6 482.3L565.0 515.1L541.0 544.3L512.4 570.0L480.8 592.9L447.1 613.4L411.5 631.2L373.7 645.0L334.0 652.9L293.1 653.9L252.7 648.6L214.0 639.1L177.2 628.7L141.5 619.9L105.7 613.7L68.9 608.9L31.3 602.6L-5.4 592.0L-38.9 575.0L-67.5 551.9L-91.1 524.6L-111.3 495.7L-130.7 467.2L-151.3 439.8L-174.0 412.8L-197.4 384.7L-218.7 354.3L-235.2 321.3L-245.2 286.2L-248.8 250.0L-247.4 213.7L-242.6 177.5L-235.0 141.7L-223.7 106.6L-207.2 73.2L-184.1 43.2L-154.1 18.0L-119.2 -1.7L-82.5 -16.9L-47.2 -30.2L-15.2 -44.6L13.7 -62.2L41.3 -83.4L70.0 -106.2L101.7 -127.2L137.0 -143.2L174.9 -152.3L214.0 -154.6L253.1 -151.9L291.7 -146.5L330.1 -139.9L368.5 -132.1L406.6 -121.8L443.3 -107.5L477.0 -88.0L506.7 -63.9L532.4 -36.6L555.6 -7.9L577.6 20.9L599.3 49.8L620.0 79.6L637.3 111.4L648.1 145.3L650.5 180.7L644.6 216.1L633.0 250.0Z"/></g><path class="wall" d="M413.5 245.0L415.1 263.9L413.3 282.7L408.0 300.8L400.1 317.7L390.6 333.3L380.4 348.1L370.2 362.3L359.9 376.3L349.0 389.9L337.1 402.4L323.9 413.4L309.4 422.3L294.1 429.3L278.4 434.8L262.5 439.3L246.6 443.2L230.4 446.2L214.0 448.0L197.5 448.0L181.0 445.7L165.0 441.3L149.4 435.4L134.1 428.8L118.8 421.9L103.2 414.7L87.6 406.7L72.5 396.9L58.8 384.7L47.7 369.9L39.5 353.1L34.2 334.9L31.2 316.4L29.6 298.0L28.5 280.1L27.8 262.5L27.6 245.0L28.4 227.6L30.7 210.3L34.5 193.4L39.6 176.9L45.4 160.7L51.8 144.5L58.7 128.4L66.7 112.4L76.1 97.1L87.6 83.4L101.1 71.9L116.1 63.0L132.0 56.2L148.1 50.9L164.3 46.1L180.5 41.5L197.1 37.2L214.0 34.0L231.3 33.1L248.5 35.2L265.1 40.5L280.6 48.6L295.1 58.5L308.5 69.4L321.3 80.6L333.6 92.1L345.3 104.1L356.2 117.0L365.9 130.9L374.4 145.6L382.0 161.0L389.1 176.6L396.1 192.7L402.9 209.3L409.1 226.7L413.5 245.0Z"/><path class="lane" d="M216 240Q188 219 179 185"/><path class="lane" d="M216 240Q235 176 290 140"/><path class="lane" d="M216 240Q233 259 235 285"/><path class="lane" d="M216 240Q184 297 123 321"/><path class="lane" d="M216 240Q299 266 346 339"/><path class="lane" d="M216 240Q141 251 77 212"/><path class="lane" d="M216 240Q272 307 272 394"/><path class="lane" d="M216 240Q179 166 197 85"/><path class="road" d="M214 452C200 500 120 520 62 560"/><path class="road" d="M214 452C240 505 320 530 372 572"/>
+  <g transform="translate(216 240)" class="rec"><circle r="4"/><text x="0" y="-12" text-anchor="middle">PIAZZA</text></g>
+  <text class="walls" x="214" y="29" text-anchor="middle">INSIDE THE WALLS</text>
+  <text class="walls" x="214" y="604" text-anchor="middle">BELOW THE WALLS</text>
+  <g transform="translate(179 185)" class="h shut"><path d="M-10 10V-2L0-11L10-2V10Z" fill="url(#hatch)"/>
+    <text class="nm" x="16" y="5" text-anchor="start">Casa del Forno</text><text class="st" x="16" y="23" text-anchor="start">closed</text></g><g transform="translate(290 140)" class="h lit"><circle class="glow" r="21"/><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="-16" y="5" text-anchor="end">Casa delle Logge</text><text class="st" x="-16" y="23" text-anchor="end">2 guests</text></g><g transform="translate(235 285)" class="h dark"><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="16" y="5" text-anchor="start">La Canonica</text></g><g transform="translate(123 321)" class="h dark"><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="16" y="5" text-anchor="start">Casa del Pievano</text></g><g transform="translate(346 339)" class="h dark"><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="-16" y="5" text-anchor="end">Il Frantoio</text></g><g transform="translate(77 212)" class="h lit"><circle class="glow" r="21"/><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="0" y="34" text-anchor="middle">Il Granaio</text><text class="st" x="0" y="52" text-anchor="middle">2 guests</text></g><g transform="translate(272 394)" class="h dark"><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="-16" y="5" text-anchor="end">La Rimessa</text></g><g transform="translate(197 85)" class="h lit"><circle class="glow" r="21"/><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="-16" y="5" text-anchor="end">Palazzo del Podestà</text><text class="st" x="-16" y="23" text-anchor="end">5 guests</text></g><g transform="translate(62 560)" class="h dark"><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="16" y="5" text-anchor="start">Podere Calendrino</text></g><g transform="translate(372 572)" class="h dark"><path d="M-10 10V-2L0-11L10-2V10Z"/>
+    <text class="nm" x="-16" y="5" text-anchor="end">Casale Valcalendra</text></g>
+</svg>
+  </div>
+  <div class="list">
+    <h2>Christmas Eve is full. The free nights fall either side of it.</h2>
+    <p class="key"><i class="kb"></i> a stay <i class="kf"></i> a free night <i class="kc"></i> closed <span class="nw"><i class="kw"></i> booked, but broken</span></p>
+    <div class="row axisrow"><span class="label">December</span><svg class="strip axis" viewBox="0 0 360 26" aria-hidden="true"><text x="11" y="18" class=" today">17</text><text x="37" y="18" class="">18</text><text x="63" y="18" class="">19</text><text x="89" y="18" class="">20</text><text x="115" y="18" class="">21</text><text x="141" y="18" class="">22</text><text x="167" y="18" class="">23</text><text x="193" y="18" class="xmas">24</text><text x="219" y="18" class="xmas">25</text><text x="245" y="18" class="">26</text><text x="271" y="18" class="">27</text><text x="297" y="18" class="">28</text><text x="323" y="18" class="">29</text><text x="349" y="18" class="">30</text></svg></div>
+    <ol><li><details data-demo><summary>
+    <span class="hn it">Casa del Forno</span>
+    <span class="ht warn">Closed, no heating</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="closed" x="0" y="2" width="22" height="22" fill="url(#hatch)"/><rect class="closed" x="26" y="2" width="22" height="22" fill="url(#hatch)"/><rect class="bar warn" x="52" y="2" width="52" height="22" rx="2"/><rect class="bar" x="104" y="2" width="22" height="22" rx="2"/><rect class="bar" x="130" y="2" width="204" height="22" rx="2"/><rect class="bar" x="338" y="2" width="22" height="22" rx="2"/></svg>
+    <span class="hf">none</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>19 nights sold, 3 more than planned. EUR 5,100, plan EUR 4,200.</p></div>
+    <div><p class="label">Next two weeks</p><p>No free nights in the next two weeks.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">9.0</span> out of 10 from 29 reviews.</p></div>
+    <div><p class="label">Repairs and decisions</p><p>Boiler broken, no heating or hot water. The part arrives Mon 21 Dec. Decision 1: move Saturday’s guests to Casa del Pievano.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">Casa delle Logge</span>
+    <span class="ht lit">Guests arrive</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="bar" x="0" y="2" width="48" height="22" rx="2"/><rect class="free" x="55" y="5" width="16" height="16"/><rect class="free" x="81" y="5" width="16" height="16"/><rect class="free" x="107" y="5" width="16" height="16"/><rect class="free" x="133" y="5" width="16" height="16"/><rect class="free" x="159" y="5" width="16" height="16"/><rect class="bar" x="182" y="2" width="152" height="22" rx="2"/><rect class="bar" x="338" y="2" width="22" height="22" rx="2"/></svg>
+    <span class="hf">5 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>16 nights sold, 1 fewer than planned. EUR 5,770, plan EUR 6,100.</p></div>
+    <div><p class="label">Next two weeks</p><p>5 free nights in the next two weeks, worth EUR 2,060.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">8.7</span> out of 10 from 22 reviews.</p></div>
+    <div><p class="label">Repairs</p><p>Nothing broken.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">La Canonica</span>
+    <span class="ht ">Free tonight</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="free" x="3" y="5" width="16" height="16"/><rect class="bar" x="26" y="2" width="100" height="22" rx="2"/><rect class="bar" x="130" y="2" width="100" height="22" rx="2"/><rect class="bar" x="234" y="2" width="74" height="22" rx="2"/><rect class="bar" x="312" y="2" width="48" height="22" rx="2"/></svg>
+    <span class="hf">1 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>17 nights sold, as planned. EUR 7,140, plan EUR 6,600.</p></div>
+    <div><p class="label">Next two weeks</p><p>1 free nights in the next two weeks, worth EUR 300.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">9.4</span> out of 10 from 21 reviews.</p></div>
+    <div><p class="label">Repairs</p><p>Nothing broken.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">Casa del Pievano</span>
+    <span class="ht ">Free tonight</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="free" x="3" y="5" width="16" height="16"/><rect class="free" x="29" y="5" width="16" height="16"/><rect class="free" x="55" y="5" width="16" height="16"/><rect class="free" x="81" y="5" width="16" height="16"/><rect class="free" x="107" y="5" width="16" height="16"/><rect class="free" x="133" y="5" width="16" height="16"/><rect class="bar" x="156" y="2" width="74" height="22" rx="2"/><rect class="free" x="237" y="5" width="16" height="16"/><rect class="free" x="263" y="5" width="16" height="16"/><rect class="free" x="289" y="5" width="16" height="16"/><rect class="free" x="315" y="5" width="16" height="16"/><rect class="free" x="341" y="5" width="16" height="16"/></svg>
+    <span class="hf">11 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>9 nights sold, 5 fewer than planned. EUR 2,150, plan EUR 3,700.</p></div>
+    <div><p class="label">Next two weeks</p><p>11 free nights in the next two weeks, worth EUR 2,920.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">8.8</span> out of 10 from 13 reviews.</p></div>
+    <div><p class="label">Repairs and decisions</p><p>Nothing broken. Free for the guests of Casa del Forno, see decision 1.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">Il Frantoio</span>
+    <span class="ht ">Free tonight</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="free" x="3" y="5" width="16" height="16"/><rect class="free" x="29" y="5" width="16" height="16"/><rect class="free" x="55" y="5" width="16" height="16"/><rect class="free" x="81" y="5" width="16" height="16"/><rect class="bar" x="104" y="2" width="126" height="22" rx="2"/><rect class="bar" x="234" y="2" width="126" height="22" rx="2"/></svg>
+    <span class="hf">4 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>17 nights sold, 1 more than planned. EUR 8,720, plan EUR 8,000.</p></div>
+    <div><p class="label">Next two weeks</p><p>4 free nights in the next two weeks, worth EUR 1,960.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">8.5</span> out of 10 from 21 reviews.</p></div>
+    <div><p class="label">Repairs and decisions</p><p>Upstairs radiators heat slowly, since Mon 14 Dec. Decision 2: answer the guest who scored 5.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">Il Granaio</span>
+    <span class="ht lit">Guests arrive</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="bar" x="0" y="2" width="48" height="22" rx="2"/><rect class="free" x="55" y="5" width="16" height="16"/><rect class="free" x="81" y="5" width="16" height="16"/><rect class="free" x="107" y="5" width="16" height="16"/><rect class="free" x="133" y="5" width="16" height="16"/><rect class="bar" x="156" y="2" width="74" height="22" rx="2"/><rect class="free" x="237" y="5" width="16" height="16"/><path class="x" d="M237 21L253 5"/><rect class="free" x="263" y="5" width="16" height="16"/><path class="x" d="M263 21L279 5"/><rect class="bar" x="286" y="2" width="74" height="22" rx="2"/></svg>
+    <span class="hf">6 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>14 nights sold, 3 fewer than planned. EUR 4,860, plan EUR 5,900.</p></div>
+    <div><p class="label">Next two weeks</p><p>6 free nights in the next two weeks, worth EUR 2,400.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">8.9</span> out of 10 from 14 reviews.</p></div>
+    <div><p class="label">Repairs and decisions</p><p>Nothing broken. Decision 4: allow two-night stays on 26 and 27 Dec.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">La Rimessa</span>
+    <span class="ht ">Free tonight</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="free" x="3" y="5" width="16" height="16"/><rect class="free" x="29" y="5" width="16" height="16"/><rect class="free" x="55" y="5" width="16" height="16"/><rect class="free" x="81" y="5" width="16" height="16"/><rect class="bar" x="104" y="2" width="100" height="22" rx="2"/><rect class="free" x="211" y="5" width="16" height="16"/><rect class="free" x="237" y="5" width="16" height="16"/><rect class="free" x="263" y="5" width="16" height="16"/><rect class="free" x="289" y="5" width="16" height="16"/><rect class="free" x="315" y="5" width="16" height="16"/><rect class="free" x="341" y="5" width="16" height="16"/></svg>
+    <span class="hf">10 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>11 nights sold, 4 fewer than planned. EUR 2,410, plan EUR 3,500.</p></div>
+    <div><p class="label">Next two weeks</p><p>10 free nights in the next two weeks, worth EUR 2,490.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">9.0</span> out of 10 from 18 reviews.</p></div>
+    <div><p class="label">Repairs</p><p>Nothing broken.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">Palazzo del Podestà</span>
+    <span class="ht lit">Guests change over</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="bar" x="0" y="2" width="100" height="22" rx="2"/><rect class="free" x="107" y="5" width="16" height="16"/><rect class="free" x="133" y="5" width="16" height="16"/><rect class="free" x="159" y="5" width="16" height="16"/><rect class="bar" x="182" y="2" width="126" height="22" rx="2"/><rect class="bar" x="312" y="2" width="48" height="22" rx="2"/></svg>
+    <span class="hf">3 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>20 nights sold, 5 more than planned. EUR 11,750, plan EUR 9,400.</p></div>
+    <div><p class="label">Next two weeks</p><p>3 free nights in the next two weeks, worth EUR 1,980.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">9.2</span> out of 10 from 16 reviews.</p></div>
+    <div><p class="label">Repairs</p><p>Weak Wi-Fi in the top bedroom, since Wed 2 Dec.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">Podere Calendrino</span>
+    <span class="ht ">Free tonight</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="free" x="3" y="5" width="16" height="16"/><rect class="free" x="29" y="5" width="16" height="16"/><rect class="bar" x="52" y="2" width="100" height="22" rx="2"/><rect class="bar" x="156" y="2" width="74" height="22" rx="2"/><rect class="bar" x="234" y="2" width="126" height="22" rx="2"/></svg>
+    <span class="hf">2 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>18 nights sold, 3 more than planned. EUR 12,980, plan EUR 12,000.</p></div>
+    <div><p class="label">Next two weeks</p><p>2 free nights in the next two weeks, worth EUR 1,120.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">8.9</span> out of 10 from 15 reviews.</p></div>
+    <div><p class="label">Repairs</p><p>Nothing broken.</p></div>
+  </div></details></li><li><details><summary>
+    <span class="hn it">Casale Valcalendra</span>
+    <span class="ht ">Free tonight</span>
+    <svg class="strip" viewBox="0 0 360 26" aria-hidden="true"><rect class="free" x="3" y="5" width="16" height="16"/><rect class="free" x="29" y="5" width="16" height="16"/><rect class="free" x="55" y="5" width="16" height="16"/><rect class="bar" x="78" y="2" width="100" height="22" rx="2"/><rect class="bar" x="182" y="2" width="178" height="22" rx="2"/></svg>
+    <span class="hf">3 free</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary><div class="more">
+    <div><p class="label">December</p><p>12 nights sold, 4 fewer than planned. EUR 7,280, plan EUR 8,900.</p></div>
+    <div><p class="label">Next two weeks</p><p>3 free nights in the next two weeks, worth EUR 1,540.</p></div>
+    <div><p class="label">Guests say</p><p><span class="fig">8.9</span> out of 10 from 16 reviews.</p></div>
+    <div><p class="label">Repairs</p><p>Nothing broken.</p></div>
+  </div></details></li></ol>
+  </div>
+</section>
+
+<section class="also grid" aria-label="Guests and repairs">
+  <div class="blk"><div class="top"><h2 class="label">Guest score</h2></div>
+    <p class="big"><span class="num fig">8.9</span><span class="unit">out of 10</span></p>
+    <p class="say">From 185 reviews in the last year, 99% of them answered. <span class="it">La Canonica</span> scores highest, 9.4, <span class="it">Il Frantoio</span> lowest, 8.5.</p></div>
+  <div class="blk"><div class="top"><h2 class="label">Repairs open</h2></div>
+    <p class="big"><span class="num fig">3</span><span class="unit">repairs</span></p>
+    <ul><li><span class="it">Casa del Forno</span> boiler, part due Mon 21 Dec</li><li><span class="it">Il Frantoio</span> slow radiators upstairs</li><li><span class="it">Palazzo del Podestà</span> weak Wi-Fi, top bedroom</li></ul></div>
+  <div class="blk"><div class="top"><h2 class="label">About this page</h2></div>
+    <p class="say">Borgo Montecalendro is invented: ten houses let whole in an invented hill town. Every figure here is made up for a work sample.</p>
+    <p class="say"><a href="../../../index.html">The work sample</a></p></div>
+</section>
+</main>
+<script>
+document.querySelectorAll('.info').forEach((b) => b.addEventListener('click', () => {
+  const t = document.getElementById(b.getAttribute('aria-controls')); const open = t.hidden; t.hidden = !open; b.setAttribute('aria-expanded', String(open));
+}));
+</script>
+</body>
+</html>
