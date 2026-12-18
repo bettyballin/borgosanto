@@ -63,8 +63,8 @@ const group = (n) => String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 export const format = Object.freeze({
   /** 1234 -> "1,234" (whole number, thousands with commas) */
   count: (n) => (isNum(n) ? `${n < 0 ? MINUS : ""}${group(roundTo(n))}` : "n/a"),
-  /** 1234.4 -> "EUR 1,234" (whole euros) */
-  money: (x) => (isNum(x) ? `EUR ${roundTo(x) < 0 ? MINUS : ""}${group(roundTo(x))}` : "n/a"),
+  /** 1234.4 -> "1,234 €" (whole euros; a no-break space keeps the sign with its figure) */
+  money: (x) => (isNum(x) ? `${roundTo(x) < 0 ? MINUS : ""}${group(roundTo(x))}\u00a0€` : "n/a"),
   /** 0.4712 -> "47%" */
   pct: (share) => (isNum(share) ? `${roundTo(share * 100)}%` : "n/a"),
   /** a change as a share: 0.06 -> "+6%", -0.04 -> "−4%", 0.001 -> "0%" */

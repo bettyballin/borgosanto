@@ -133,7 +133,7 @@ test("about.js adds the model's example sentence and its plain words", async () 
 test("the headline figures of the morning are on the screen, as the model wrote them", () => {
   const must = [
     view.headline.month, view.today.short, view.today.withGuests.text, view.month.revenue.sayShort,
-    view.month.revenue.text.replace(/^EUR\s/, ""),
+    view.month.revenue.text.replace(/\s€$/, ""),
     view.twoWeeks.title.slice(view.twoWeeks.titleStrong.length).trim(), view.twoWeeks.titleStrong,
     view.monthsAhead.title, view.guestScore.text, view.village.title, view.meta.note,
     ...view.decisions.flatMap((d) => [d.short, d.costShort, d.when, d.ownerShort]),
@@ -142,7 +142,8 @@ test("the headline figures of the morning are on the screen, as the model wrote 
     ...view.repairs.list.map((r) => r.short),
     ...view.houses.flatMap((h) => [h.name, h.detail.today, h.detail.twoWeeks, h.detail.month, h.detail.guests]),
   ];
-  for (const s of must) assert.ok(screenText.includes(s), s);
+  // the screen text is read with every run of white space as one plain space, the no-break space before the euro sign too
+  for (const s of must) assert.ok(screenText.includes(s.replace(/\s+/g, " ")), s);
   assert.ok(screenText.includes(`${view.today.withGuests.text}of ${view.today.open} houses have guests`), "tonight");
   assert.ok(screenText.includes(`${view.month.nightsSold.text} nights sold, five short of plan.`), "nights against plan");
   assert.ok(screenText.includes(view.headline.urgent.replace(/^Most urgent:\s*/, "")), "the most urgent decision");
@@ -385,7 +386,7 @@ test("one December: the month's figures are printed once, and the months chart s
   const shown = textOf(main.replace(/<div class="infotext"[\s\S]*?<\/div>/g, "")).replace(/<span class="vh">/g, "");
   const count = (s) => shown.split(s).length - 1;
   assert.equal(count(`${view.month.nightsSold.text} nights`), 1, "nights sold once");
-  assert.equal(count(view.month.revenue.text.replace(/^EUR\s/, "")), 1, "revenue once");
+  assert.equal(count(view.month.revenue.text.replace(/\s€$/, "")), 1, "revenue once");
   assert.ok(!view.monthsAhead.next.some((r) => r.month === view.month.month));
   assert.doesNotMatch(main, /class="bullets"/, "no second December block");
   assert.doesNotMatch(main, /class="sl"/, "no sleeps column");

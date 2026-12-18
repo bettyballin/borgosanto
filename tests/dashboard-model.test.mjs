@@ -272,9 +272,9 @@ test("words on the screen: plain hotel words, trade terms only in info fields, n
 });
 
 test("format: the one place for rounding and writing numbers, money and dates", () => {
-  assert.equal(format.money(68160), "EUR 68,160");
-  assert.equal(format.money(444.5), "EUR 445");
-  assert.equal(format.money(-1234), "EUR \u22121,234");
+  assert.equal(format.money(68160), "68,160\u00a0€");
+  assert.equal(format.money(444.5), "445\u00a0€");
+  assert.equal(format.money(-1234), "\u22121,234\u00a0€");
   assert.equal(format.money(null), "n/a");
   assert.equal(format.count(1234567), "1,234,567");
   assert.equal(format.pct(0.4712), "47%");
@@ -383,7 +383,7 @@ const walkStrings = (x, out = [], path = "view") => {
 };
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
-const eur = (n) => `EUR ${Math.round(n).toLocaleString("en-GB")}`;
+const eur = (n) => `${Math.round(n).toLocaleString("en-GB")}\u00a0€`;
 
 test("fault 2: no straight apostrophe anywhere in what buildView returns", () => {
   const bad = walkStrings(view).filter(([, s]) => s.includes("'"));
@@ -414,7 +414,7 @@ test("fault 3: revenue against plan is a verdict in words, never a bare 0%", () 
   assert.equal(r.verdict, "on plan");
   const ly = month(data, "2025-12", sameDayLastYear(D)).revenue;
   assert.equal(r.sayShort, `On plan, and ${eur(now - ly)} more than a year ago.`);
-  assert.equal(r.sayShort, "On plan, and EUR 10,280 more than a year ago.");
+  assert.equal(r.sayShort, "On plan, and 10,280\u00a0€ more than a year ago.");
   // What the screen prints of the month never holds a bare 0%.
   const printed = [view.headline.sentence, r.sayShort, view.month.title, ...view.month.compare.map((c) => c.say)].join(" ");
   assert.doesNotMatch(printed, /(^|[^0-9])0%/);
@@ -598,7 +598,7 @@ test("last polish: how full in words, the channels and commission in the month's
   const info = view.info.month.flat().map((p) => `${p.plain || ""}${p.term ? ` (${p.term})` : ""}${p.text || ""}`).join(" ");
   for (const c of m.channels) assert.ok(info.includes(c.share.text), c.label);
   assert.ok(info.includes(m.direct.text) && info.includes(m.commission.text) && info.includes(m.howFull.text));
-  assert.equal(m.commission.text, "EUR 4,230");
+  assert.equal(m.commission.text, "4,230\u00a0€");
   // every trade term in the glossary is one an info box uses
   const terms = Object.values(view.info).flat(2).map((p) => (p.term || "").toLowerCase()).join(" | ");
   for (const g of view.glossary) assert.ok(terms.includes(g.term.split(/[ ,(]/)[0].toLowerCase()), g.term);

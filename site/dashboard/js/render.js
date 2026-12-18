@@ -78,7 +78,7 @@ export function renderTonight(v) {
 
 export function renderMonth(v) {
   const m = v.month;
-  const money = m.revenue.text.replace(/^EUR\s/, "");
+  const money = m.revenue.text.replace(/\s€$/, "");
   return `${top(v.labels.monthSoFar, "m", "", "m-h")}${infoText("m", v.info.month)}
 <p class="big"><span class="cur">EUR</span><span class="num">${esc(money)}</span></p>
 <p class="lead">${esc(m.revenue.sayShort)}</p>
