@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Come è stato fatto · Stamattina a Borgo Montecalendro</title>
+<meta name="description" content="Come è stata fatta la dashboard della prova pratica per un albergo diffuso inventato: lo scenario, i dati inventati, i conti, i test. Dati inventati.">
+<link rel="icon" href="data:,">
+<link rel="alternate" hreflang="en" href="about.html">
+<link rel="alternate" hreflang="it" href="about-it.html">
+<link rel="preload" href="../home/fonts/hanken-grotesk-latin-200-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../home/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/about.js"></script>
+</head>
+<body class="about-page">
+<header class="mast"><p class="name it">Borgo Montecalendro</p><p class="date"><a href="it.html">Torna a stamattina</a></p><p class="tag">Dati inventati</p><nav class="lang" aria-label="Lingua"><ul><li><a href="about.html" hreflang="en" lang="en" aria-label="English"><abbr title="English">EN</abbr></a></li><li><a href="about-it.html" hreflang="it" lang="it" aria-label="Italiano" aria-current="true"><abbr title="Italiano">IT</abbr></a></li></ul></nav></header>
+<main id="main">
+<div class="head"><h1>Come è stato fatto</h1></div>
+
+<section class="ab grid" aria-labelledby="ab-task">
+<h2 class="label" id="ab-task">Il compito</h2>
+<div class="ab-text">
+<p>Borgo Santo ha chiesto una dashboard che dia al suo team, a colpo d’occhio, ciò che serve sapere sulle strutture in acquisizione, in costruzione o già in attività. Questa mostra le case già aperte, che ospitano clienti.</p>
+</div>
+</section>
+
+<section class="ab grid" aria-labelledby="ab-why">
+<h2 class="label" id="ab-why">Perché «già in attività»</h2>
+<div class="ab-text">
+<p>Perché un albergo aperto ha bisogno di una decisione ogni mattina. Chi arriva stasera, se il mese incassa quanto previsto, quali notti sono ancora libere da vendere e che cosa non può aspettare domani: chi dirige, chi sta alla reception o il proprietario deve leggere le risposte in meno di un minuto, in parole semplici.</p>
+</div>
+</section>
+
+<section class="ab grid" aria-labelledby="ab-made">
+<h2 class="label" id="ab-made">Inventato</h2>
+<div class="ab-text">
+<p>Borgo Montecalendro, il suo paese, le sue case, i suoi ospiti e tutte le cifre sullo schermo sono inventati. Non descrivono nessun luogo né attività reale.</p>
+<p>I dati (soggiorni, prezzi, previsione, recensioni e riparazioni) li scrive un piccolo programma con un generatore casuale a seme fisso. Scrive lo stesso file a ogni esecuzione, e un test fallisce se il file è stato modificato a mano.</p>
+</div>
+</section>
+
+<section class="ab grid" aria-labelledby="ab-count">
+<h2 class="label" id="ab-count">Come si contano le cifre</h2>
+<div class="ab-text">
+<p>Un secondo programma, il modello, legge i dati, conta ogni cifra e scrive ogni frase che <a href="it.html">lo schermo</a> mostra. Le sue regole sono state scritte prima di disegnare lo schermo: ogni casa si affitta per intero, quindi una prenotazione la riempie; una casa in riparazione non è aperta; il mese sono le notti già trascorse più quelle prenotate, confrontate con la previsione e con l’anno scorso alla stessa data.</p>
+<p class="ab-example" id="ab-example" hidden></p>
+</div>
+</section>
+
+<section class="ab grid" id="ab-words-s" aria-labelledby="ab-words" hidden>
+<h2 class="label" id="ab-words">Parole semplici e termini del mestiere</h2>
+<div class="ab-text"><dl class="words" id="ab-words-list"></dl></div>
+</section>
+
+<section class="ab grid" aria-labelledby="ab-ai">
+<h2 class="label" id="ab-ai">Fatto con l’intelligenza artificiale</h2>
+<div class="ab-text">
+<p>Realizzato con l’aiuto dell’intelligenza artificiale (Claude), sotto la mia direzione. Ho chiesto uno schermo che si legga a colpo d’occhio, in parole semplici e a caratteri grandi, e ho scartato due versioni difficili da leggere. Claude ha proposto lo scenario e ha scritto il generatore, il modello, lo schermo e i test.</p>
+<p><span id="ab-tests">74</span> test controllano il lavoro: che i dati siano credibili e riproducibili, che le cifre principali tornino uguali contate per una seconda strada e che lo schermo mostri solo ciò che il modello ha prodotto, in caratteri abbastanza grandi da leggere.</p>
+</div>
+</section>
+
+<section class="ab grid" aria-labelledby="ab-real">
+<h2 class="label" id="ab-real">Con dati reali</h2>
+<div class="ab-text">
+<p>Una versione reale leggerebbe il gestionale delle prenotazioni (soggiorni e arrivi), il calendario dei prezzi (prezzi e soggiorni minimi), la casella delle recensioni (punteggi e risposte) e l’elenco delle riparazioni. Lo schermo resterebbe lo stesso; cambierebbe solo il file che legge.</p>
+</div>
+</section>
+</main>
+<footer class="foot"><span>Dati inventati.</span><span>Un progetto di Bettina Ballin</span></footer>
+</body>
+</html>

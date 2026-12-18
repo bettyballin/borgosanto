@@ -16,6 +16,8 @@
  * Trade terms (occupancy, ADR, RevPAR, pace, OTA, lead time) appear only in `glossary` and in figure.term.
  */
 
+import { italianView } from "./model-it.js";
+
 // ---------------------------------------------------------------------------------------------
 // Rules: every threshold the model uses, with its reason
 // ---------------------------------------------------------------------------------------------
@@ -165,7 +167,7 @@ export function seasonOf(seasons, night) {
 // Definitions: one place for what every figure means and what it is counted from
 // ---------------------------------------------------------------------------------------------
 
-const DEFS = Object.freeze({
+export const DEFS = Object.freeze({
   houses: { label: "Houses", definition: "All houses of the albergo diffuso, each let whole.", from: "houses" },
   withGuests: { label: "Houses with guests tonight", definition: "Houses where a stay covers tonight, the night of the data day.", from: "stays" },
   freeTonight: { label: "Free tonight", definition: "Houses open for sale with nobody booked for tonight.", from: "stays, closures, tickets" },
@@ -996,8 +998,10 @@ function housesOf(ctx, today, month, twoWeeks, reviews, repairs, decisions) {
 /**
  * Everything the screen prints, counted from the records.
  * @param {object} data the parsed portfolio.json
+ * @param {string} [lang] "it" for the Italian view (model-it.js): the same figures, the words in Italian.
+ *   Without it (or with "en") the English view, as before.
  */
-export function buildView(data) {
+export function buildView(data, lang = "en") {
   const ctx = prepare(data);
   const today = todayOf(ctx);
   const month = monthOf_(ctx, monthOf(ctx.today));
@@ -1091,7 +1095,7 @@ export function buildView(data) {
   const labels = { monthSoFar: `${mName}, as booked this morning`, monthPlan: `${mName} against the plan`, detailMonth: mName,
     monthsAhead: `The next ${words(next.length)} ${next.length === 1 ? "month" : "months"}` };
 
-  return {
+  const view = {
     meta: {
       title: "This morning at Borgo Montecalendro",
       property: data.meta.property,
@@ -1132,4 +1136,5 @@ export function buildView(data) {
     rules: RULES,
     glossary: GLOSSARY,
   };
+  return lang === "it" ? italianView(view, data) : view;
 }

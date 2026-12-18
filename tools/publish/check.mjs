@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 // The only paths a visitor may reach.
 export const PUBLIC = ['index.html', 'site', 'print/90-days'];
-// The front page links to these five and to nothing else.
-export const FRONT_LINKS = ['site/home/', 'site/home-still/', 'site/home/brand.html', 'site/dashboard/', 'print/90-days/the-next-90-days.pdf'];
+// The front page links to these seven and to nothing else: the five parts, and the Italian dashboard and plan.
+export const FRONT_LINKS = ['site/home/', 'site/home-still/', 'site/home/brand.html', 'site/dashboard/', 'site/dashboard/it.html', 'print/90-days/the-next-90-days.pdf', 'print/90-days/i-prossimi-90-giorni.pdf'];
 
 const walk = (p) => (statSync(p).isDirectory() ? readdirSync(p).filter((n) => n !== '.DS_Store').flatMap((n) => walk(join(p, n))) : [p]);
 export const publicFiles = (root) => PUBLIC.map((p) => join(root, p)).filter(existsSync).flatMap(walk);

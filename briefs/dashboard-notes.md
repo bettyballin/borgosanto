@@ -77,3 +77,35 @@ Working material, never published. The notes of the earlier construction screen 
 - Measured after the changes: 1440: 2,637 characters, 1,921 px, 480 under 14 px (all capital labels at 12 or 12.5 px); 390: 2,578 characters, 4,407 px (the taller plan adds 81 px), 344 under 14 px (12 px capital labels); 1280: 1,936 px; 768: 2,816 px; 320: 4,807 px. No sideways scroll, no console message at any of the five. npm test 112 of 112; make.mjs --check ok; publish check ok, 34 files.
 - Not tested: Safari and Firefox; a real phone; a screen reader; the empty-day layout on screen.
 - 18 Dec 2026, her request: amounts in the texts read `1,234 €` (no-break space) where they read `EUR 1,234`; only the large December figure keeps `EUR` before it. One place changed: `format.money` in model.js (render.js strips the sign for the large figure). The spec below still writes EUR in its examples. Tests 112 of 112.
+
+## Italian version
+- 18 Dec 2026. Scratch: /private/tmp/claude-501/s/517817672198/scratchpad/it/dash-build. Her request: Italian versions of the dashboard and the 90-day page; this part is the dashboard only.
+- Done. `buildView(data, "it")` through the new `js/model-it.js` (a copy of the English view, every value kept, every text in Italian; Italian number and date forms; gender of the houses; articles with prepositions; `meta.lang` and `serifNames` added). Generator: an `it` object beside every free text (meta, channels, closures, season labels, tickets with a short `flag` for the bar, review topics and the shaped note); --check ok. `render.js`: all fixed words in `WORDS.en` / `WORDS.it`, the language switch in the masthead; `app.js` and `about.js` read `<html lang>`. New pages `it.html`, `about-it.html`; switch and `hreflang` alternates on all four pages. CSS: the switch, and one `:lang(it)` rule (wider ARRIVI / PARTENZE column).
+- Wording tightened to fit: headline `Urgente:` (not `Prima di tutto:`, which made three lines at 1440), book heading `Due settimane, dal 17 al 30 dicembre`, key `sotto il minimo`, bar `Al freddo`.
+- Measured: English `renderMain` identical to the saved reference byte for byte; English view JSON: every reference field identical, one new field (`today.byHouse.H01.closed.ticket.it`, the record's own Italian); masthead gains only the switch. Italian view: 0 values different from English. it.html at 1440: 2,796 visible characters (limit 3,000), 1,921 px tall, last house row ends at 898 px; at 390: 2,736 characters, 4,493 px. 1280: headline, Stanotte and decision 1 end by 450 px. No sideways scroll at 1440, 1280, 768, 390, 320 (about-it.html at 320 too). Under 14 px only 12 px capitals and the plan's 12.5 px capitals. No console error, no failed or outside request.
+- Tests: 73 of 73 (65 kept, two extended: allowed links, the test count on both about pages; 8 new in tests/dashboard-it.test.mjs). Two planted faults caught (an English word in the Italian table, an English thousands mark). Publish check: ok, 39 files.
+- Captures in shots/dashboard-it (seven, all looked at).
+- Not done: not read by a native speaker; Safari, Firefox, a real phone and a screen reader not tried; the empty-day layout and a cross-month heading in Italian only in code, not on screen; `from` (record field names) and codes stay English in the Italian view by design.
+
+## Italian version: native read
+
+Read the whole Italian screen (every sentence, label, info text, house detail, button name, glossary line) against the English, as a revenue manager in Tuscany would. The Italian was already correct in grammar, accents, number and date forms, and same facts as the English; what it lacked was idiom in a dozen places, mostly calques. Changed at the source (model-it.js, render.js WORDS.it, make.mjs `it` fields, it.html, about-it.html):
+
+- "Gli ospiti dicono" → "Recensioni"; "Il paese stanotte" → "Il borgo stanotte"
+- "Dicembre, a stamattina" → "Dicembre, prenotato a stamattina"
+- "Pieno a metà, come previsto." → "Occupazione al 50%, come previsto."
+- "valgono 16.770 €" / "vale 300 €" → "per un valore di …"
+- "Domani in arrivo: La Canonica." → "Domani arrivano ospiti alla Canonica."
+- Decisions ask in the first person plural: "Spostarli a…?" → "Li spostiamo a…?", "Rispondere oggi?" → "Rispondiamo oggi?", "Lanciare…?" → "Lanciamo…?", "Accettarne due?" → "Accettiamo soggiorni di due notti?"
+- "5 su 10 al Frantoio per il riscaldamento" → "… a causa del riscaldamento"
+- "a questa data" → "alla stessa data" (everywhere); "quelle che lo stesso mese aveva prenotato" → "le notti che lo stesso mese aveva"
+- "Prenotato con noi" → "Prenotazioni dirette"; "prendono una commissione" → "trattengono una commissione"; "senza IVA e tassa di soggiorno" → "IVA e tassa di soggiorno escluse"
+- "Il numero pieno scade oggi o domani" → "Un numero pieno vuol dire scadenza oggi o domani"
+- "non lascia vendere" → "impedisce di vendere"; "cadono sotto il soggiorno minimo" → "restano bloccate dal soggiorno minimo"; key "sotto il minimo" → "bloccata dal minimo"
+- "Da 185 recensioni, il 99% con risposta" → "Su 185 recensioni, il 99% ha avuto risposta"
+- Repairs: "Radiatori di sopra" → "Radiatori del piano di sopra", "camera in alto" → "camera all’ultimo piano"; closure "Muri e persiane da ridipingere" → "Tinteggiatura di muri e persiane"; ticket note "la casa torna a ospitare da" → "la casa riapre agli ospiti"
+- Smaller: "Una casa in riparazione non conta tra le aperte", "con il numero di persone che ci dormono", noscript "ha bisogno di JavaScript", region "Informazioni sulla pagina", house buttons "con ospiti stanotte", about page "lo scenario" for "la situazione".
+
+Measured: dashboard tests 74 of 74 (one new test keeps the calques out and checks the decision questions); make.mjs --check ok; English renderMain identical to the baseline and 0 changed fields in the English view. 1440x900: last house row ends at 898 px, page 1,921 px; 1280x720: headline ends 183 px, decision 1 at 400 px; no sideways scroll at 1440, 1280, 768, 390, 320 or on about-it at 390; key on one line at 1440, 1280, 768 (two lines at 390, three at 320); "Al freddo" fits its bar (58 of 58 px); no console errors. Captures in shots/dashboard-it/ replaced and looked at.
+
+Not done: "Al freddo", "il previsto" for the plan and "Urgente:" kept as they were (see open questions in the report); the move label "SPOSTARLI QUI?" runs about 50 px past the right end of its dashed box at 1440 (it overlaps nothing); not seen in Safari, Firefox or on a real phone.

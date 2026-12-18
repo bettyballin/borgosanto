@@ -4,9 +4,9 @@
    and @page has no margin. On a screen the sheet sits centred on the paper of
    the home page; on a phone it reflows to one column.
 
-   Sizes are in rem. The root is 9 pt for print and for the sheet on a screen,
+   Sizes are in rem. The root is 10 pt for print and for the sheet on a screen,
    so 1rem is the body size; on a phone the root becomes 16 px and every size
-   and space grows with it.
+   and space grows with it. The Italian page (it.html) shares this sheet.
    ========================================================================== */
 
 /* Fonts of the home page and the dashboard (SIL Open Font License 1.1) */
@@ -25,6 +25,14 @@
   src: url("../../site/home/fonts/hanken-grotesk-latin-italic-400.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../site/home/fonts/instrument-serif-latin-italic.woff2") format("woff2");
+}
+
 @page {
   size: A4;
   margin: 0;
@@ -37,19 +45,21 @@
   --paper: #f3f1eb;
   --sheet: #fff;
   --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
 
-  --fs-h1: 2.5rem;         /* 22.5 pt */
-  --fs-phase: 1.4rem;      /* 12.6 pt */
-  --fs-byline: 0.9444rem;  /* 8.5 pt */
-  --fs-label: 0.8333rem;   /* 7.5 pt, the smallest size on the page */
+  --fs-h1: 2.4rem;         /* 24 pt */
+  --fs-goal: 1.25rem;      /* 12.5 pt, the aim for day 90 */
+  --fs-phase: 1.3rem;      /* 13 pt */
+  --fs-byline: 0.9rem;     /* 9 pt */
+  --fs-label: 0.8rem;      /* 8 pt, the smallest size on the page */
   --lh: 1.3;
   --track-label: 0.12em;
   --rule: 0.6pt;
   --rule-strong: 0.9pt;
   --gap: 6mm;              /* between columns */
-  --row: 1.45rem;          /* between rows of blocks */
+  --row: 1.2rem;           /* between rows of blocks */
 
-  font-size: 9pt;
+  font-size: 10pt;
 }
 
 *,
@@ -93,6 +103,18 @@ strong {
   font-weight: 500;
 }
 
+/* Words that must not break at their hyphen */
+.nw {
+  white-space: nowrap;
+}
+
+/* Italian words and names in English text */
+i[lang="it"] {
+  font-family: var(--serif);
+  font-size: 1.12em;
+  line-height: 1;
+}
+
 p,
 li {
   text-wrap: pretty;
@@ -106,59 +128,53 @@ li {
   width: 210mm;
   min-height: 296mm;
   margin: 8mm auto;
-  padding: 12mm 14mm 11mm;
+  padding: 11mm 14mm 10mm;
   background: var(--sheet);
   box-shadow: 0 1px 2px rgb(32 38 42 / 0.10), 0 10px 30px rgb(32 38 42 / 0.08);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: auto auto auto auto 1fr;
   grid-template-areas:
-    "head head head"
-    "diag ques base"
-    "p1   p2   p3"
-    "deci noty ai"
-    "assu assu assu";
+    "head  head  head"
+    "start start meas"
+    "p1    p2    p3"
+    "need  wait  note"
+    "ai    ai    assu";
   column-gap: var(--gap);
 }
 
 .masthead      { grid-area: head; }
-#diagnosis     { grid-area: diag; }
-#questions     { grid-area: ques; }
-#baselines     { grid-area: base; }
+#start         { grid-area: start; }
+#noticed       { grid-area: note; }
 #days-1-30     { grid-area: p1; }
 #days-31-60    { grid-area: p2; }
 #days-61-90    { grid-area: p3; }
-#decisions     { grid-area: deci; }
-#not-yet       { grid-area: noty; }
-#ai            { grid-area: ai; }
+#measures      { grid-area: meas; }
+#needs         { grid-area: need; }
+#wait          { grid-area: wait; }
+#ai            { grid-area: ai; align-self: end; }
 #assumptions   { grid-area: assu; align-self: end; }
 
 
-/* Title and the line under it
+/* Title, language switch, the line under it and the aim
    ========================================================================== */
 
 .masthead {
   display: grid;
-  grid-template-columns: subgrid;
+  grid-template-columns: 1fr auto;
   grid-template-areas:
-    "title title how"
-    "byline byline how";
+    "title lang"
+    "byline byline"
+    "goal goal";
   align-items: end;
-  padding-bottom: 0.7rem;
+  padding-bottom: 0.9rem;
   border-bottom: var(--rule-strong) solid var(--ink);
 }
 
 h1      { grid-area: title; }
+.lang   { grid-area: lang; align-self: start; }
 .byline { grid-area: byline; }
-.how    { grid-area: how; }
-
-.how {
-  align-self: end;
-  font-size: var(--fs-byline);
-  font-style: italic;
-  color: var(--quiet);
-  text-wrap: balance;
-}
+.goal   { grid-area: goal; }
 
 h1 {
   font-size: var(--fs-h1);
@@ -168,7 +184,7 @@ h1 {
 }
 
 .byline {
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
   font-size: var(--fs-byline);
   color: var(--quiet);
 }
@@ -177,20 +193,57 @@ h1 {
   padding-inline: 0.3em;
 }
 
+.goal {
+  max-width: 44em;
+  margin-top: 0.8rem;
+  font-size: var(--fs-goal);
+  font-weight: 300;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* EN and IT, as on the home page; screen only */
+.lang ul {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.lang a {
+  display: inline-block;
+  padding: 0.2rem 0.35rem;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-decoration: none;
+  color: var(--quiet);
+}
+
+.lang abbr {
+  text-decoration: none;
+}
+
+.lang a[aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+
+.lang a:hover {
+  color: var(--accent);
+}
+
 
 /* Blocks: a label in small capitals over a thin rule
    ========================================================================== */
 
 section {
   margin-top: var(--row);
-  padding-top: 0.4rem;
+  padding-top: 0.45rem;
   border-top: var(--rule) solid var(--accent);
 }
 
-#diagnosis,
-#questions,
-#baselines {
-  margin-top: 0.85rem;
+#start,
+#measures {
+  margin-top: 1rem;
   border-top: 0;
   padding-top: 0;
 }
@@ -206,11 +259,10 @@ h2 {
   color: var(--accent);
 }
 
-#diagnosis p {
-  text-wrap: pretty;
+#start p {
+  max-width: 36em;
 }
 
-#questions li + li,
 .plain li + li {
   margin-top: 0.3rem;
 }
@@ -239,15 +291,17 @@ h2 {
 }
 
 
-/* The three phases
+/* The three months
    ========================================================================== */
 
-.phase {
-  padding-top: 0.45rem;
+.month {
+  padding-top: 0.5rem;
   border-top: var(--rule-strong) solid var(--ink);
+  display: flex;
+  flex-direction: column;
 }
 
-.month {
+.when {
   font-size: var(--fs-label);
   font-weight: 500;
   letter-spacing: var(--track-label);
@@ -255,7 +309,7 @@ h2 {
   color: var(--accent);
 }
 
-.phase h2 {
+.month h2 {
   margin: 0.05rem 0 0;
   font-size: var(--fs-phase);
   font-weight: 400;
@@ -265,40 +319,41 @@ h2 {
   color: var(--ink);
 }
 
-.aim {
+.theme {
   margin: 0.1rem 0 0.55rem;
   font-style: italic;
   color: var(--quiet);
 }
 
-.outcomes li + li {
-  margin-top: 0.5rem;
+.actions li {
+  position: relative;
+  padding-left: 0.85rem;
 }
 
-.done {
-  margin-right: 0.15em;
+.actions li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.35rem;
+  border-top: var(--rule-strong) solid var(--accent);
+}
+
+.actions li + li {
+  margin-top: 0.4rem;
+}
+
+.result {
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+
+.result strong {
+  margin-right: 0.2em;
   font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
-  white-space: nowrap;
   color: var(--accent);
-}
-
-
-/* AI and the assumptions
-   ========================================================================== */
-
-#ai .uses {
-  margin: 0.35rem 0;
-}
-
-#ai .uses li + li {
-  margin-top: 0.15rem;
-}
-
-#assumptions {
-  margin-top: var(--row);
 }
 
 
@@ -308,6 +363,10 @@ h2 {
 @media print {
   body {
     background: none;
+  }
+
+  .lang {
+    display: none;
   }
 
   .sheet {
@@ -345,30 +404,32 @@ h2 {
     background: var(--sheet);
   }
 
-  .masthead {
-    display: block;
-  }
-
-  .how {
-    margin-top: 0.5rem;
+  .goal {
+    font-size: 1.125rem;
   }
 
   .byline .sep {
     padding-inline: 0.2em;
   }
 
-  #diagnosis {
+  .lang a {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: grid;
+    place-items: center;
+  }
+
+  #start {
     margin-top: 1.5rem;
   }
 
-  #questions,
-  #baselines {
+  #measures {
     margin-top: var(--row);
     padding-top: 0.5rem;
     border-top: var(--rule) solid var(--accent);
   }
 
-  .outcomes li + li {
-    margin-top: 0.75rem;
+  .actions li + li {
+    margin-top: 0.6rem;
   }
 }

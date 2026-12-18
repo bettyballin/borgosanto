@@ -1,14 +1,16 @@
 // Loads the made-up records, builds the view, draws the screen and wires the info buttons and the house details.
 // All markup comes from render.js and every figure from model.js; this file prints none.
+// The language is the page's: <html lang="it"> draws the Italian view (it.html), any other the English one.
 // ?open=house opens the house of the most urgent decision, ?open=info the info text of the book (for captures).
 import { buildView } from "./model.js";
-import { renderMasthead, renderMain, failed } from "./render.js";
+import { renderMasthead, renderMain, failed, WORDS } from "./render.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const lang = /^it\b/.test((document.documentElement && document.documentElement.lang) || "") ? "it" : "en";
 
 function fail() {
-  $("#main").innerHTML = failed();
+  $("#main").innerHTML = failed(WORDS[lang].failed, WORDS[lang].ways);
 }
 
 function setOpen(button, open) {
@@ -61,7 +63,7 @@ async function start() {
   try {
     const res = await fetch("data/portfolio.json");
     if (!res.ok) throw new Error(`data/portfolio.json: ${res.status}`);
-    view = buildView(await res.json());
+    view = buildView(await res.json(), lang);
     $("#mast").innerHTML = renderMasthead(view);
     $("#main").innerHTML = renderMain(view);
     $("#asof").textContent = view.meta.asOfText;

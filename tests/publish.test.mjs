@@ -2,7 +2,7 @@
  * What goes online. The project's GitHub Pages site is built from this repository, so three things
  * must hold: only the front page, site/ and print/90-days/ are served (_config.yml leaves the rest
  * out); every served page asks search engines to stay away; and no served page links to something
- * that is not served. The front page links to exactly five things.
+ * that is not served. The front page links to exactly seven things: the five parts, and the Italian version of the dashboard and of the plan.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ import { problems, publicFiles, PUBLIC, FRONT_LINKS } from "../tools/publish/che
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("what is served keeps its rules: noindex on every page, no link that leaves it, five links on the front page", () => {
+test("what is served keeps its rules: noindex on every page, no link that leaves it, seven links on the front page", () => {
   assert.deepEqual(problems(ROOT), []);
   assert.ok(publicFiles(ROOT).length >= 30, "the pages are there");
 });
@@ -34,7 +34,7 @@ test("every top-level entry is either served on purpose or left out in _config.y
   assert.ok(!existsSync(path.join(ROOT, ".github", "workflows", "pages.yml")), "one way of publishing only");
 });
 
-test("the front page: five links, the concept note, the author, no address of any other site", () => {
+test("the front page: seven links, the concept note, the author, no address of any other site", () => {
   const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
   const hrefs = [...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, FRONT_LINKS);

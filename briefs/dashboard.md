@@ -593,3 +593,53 @@ After a cold reader's review (three majors, eight minors). What changed on the s
 - Tests added: model (fullLine, the fourth line, channels and commission in the info, glossary terms in use, decision 2 words)
   and screen (key above the rows, flags in words, group lines, phone weekdays, months chart on one scale with the plans in its
   info, the note outside the columns, the glossary). 112 tests in all, 65 of them for the dashboard.
+
+## 12. Italian (18 December 2026)
+
+The same screen and the same about page in Italian, for readers whose first language is Italian. Every figure is the
+English one; only the words change, written the way an Italian hotel manager writes them, not word for word.
+
+**Pages.** `site/dashboard/it.html` and `about-it.html`: `<html lang="it">`, title `Stamattina a Borgo Montecalendro`,
+description, fallback and no-script sentences in Italian (`Non è stato possibile caricare le cifre.`, `Questa pagina usa
+JavaScript per calcolare le cifre.`), the ways on `Come è stato fatto` (about-it.html) and `La prova pratica`
+(../../index.html), tag `Dati inventati`, footer `Un progetto di Bettina Ballin`. All four pages carry
+`<link rel="alternate" hreflang="en|it">` and a language switch EN IT in the masthead, marked up as on the home page
+(`nav.lang`, links with `hreflang`, `lang`, `aria-label` English / Italiano, `aria-current` on the page you are on;
+`aria-label` Language / Lingua). On the screens `renderMasthead` draws the switch, so it stays after the script runs.
+
+**Model.** `buildView(data, "it")` returns the English view passed through `italianView` (`js/model-it.js`): a copy with the
+same shape and every value (numbers, booleans, nulls, ids, dates, states, order) identical, and every text written again in
+Italian. New fields: `meta.lang` ("it") and `serifNames` (house names with and without their article, so `al Granaio` sets
+`Granaio` in the serif). `buildView(data)` is unchanged: its fields, its JSON and `renderMain` of it are byte for byte
+what they were (checked against a saved reference); its one new field is the `it` object inside the copy of the repair
+record in `today.byHouse` (the generator's, see below). Codes stay codes (`unit`, `kind`, `key`, `against`, `setting`,
+`mapLabel`, `from`), and so do the trade terms, which are international and stand in brackets after the plain Italian word:
+`Occupazione (occupancy)`, `Ricavo medio per notte (ADR)`, `Un anno fa (pace)`, `Portali di prenotazione (OTA)`.
+- Forms: `16.770 €`, `8,9 su 10`, `47%`, `0,9 km`, `giovedì 17 dicembre 2026`, `gio 17 dic`, deadlines `oggi`, `domani`,
+  `mar 22 dic`, `in ritardo di 2 giorni`; weekday heads `lun mar mer gio ven sab dom` (capitals by the CSS, one letter under
+  900 px). Small counts in words with their gender (`una notte`, `un ospite`, `tre notti`).
+- Grammar: houses named `Casa …` or `La …` are feminine, the others masculine (`Il Granaio è libero`, `Casa del Pievano, che è
+  libera`); a preposition meets the article of a name (`al Frantoio`, `agli ospiti di Casa del Forno`).
+- Words: `plan` is `il previsto` / `la previsione` (`In linea con il previsto`), the headline `Dicembre è in linea con il
+  previsto e supera del 18% l’anno scorso. Urgente: Casa del Forno è senza riscaldamento e sabato arrivano ospiti.`, the book
+  heading `Due settimane, dal 17 al 30 dicembre`, the cold stay's bar `Al freddo`, the dashed box `SPOSTARLI QUI?`.
+
+**Records.** The generator writes an `it` object beside every free text that can reach the screen: `meta.it` (madeUp,
+about, disclaimer, money, reception), `channels[].it.label`, `closures[].it.reason`, `seasonInfo[].it.label`,
+`tickets[].it` (what, short, effect, flag: the two words on the stay's bar, note), `reviews[].it` (topic, and the note of
+the shaped review). English fields and every figure unchanged (the random draws are the same).
+
+**Screen.** `render.js` takes every fixed word from `WORDS.en` / `WORDS.it` by the view's language (`wordsOf(v)`), the
+language switch from `langSwitch`; `app.js` and `about.js` read `<html lang>`. One style rule for Italian:
+`:lang(it) .moves li` gives the capital labels ARRIVI / PARTENZE a wider column (5.6 em).
+
+**Fit (checked).** At 1440 x 900 the last house row ends at 898 px, as in English; at 1280 x 720 the headline, Stanotte and
+the whole first decision are visible; no sideways scroll at 1440, 1280, 768, 390, 320; the key stays on one line in the label
+row at 1440; `Al freddo` fits its three-night bar from 761 px up; `SPOSTARLI QUI?` stays inside the strip; the plan shows the
+same overlaps as the English one (none at desktop and phone width beyond the glyph boxes the English plan has).
+
+**Tests.** `tests/dashboard-it.test.mjs` (8): every value of the Italian view equals the English one (both walked); Italian
+forms of numbers and dates; no English word on the Italian screen with every house and info text opened (proper names, Wi-Fi,
+e-mail, tour operator and the bracketed trade terms excepted); the wording rules on the Italian text; articles and gender;
+the same drawing (strips, plan marks, element for element); the four pages (lang, noindex, fonts, links, the switch,
+alternates); app.js and about.js in Italian. The about pages' test count (both pages) counts this file too.

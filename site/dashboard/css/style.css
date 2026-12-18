@@ -41,6 +41,11 @@ a { color: var(--cielo); text-underline-offset: .2em; text-decoration-thickness:
 .mast .name { font-size: 40px; line-height: 1; margin-right: auto; }
 .mast .date { font-size: 16px; text-wrap: balance; }
 .tag { font-size: 12px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--ink); padding: 4px 9px 3px; white-space: nowrap; }
+/* the language switch, as on the home page: EN and IT close together, the page you are on in ink */
+.mast .lang ul { list-style: none; display: flex; gap: 2px; }
+.mast .lang a { display: inline-block; padding: 4px 5px 3px; font-size: 12px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--cielo); text-decoration: none; }
+.mast .lang a[aria-current] { color: var(--ink); }
+.mast .lang abbr { text-decoration: none; margin-right: -.16em; }
 .head h1 { font-weight: 300; font-size: 40px; line-height: 1.16; letter-spacing: -.016em; padding: 18px 0 14px; max-width: 30em; text-wrap: balance; }
 .head h1 .it { font-size: 1.1em; line-height: 1; white-space: nowrap; }
 .urg { color: var(--warn); }
@@ -69,6 +74,7 @@ a { color: var(--cielo); text-underline-offset: .2em; text-decoration-thickness:
 .first.calm .decide { grid-row: 1; } .first.calm .book { grid-column: 1 / -1; }
 .moves { list-style: none; margin-top: 10px; }
 .moves li { display: grid; grid-template-columns: 4.4em 1fr; align-items: baseline; font-size: 16px; line-height: 1.5; }
+:lang(it) .moves li { grid-template-columns: 5.6em 1fr; } /* PARTENZE is longer than LEAVE */
 .moves .it { font-size: 20px; white-space: nowrap; }
 .tm { margin-top: 6px; font-size: 16px; color: var(--quiet); }
 .tm .it { font-size: 1.2em; color: var(--ink); }

@@ -278,6 +278,25 @@
     }
     .row:hover .tag, .row:focus-within .tag { color: var(--cielo); }
 
+    /* the Italian version of a row: a small second link that lies above the row's own */
+    .row a.alt {
+      position: relative;
+      z-index: 2;
+      margin-left: 0.875rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: var(--track-label);
+      text-transform: uppercase;
+      vertical-align: 0.5em;
+      color: var(--mattaione);
+      text-decoration: underline;
+      text-decoration-color: var(--creta);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.35em;
+    }
+    .row a.alt::before { inset: -0.75rem -0.5rem; }
+    .row a.alt:hover, .row a.alt:focus-visible { color: var(--cielo); text-decoration-color: currentColor; }
+
     .row-note {
       grid-column: 1;
       max-width: 31em;
@@ -533,7 +552,7 @@
         <li class="part">
           <p class="part-head"><span class="num" aria-hidden="true">2</span><span class="label">For the team</span></p>
           <div class="row">
-            <p class="row-title"><a href="site/dashboard/" aria-describedby="n4">The property dashboard</a></p>
+            <p class="row-title"><a href="site/dashboard/" aria-describedby="n4">The property dashboard</a><a class="alt" href="site/dashboard/it.html" hreflang="it" lang="it" aria-label="Il cruscotto delle case, in italiano">Italiano</a></p>
             <p class="row-note" id="n4">Ten houses in a hill town, already operating: tonight, the month, the nights to sell and what to decide. The data is made up.</p>
             <span class="row-mark" aria-hidden="true"><svg class="arrow" viewBox="0 0 44 14"><line class="shaft" x1="0" y1="7" x2="43" y2="7"/><polyline class="head" points="37,1 43,7 37,13"/></svg></span>
           </div>
@@ -542,7 +561,7 @@
         <li class="part">
           <p class="part-head"><span class="num" aria-hidden="true">3</span><span class="label">The plan, on one page</span></p>
           <div class="row">
-            <p class="row-title"><a href="print/90-days/the-next-90-days.pdf" aria-label="The next 90 days, one page, PDF">The next 90 days<span class="tag" aria-hidden="true">PDF</span></a></p>
+            <p class="row-title"><a href="print/90-days/the-next-90-days.pdf" aria-label="The next 90 days, one page, PDF">The next 90 days<span class="tag" aria-hidden="true">PDF</span></a><a class="alt" href="print/90-days/i-prossimi-90-giorni.pdf" hreflang="it" lang="it" aria-label="I prossimi 90 giorni, una pagina, PDF, in italiano">Italiano</a></p>
             <span class="row-mark" aria-hidden="true"><svg class="arrow" viewBox="0 0 44 14"><line class="shaft" x1="0" y1="7" x2="43" y2="7"/><polyline class="head" points="37,1 43,7 37,13"/></svg></span>
           </div>
         </li>

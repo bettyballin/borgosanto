@@ -299,7 +299,7 @@ test("pages: noindex, fonts from the home page's folder, nothing loaded from els
     assert.match(html, /<meta name="robots" content="noindex">/);
     for (const m of html.matchAll(/\b(?:href|src)="([^"#]+)"/g)) {
       const u = m[1];
-      assert.ok(/^(css|js|data)\/|^\.\.\/home\/fonts\/|^\.\.\/\.\.\/index\.html$|^(index|about)\.html$|^data:,$/.test(u), u);
+      assert.ok(/^(css|js|data)\/|^\.\.\/home\/fonts\/|^\.\.\/\.\.\/index\.html$|^(index|about|it|about-it)\.html$|^data:,$/.test(u), u);
     }
   }
   for (const m of css.matchAll(/src: url\("?([^")]+)"?\)/g)) assert.match(m[1], /^\.\.\/\.\.\/home\/fonts\/[\w-]+\.woff2$/);
@@ -308,14 +308,17 @@ test("pages: noindex, fonts from the home page's folder, nothing loaded from els
 });
 
 test("about.html: the count of tests it gives is the count in the test files", () => {
-  const files = ["tests/dashboard-data.test.mjs", "tests/dashboard-model.test.mjs", "tests/dashboard-ui.test.mjs"];
+  const files = ["tests/dashboard-data.test.mjs", "tests/dashboard-model.test.mjs", "tests/dashboard-ui.test.mjs", "tests/dashboard-it.test.mjs"];
   const count = files.reduce((n, f) => n + (file(f).match(/^test\(/gm) || []).length, 0);
-  const said = /<span id="ab-tests">(\d+)<\/span> tests/.exec(about);
-  assert.ok(said, "the count is said");
-  assert.equal(+said[1], count);
-  // no other figure is typed into the page
-  assert.doesNotMatch(textOf(about.replace(/<head>[\s\S]*<\/head>/, "").replace(/<span id="ab-tests">\d+<\/span>/, "")), /\d/);
-  assert.ok(about.includes('href="index.html"'), "links back to the screen");
+  // the English page and the Italian one (about-it.html) give the same, true count
+  for (const [page, word, back] of [[about, "tests", "index.html"], [file("site/dashboard/about-it.html"), "test", "it.html"]]) {
+    const said = new RegExp(`<span id="ab-tests">(\\d+)</span> ${word}\\b`).exec(page);
+    assert.ok(said, "the count is said");
+    assert.equal(+said[1], count);
+    // no other figure is typed into the page
+    assert.doesNotMatch(textOf(page.replace(/<head>[\s\S]*<\/head>/, "").replace(/<span id="ab-tests">\d+<\/span>/, "")), /\d/);
+    assert.ok(page.includes(`href="${back}"`), "links back to the screen");
+  }
 });
 
 // ---------------------------------------------------------------------------------------------

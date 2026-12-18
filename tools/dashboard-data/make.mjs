@@ -61,11 +61,13 @@ const SEASONS = [
   { season: 'mid', from: '09-16', to: '11-01' },
   { season: 'low', from: '11-02', to: '12-18' },
 ];
+// Every free text a reader may meet has an Italian counterpart beside it, in an `it` object; the English fields
+// and every figure stay as they are.
 const SEASON_INFO = {
-  low: { label: 'Low season', minStay: 2 },
-  mid: { label: 'Mid season', minStay: 2 },
-  high: { label: 'High season', minStay: 3 },
-  festive: { label: 'Christmas and New Year', minStay: 3 },
+  low: { label: 'Low season', minStay: 2, it: { label: 'Bassa stagione' } },
+  mid: { label: 'Mid season', minStay: 2, it: { label: 'Media stagione' } },
+  high: { label: 'High season', minStay: 3, it: { label: 'Alta stagione' } },
+  festive: { label: 'Christmas and New Year', minStay: 3, it: { label: 'Natale e Capodanno' } },
 };
 const PEAK_NIGHTS = ['12-24', '12-25', '12-31']; // priced at the top of the band
 
@@ -108,18 +110,18 @@ function bandsOf(h) {
 }
 
 const CHANNELS = [
-  { id: 'website', label: 'Our website', commission: 0 },
-  { id: 'direct', label: 'Phone and e-mail', commission: 0 },
-  { id: 'platforms', label: 'Booking platforms', commission: 0.18 },
-  { id: 'operators', label: 'Tour operators', commission: 0.2 },
+  { id: 'website', label: 'Our website', commission: 0, it: { label: 'Il nostro sito' } },
+  { id: 'direct', label: 'Phone and e-mail', commission: 0, it: { label: 'Telefono ed e-mail' } },
+  { id: 'platforms', label: 'Booking platforms', commission: 0.18, it: { label: 'Portali di prenotazione' } },
+  { id: 'operators', label: 'Tour operators', commission: 0.2, it: { label: 'Tour operator' } },
 ];
 
 const CLOSURES = [
-  { id: 'C01', house: 'H09', from: '2025-01-07', to: '2025-03-31', reason: 'Closed for the winter' },
-  { id: 'C02', house: 'H03', from: '2025-11-10', to: '2025-11-27', reason: 'Walls and shutters painted' },
-  { id: 'C03', house: 'H09', from: '2026-01-07', to: '2026-03-31', reason: 'Closed for the winter' },
-  { id: 'C04', house: 'H09', from: '2027-01-07', to: '2027-03-31', reason: 'Closed for the winter' },
-  { id: 'C05', house: 'H10', from: '2027-01-11', to: '2027-02-28', reason: 'Two new bathrooms' },
+  { id: 'C01', house: 'H09', from: '2025-01-07', to: '2025-03-31', reason: 'Closed for the winter', it: { reason: 'Chiusura invernale' } },
+  { id: 'C02', house: 'H03', from: '2025-11-10', to: '2025-11-27', reason: 'Walls and shutters painted', it: { reason: 'Tinteggiatura di muri e persiane' } },
+  { id: 'C03', house: 'H09', from: '2026-01-07', to: '2026-03-31', reason: 'Closed for the winter', it: { reason: 'Chiusura invernale' } },
+  { id: 'C04', house: 'H09', from: '2027-01-07', to: '2027-03-31', reason: 'Closed for the winter', it: { reason: 'Chiusura invernale' } },
+  { id: 'C05', house: 'H10', from: '2027-01-11', to: '2027-02-28', reason: 'Two new bathrooms', it: { reason: 'Due bagni nuovi' } },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -158,6 +160,7 @@ const MIX = {
 };
 const LEAD = { website: [10, 45], direct: [5, 40], platforms: [1, 24], operators: [60, 90] }; // minimum, mean extra
 const TOPICS = ['welcome', 'the house', 'cleanliness', 'breakfast', 'the village', 'quiet', 'the view'];
+const TOPICS_IT = ['l’accoglienza', 'la casa', 'la pulizia', 'la colazione', 'il paese', 'la quiete', 'la vista'];
 
 function pick(rng, weighted) {
   let u = rng();
@@ -183,7 +186,8 @@ const SHAPES = [
   // Il Frantoio: a family stayed 11 to 14 Dec, the house was cold; the review came on 16 Dec.
   { house: 'H05', block: ['2026-12-07', '2026-12-16'],
     stays: [{ arrival: '2026-12-11', nights: 3, guests: 4, channel: 'platforms', booked: '2026-11-20', review: {
-      date: '2026-12-16', score: 5, topic: 'the heating', note: 'The house was cold when we arrived and the bedrooms took a day to warm up.' } }] },
+      date: '2026-12-16', score: 5, topic: 'the heating', note: 'The house was cold when we arrived and the bedrooms took a day to warm up.',
+      it: { topic: 'il riscaldamento', note: 'La casa era fredda al nostro arrivo e le camere ci hanno messo un giorno a scaldarsi.' } } }] },
   // Arrivals and departures on the data day, so the morning list is not empty.
   { house: 'H08', block: ['2026-12-14', '2026-12-22'],
     stays: [{ arrival: '2026-12-14', nights: 3, guests: 4, channel: 'website', booked: '2026-11-02' },
@@ -200,20 +204,30 @@ const JANUARY_DIP = { month: '2027-01', lastYear: '2026-01', bookedAfter: '2026-
 // Open repairs. A repair with a part on order carries fixDue, the day the part comes and is fitted; the house is
 // sold again from the day after (heated through and checked first): outOfOrder.backInSale = fixDue + 1 day.
 // `short` is the repair in a few words for one line on the screen; `effect` what guests would miss, if anything.
+// In Italian `effect` goes into sentences ("è senza riscaldamento") and `flag` is the two words on the stay's bar.
 const TICKETS_OPEN = [
   { house: 'H01', opened: '2026-12-15', what: 'Boiler broken, no heating or hot water', short: 'Boiler broken', effect: 'no heating',
-    urgency: 'urgent', fixDue: '2026-12-21', outOfOrderFrom: '2026-12-15' },
+    urgency: 'urgent', fixDue: '2026-12-21', outOfOrderFrom: '2026-12-15',
+    it: { what: 'Caldaia guasta, niente riscaldamento né acqua calda', short: 'Caldaia guasta', effect: 'senza riscaldamento', flag: 'al freddo' } },
   { house: 'H05', opened: '2026-12-14', what: 'Upstairs radiators heat slowly', short: 'Upstairs radiators heat slowly', effect: null,
-    urgency: 'soon', fixDue: null, outOfOrderFrom: null },
+    urgency: 'soon', fixDue: null, outOfOrderFrom: null,
+    it: { what: 'I radiatori del piano di sopra scaldano poco', short: 'Radiatori del piano di sopra lenti a scaldare', effect: null, flag: null } },
   { house: 'H08', opened: '2026-12-02', what: 'Wi-Fi weak in the top bedroom', short: 'Weak Wi-Fi in the top bedroom', effect: null,
-    urgency: 'routine', fixDue: null, outOfOrderFrom: null },
+    urgency: 'routine', fixDue: null, outOfOrderFrom: null,
+    it: { what: 'Wi-Fi debole nella camera all’ultimo piano', short: 'Wi-Fi debole nella camera all’ultimo piano', effect: null, flag: null } },
 ].map((t) => ({ ...t, outOfOrder: t.outOfOrderFrom ? { from: t.outOfOrderFrom, backInSale: add(t.fixDue, 1) } : null }));
 const LONG_DATE = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][wd(d)]} ${+d.slice(8)} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+d.slice(5, 7) - 1]}`;
+const LONG_DATE_IT = (d) => `${['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'][wd(d)]} ${+d.slice(8)} ${['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][+d.slice(5, 7) - 1]}`;
 const ticketNote = (t) => (t.fixDue && t.outOfOrder
   ? `The replacement part arrives on ${LONG_DATE(t.fixDue)}; the house takes guests again from ${LONG_DATE(t.outOfOrder.backInSale)}.`
   : null);
+const ticketNoteIt = (t) => (t.fixDue && t.outOfOrder
+  ? `Il pezzo di ricambio arriva ${LONG_DATE_IT(t.fixDue)}; la casa riapre agli ospiti ${LONG_DATE_IT(t.outOfOrder.backInSale)}.`
+  : null);
 const TICKET_KINDS = ['Dripping tap in the bathroom', 'Shutter in the bedroom does not close', 'Light on the stairs broken',
   'Door lock sticks', 'Boiler pressure low', 'Wi-Fi drops in the evening', 'Shower drains slowly', 'Kitchen hob does not light'];
+const TICKET_KINDS_IT = ['Il rubinetto del bagno gocciola', 'La persiana della camera non si chiude', 'Luce delle scale guasta',
+  'La serratura della porta si blocca', 'Pressione della caldaia bassa', 'Il Wi-Fi cade la sera', 'La doccia scarica piano', 'Il piano cottura non si accende'];
 
 // ---------------------------------------------------------------------------------------------
 // make()
@@ -318,9 +332,10 @@ export function make() {
     const noise = (u3 + u4 - 1) * 2.2;
     const score = Math.max(6, Math.min(10, Math.round(q + noise)));
     const answered = add(date, score <= 6 ? 1 : 1 + Math.floor(u5 * 3));
-    reviews.push({ stay: s.id, date, score, topic: TOPICS[Math.floor(u6 * TOPICS.length)], answered: dn(answered) <= D ? answered : null });
+    const topic = Math.floor(u6 * TOPICS.length);
+    reviews.push({ stay: s.id, date, score, topic: TOPICS[topic], answered: dn(answered) <= D ? answered : null, it: { topic: TOPICS_IT[topic] } });
   }
-  for (const r of shapedReviews) reviews.push({ stay: r.stay, date: r.date, score: r.score, topic: r.topic, note: r.note, answered: null });
+  for (const r of shapedReviews) reviews.push({ stay: r.stay, date: r.date, score: r.score, topic: r.topic, note: r.note, answered: null, it: r.it });
   reviews.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.stay < b.stay ? -1 : 1));
   const reviewRecs = reviews.map((r, i) => ({ id: `R${String(i + 1).padStart(4, '0')}`, ...r }));
 
@@ -331,13 +346,15 @@ export function make() {
     for (let k = 0; k < count; k++) {
       const opened = add(RECORDS_FROM, Math.floor(rng() * (D - dn(RECORDS_FROM) - 20)));
       const closed = add(opened, Math.floor(rng() * 6));
-      const what = TICKET_KINDS[Math.floor(rng() * TICKET_KINDS.length)];
+      const kind = Math.floor(rng() * TICKET_KINDS.length);
+      const what = TICKET_KINDS[kind];
       tickets.push({ house: h.id, opened, closed, what, short: what, effect: null,
-        urgency: rng() < 0.3 ? 'soon' : 'routine', fixDue: null, outOfOrder: null, note: null });
+        urgency: rng() < 0.3 ? 'soon' : 'routine', fixDue: null, outOfOrder: null, note: null,
+        it: { what: TICKET_KINDS_IT[kind], short: TICKET_KINDS_IT[kind], effect: null, flag: null, note: null } });
     }
   }
   for (const t of TICKETS_OPEN) tickets.push({ house: t.house, opened: t.opened, closed: null, what: t.what, short: t.short, effect: t.effect,
-    urgency: t.urgency, fixDue: t.fixDue, outOfOrder: t.outOfOrder, note: ticketNote(t) });
+    urgency: t.urgency, fixDue: t.fixDue, outOfOrder: t.outOfOrder, note: ticketNote(t), it: { ...t.it, note: ticketNoteIt(t) } });
   tickets.sort((a, b) => (a.opened < b.opened ? -1 : a.opened > b.opened ? 1 : a.house < b.house ? -1 : 1));
   const ticketRecs = tickets.map((t, i) => ({ id: `T${String(i + 1).padStart(3, '0')}`, ...t }));
 
@@ -430,6 +447,13 @@ export function make() {
       reception: { name: 'Reception', map: { x: 50, y: 47 } },
       targets: { websiteShare: 0.35 },
       reviewScale: 10,
+      it: {
+        madeUp: 'Dati inventati',
+        about: 'Un albergo diffuso inventato: otto case nei vicoli di un paese di collina, anch’esso inventato, nel sud della Toscana e due casali sotto le mura, dieci in tutto, ognuna affittata per intero, con la reception in piazza.',
+        disclaimer: 'Tutto ciò che contiene questo file è inventato per una prova pratica: il paese, le case, i soggiorni, i prezzi, le recensioni e la previsione. Non descrive nessun luogo né attività reale.',
+        money: 'Ricavo delle case in euro interi, IVA e tassa di soggiorno escluse. Una tariffa è il prezzo di una notte dell’intera casa.',
+        reception: 'Reception',
+      },
     },
     seasons: SEASONS,
     seasonInfo: SEASON_INFO,
