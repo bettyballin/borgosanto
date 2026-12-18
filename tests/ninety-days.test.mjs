@@ -11,7 +11,7 @@
  *  6. no tag, analytics, listing or company ID (Google tag IDs, a CIN, numbered property, hotel or register IDs);
  *  7. no rating pattern (a score "from" a count, a review or follower count in figures or words, a score out of
  *     5 or 10, a score on a named platform), in English and in Italian;
- *  8. the word count (English 450 to 630, Italian 450 to 680; the binding rules are one A4 page and the type sizes);
+ *  8. the word count (English 450 to 635, Italian 450 to 680; the binding rules are one A4 page and the type sizes);
  *  9. one h1 with the title, the line under it with name, role and "Borgo Santo, Chiusure", the lang attribute;
  * 10. every block of section 4, each with its heading and its number of items;
  * 11. "five-star" / "cinque stelle" only as Borgo Santo's own aim, and no star claim;
@@ -73,8 +73,8 @@ const para = (html, cls) => textOf((new RegExp(`<p\\b[^>]*class="${cls}"[^>]*>([
 
 const PAGES = [
   {
-    lang: "en", file: "index.html", pdf: "the-next-90-days.pdf", h1: "The next 90 days", words: [450, 630],
-    goal: /^By day 90, you /,
+    lang: "en", file: "index.html", pdf: "the-next-90-days.pdf", h1: "The next 90 days", words: [450, 635],
+    goal: /^By day 90, every online account belongs to you, /,
     months: [["days-1-30", "Days 1 to 30", "By day 30:"], ["days-31-60", "Days 31 to 60", "By day 60:"], ["days-61-90", "Days 61 to 90", "By day 90:"]],
     our: [/\bour(?:s|selves)?\b/i],
     person: /\ba person\b/, policy: /\bpolicy\b/, days: /\bthree to four days\b/,

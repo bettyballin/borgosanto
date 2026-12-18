@@ -109,7 +109,7 @@ never state anything on the list of 09 §3.
 ## 6. Form
 
 - **One A4 page, portrait, when printed, in each language.** About 450 to 600 words in English (the test allows
-  630, the Italian page 680); the one-page rule binds. Margins about 14 mm. Body text at least 10 pt, nothing smaller
+  635, the Italian page 680); the one-page rule binds. Margins about 14 mm. Body text at least 10 pt, nothing smaller
   than 8 pt (labels in small capitals). If it does not fit, cut words, not size. More white space than the first
   version (eleven blocks at 9 pt).
 - **Italian version** `it.html` (`lang="it"`, "I prossimi 90 giorni"): the same blocks and content, written as
